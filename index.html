@@ -4525,6 +4525,8 @@ body.is-calendar .dock-fab{display:none}
 .dock .uoseg__pick select:hover{border-color:#8A8F9C}
 .dock .uoseg__pick select:focus-visible{outline:2px solid #12151F;outline-offset:1px}
 .dock .uoseg__pick+.uoseg__pick{border-top:0;padding-top:2px}
+.dock .uoseg__pick[hidden]{display:none}
+.dock .vseg+.uoseg__pick{margin:10px 0 0;padding:0;border-top:0}
 .dock .uoseg button.uoseg__play{margin:0 12px 6px 14px;border:1px solid #C9CDD6;text-align:center;color:#12151F;background:#fff}
 .dock .uoseg button.uoseg__play:disabled{opacity:.45;cursor:default}
 
@@ -9303,10 +9305,15 @@ function rays(el){
    Variations 1 and 2 show the single banner as the strip; 3 shows the booster, 4 the birthday banner. One close hides any. */
 const pdPage = document.getElementById('program-page');
 let syncStrip = () => {};
+/* review panel: the program page banner in its new look or the previous one. Not remembered, so a fresh visit shows the new one */
+let referLook = new URLSearchParams(location.search).get('refer') === 'previous' ? 'previous' : '2';
+const referPick = document.createElement('label');
+referPick.className = 'uoseg__pick'; referPick.hidden = true;
+referPick.innerHTML = 'Program page · Refer a friend<select data-refer><option value="2">New: light rays and gift</option><option value="previous">Previous banner</option></select>';
 if (pdPage) {
-  const strips = { 2: rays(build('pd-refer', 'program_refer_strip')), 3: ReferralBooster.build('pd-boost', 'program_referral_booster'),
+  const strips = { 2: rays(build('pd-refer', 'program_refer_strip')), previous: build('pd-refer-previous', 'program_refer_strip'), 3: ReferralBooster.build('pd-boost', 'program_referral_booster'),
                    4: build('pd-birthday', 'program_birthday_strip', BIRTHDAY) };
-  strips[2].classList.add('rv2--strip'); strips[3].classList.add('boost--strip'); boostEls.push(strips[3]); strips[4].classList.add('rv2--strip');
+  strips[2].classList.add('rv2--strip'); strips.previous.classList.add('rv2--strip'); strips[3].classList.add('boost--strip'); boostEls.push(strips[3]); strips[4].classList.add('rv2--strip');
   const DISMISS = 'prism.referral.strip.closed';
   let closed = false;
   try { closed = sessionStorage.getItem(DISMISS) === '1'; } catch {}
@@ -9317,7 +9324,7 @@ if (pdPage) {
     strip.append(close);
     close.addEventListener('click', () => {
       closed = true; try { sessionStorage.setItem(DISMISS, '1'); } catch {}
-      const done = () => { strip.hidden = true; strip.classList.remove('is-closing'); };
+      const done = () => { strip.classList.remove('is-closing'); syncStrip(); };
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) done();
       else { strip.classList.add('is-closing'); setTimeout(done, 320); }
       pdPage.querySelector('a, button')?.focus({ preventScroll:true });   // keep focus on the page, not on a removed control
@@ -9325,18 +9332,26 @@ if (pdPage) {
     pdPage.before(strip);
   });
   syncStrip = () => {
-    const show = !closed && /^#program(\/course-\d+|\/live(\/past)?|\/addons|\/notes|\/bookmarks)?$/.test(location.hash);   // not on the recording page
-    const want = current === 1 ? 2 : current;
-    Object.entries(strips).forEach(([k, el]) => { el.hidden = !show || +k !== want; });
+    const here = /^#program(\/course-\d+|\/live(\/past)?|\/addons|\/notes|\/bookmarks)?$/.test(location.hash);   // not on the recording page
+    referPick.hidden = !here;
+    const want = current < 3 ? referLook : String(current);
+    Object.entries(strips).forEach(([k, el]) => { el.hidden = closed || !here || k !== want; });
   };
   window.addEventListener('hashchange', () => syncStrip());
+  /* picking a look also brings the banner back if it was closed, or if another variation was showing */
+  referPick.querySelector('select').value = referLook;
+  referPick.addEventListener('change', e => {
+    referLook = e.target.value; closed = false; try { sessionStorage.removeItem(DISMISS); } catch {}
+    if (current > 2) setVariation(2); else syncStrip();
+    if (referLook === 'previous') strips.previous.celebrate();
+  });
 }
 
 /* ---------- switcher in the review dock ---------- */
 const vseg = document.createElement('div');
 vseg.className = 'vseg'; vseg.setAttribute('role', 'group'); vseg.setAttribute('aria-label', 'Banner variation');
 vseg.innerHTML = '<button type="button" data-v="1" aria-label="Variation 1, story reel">1 · Story reel</button><button type="button" data-v="2" aria-label="Variation 2, single banner">2 · Single banner</button><button type="button" data-v="3" aria-label="Variation 3, limited-time booster">3 · Booster</button><button type="button" data-v="4" aria-label="Variation 4, birthday month">4 · Birthday month</button>';
-$dock.querySelector('.dock__head').after(vseg);
+$dock.querySelector('.dock__head').after(vseg); vseg.after(referPick);
 
 /* variation 3 styles. The switcher no longer offers them: variation 3 is always Megaphone 2 (megaphone-plus).
    The other styles stay in the code and still open with ?style=<name>. */
@@ -9462,7 +9477,7 @@ section('dock__sec--mode', 'Prototype', dock.querySelector('.mseg'));
 section('dock__sec--pd', 'Program page', dock.querySelector('.useg'));
 section('dock__sec--pdopt', 'Upsell options', dock.querySelector('.uoseg:not(.cseg)'));
 section('dock__sec--nudge', 'Nudge', dock.querySelector('.nseg'));
-section('dock__sec--banner', 'Banner', dock.querySelector('.vseg'));
+section('dock__sec--banner', 'Banner', dock.querySelector('.vseg'), dock.querySelector('.vseg+.uoseg__pick'));
 section('dock__sec--month', 'Month', document.getElementById('monthSeg'), document.getElementById('steps'));
 section('dock__sec--reco', 'Recommendations', dock.querySelector('.rseg'));
 section('dock__sec--rcard', 'Cross-sell card', dock.querySelector('.cseg'));
