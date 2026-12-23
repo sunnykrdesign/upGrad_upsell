@@ -2743,7 +2743,7 @@ body.nt-lock .rc-toast{z-index:260}
 @keyframes im3Dot{0%{transform:none;opacity:.5}70%,100%{transform:scale(3.2);opacity:0}}
 /* under the original header: that header, the folded corners and the tabs keep their own styles and the page's own zoom, so they look exactly as they always did; only the
    strip and the drawer cancel the zoom. They take the header's width, 1103px, so the pass is a little narrower */
-.up-im3--own{--seam:780px;zoom:1;width:1280px;margin-top:16px;border-radius:0;background:none;box-shadow:none}
+.up-im3--own{zoom:1;width:1280px;margin-top:16px;border-radius:0;background:none;box-shadow:none}
 .up-im3--own .up-im3__card{position:relative;z-index:2;margin:0 27px;border-radius:16px 16px 0 0;box-shadow:0 4px 44px rgba(0,0,0,.14)}
 .up-im3--own .up-im3__tray{zoom:1.1111}
 .up-im3--own .up-im3__top{height:210px}
@@ -2752,14 +2752,12 @@ body.nt-lock .rc-toast{z-index:260}
 .up-im3--own .pd-tabs{top:-2px}
 .up-im3--own .pd-fold--l{top:-19px}
 .up-im3--own .pd-fold--r{top:-31px}
-.up-im3--own .up-im3__strip{padding:0 22px 0 72px}   /* starts under the course name, ends with the pass */
+.up-im3--own .up-im3__strip{padding:0 14px 0 72px}   /* starts under the course name, ends with the pass */
+@media (min-width:641px){.up-im3--own .up-im3__bay{padding-left:14px;padding-right:14px}.up-im3--own .up-im3__stub{padding-left:26px;padding-right:22px}.up-im3--own .up-im3__x{right:20px}}   /* the photo half keeps its full width, and with it the plane's curve; the stub gives way at its sides */
 .up-im3--own.is-shut .up-im3__txt{font-size:13px}
 .up-im3--own.is-shut .up-im3__txt b{font-size:14px}
 .up-im3--own.is-shut .up-im3__due{font-size:12px}
 .up-im3--own.is-shut .up-im3__cta{--cut:42px;gap:14px;height:40px;padding-left:17px;font-size:13.5px}
-.up-im3--own .up-im3__photo{left:262px}
-.up-im3--own .up-im3__rail{gap:36px}
-.up-im3--own .up-im3__cap{padding-left:36px}
 /* the other two openings. Everything here exists only while they play */
 .up-im3__under{position:absolute;left:0;top:0;pointer-events:none}
 .up-im3__under b{position:absolute;inset:0}
@@ -2816,8 +2814,6 @@ body.nt-lock .rc-toast{z-index:260}
 .up-im3--own.is-shut .up-im3__due{font-size:12px}
 .up-im3--own.is-shut .up-im3__cta{gap:16px;height:46px;padding:0 var(--cut) 0 0}
 .up-im3--own.is-shut .up-im3__txt b{font-size:15.5px}
-.up-im3--own .up-im3__cap{padding:0}
-.up-im3--own .up-im3__photo{left:-3%}
 /* the original header, restacked: name and dial side by side, then the description, then the extensions and the note */
 .up-im3--own .up-im3__top{height:auto}
 .up-im3--own .pd-banner{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;width:auto;height:auto;padding:16px;border-radius:16px 16px 0 0}
@@ -6159,7 +6155,7 @@ const im3Through = {
 const im3Unfold = {
   end:2120, from:270, back:500,
   make(w, q){
-    const m = q.main, main = w.querySelector('.up-im3__main'), at = q.phone ? Math.round(q.head - m.y - 14) : 412; q.at = at; q.n.classList.remove('is-rolling');
+    const m = q.main, main = w.querySelector('.up-im3__main'), at = q.phone ? Math.round(q.head - m.y - 14) : 430; q.at = at; q.n.classList.remove('is-rolling');
     const tray = q.pass.closest('.up-im3__tray'), r = tray.getBoundingClientRect(), side = r.left * tray.offsetWidth / r.width + m.x - 2, far = q.phone ? Math.max(2300, Math.ceil((m.h - at) * (1 + m.w / 2 / side))) : 2300;   /* phones: the cover may swing out to the edge of the screen, never past it */
     const box = `left:${m.x}px;top:${m.y}px;width:${m.w}px;height:${m.h}px;perspective:${far}px;perspective-origin:${q.phone ? '50% 30%' : `${at}px 6%`}`, flap = q.phone ? `left:0;top:${at}px;width:100%;height:${m.h - at}px` : `left:0;top:0;width:${at}px;height:100%`;
     q.fold = im3Add(q, q.sky, `<div class="up-im3__fold${q.phone ? ' is-tall' : ''}" style="${box}"><div class="up-im3__flap" style="${flap}"><i class="up-im3__air"></i><div class="up-im3__front"><i class="up-im3__dim"></i></div><div class="up-im3__cover"><span>${q.local
@@ -6171,7 +6167,7 @@ const im3Unfold = {
     const copy = main.cloneNode(true); copy.style.cssText = `position:absolute;left:0;top:${q.phone ? -at : 0}px;width:${m.w}px;height:${m.h}px`; q.air.nextElementSibling.prepend(copy); im3Put(copy, 0, 0); q.ink = copy.querySelector('.up-im3__trail').getContext('2d');
     q.dims = [...q.fold.querySelectorAll('.up-im3__dim')]; q.cast = im3Add(q, main, `<i class="up-im3__cast" style="${q.phone ? `left:0;right:0;top:0;height:${at}px` : `left:${at}px;top:0;bottom:0;right:0`}"></i>`);
     q.crease = im3Add(q, main, `<i class="up-im3__crease" style="${q.phone ? `left:0;right:0;top:${at - 14}px;height:28px` : `top:0;bottom:0;left:${at - 14}px;width:28px`}"></i>`); q.foil = im3Add(q, q.flap.lastElementChild, '<i class="up-im3__sheen up-im3__sheen--foil"></i>');
-    q.full = w.querySelector('.up-im3__bay').offsetHeight; q.mid = q.phone ? -Math.max(0, m.h - 2 * at + 26) : at + 206 - (m.x + (q.W - 2 * m.x) / 2 - m.x);                                             /* how far from the middle the folded ticket sits (phones: its cover is longer than what it covers) */
+    q.full = w.querySelector('.up-im3__bay').offsetHeight; q.mid = q.phone ? -Math.max(0, m.h - 2 * at + 26) : at * 1.5 - (m.x + (q.W - 2 * m.x) / 2 - m.x);                                             /* how far from the middle the folded ticket sits (phones: its cover is longer than what it covers) */
   },
   draw(w, q, u){
     const m = q.main, H = q.phone ? q.at : m.h, slide = im3Out(im3P(u, 270, 500)), open = im3Io(im3P(u, 570, 700), 1.75, 2.35), a = 180 * (1 - open), k = a * Math.PI / 180, flat = open >= 1, T = q.phone ? 1240 : 1010;
