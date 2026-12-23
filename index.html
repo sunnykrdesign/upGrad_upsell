@@ -2670,7 +2670,7 @@ body.nt-lock .rc-toast{z-index:260}
 .up-im3__cap p{font-size:12.5px;line-height:18px;color:var(--fm)}
 /* stub */
 .up-im3__stub{position:relative;flex:1;display:flex;flex-direction:column;height:100%;padding:32px 36px 28px;color:var(--ink);background:linear-gradient(180deg,#FFFDFB,#FFF6EF);transform-origin:0 50%}
-.up-im3__stub::after{content:"";position:absolute;inset:0;opacity:var(--shade,0);background:linear-gradient(90deg,rgba(74,26,44,.25),rgba(74,26,44,.7));pointer-events:none}   /* the stub is darker while it is turned away from the light, and blank until it can be read */
+.up-im3__stub::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:var(--shade,0);background:linear-gradient(90deg,rgba(74,26,44,.25),rgba(74,26,44,.7));pointer-events:none}   /* the stub is darker while it is turned away from the light, and blank until it can be read */
 .up-im3__stub>*{opacity:var(--seen,1)}
 .up-im3__k{font-size:13px;line-height:18px;color:var(--mut)}
 .up-im3__date{margin:20px 0 0 -1px;font-size:36px;font-weight:600;line-height:42px;letter-spacing:-.04em;white-space:nowrap}
@@ -2762,17 +2762,18 @@ body.nt-lock .rc-toast{z-index:260}
 .up-im3__under{position:absolute;left:0;top:0;pointer-events:none}
 .up-im3__under b{position:absolute;inset:0}
 .up-im3__under i{position:absolute;box-shadow:0 1px 12px rgba(105,40,48,.38),0 14px 36px rgba(130,55,40,.2)}
-.up-im3__air{position:absolute;inset:0;opacity:0;border-radius:24px 0 0 24px;box-shadow:0 14px 34px rgba(90,30,40,.26)}   /* the raised cover throws a longer shadow, over the tabs too */
+.up-im3__air{position:absolute;inset:0;opacity:0;border-radius:24px 0 0 24px;box-shadow:0 14px 34px rgba(90,30,40,.26)}   /* the raised cover throws a longer shadow */
 .is-tall .up-im3__air{border-radius:0}
-.up-im3 :is(.up-im3__port,.up-im3__rim,.up-im3__fold){z-index:-1}   /* behind the plane */
+.up-im3 :is(.up-im3__port,.up-im3__rim,.up-im3__swing){z-index:-1}   /* behind the plane */
 .up-im3__port{position:absolute;inset:0;overflow:hidden;visibility:hidden}
 .up-im3__port>div{position:absolute;background:var(--plum)}
 .up-im3 .up-im3__sun{position:absolute;inset:0;z-index:0;opacity:0;pointer-events:none;background:radial-gradient(58% 105% at 64% 4%,rgba(255,238,208,.95),rgba(255,196,142,.5) 42%,rgba(255,170,120,0) 78%)}
 .up-im3__rim{position:absolute;left:0;top:0;visibility:hidden;border-radius:50%;box-shadow:0 0 0 3px #FFF8F1,0 0 0 4px rgba(120,50,50,.16),inset 0 3px 12px rgba(46,15,41,.42)}
+.up-im3__swing{position:absolute;overflow:hidden}
 .up-im3__fold{position:absolute;visibility:hidden}
-.up-im3__flap{position:absolute;transform-style:preserve-3d;transform-origin:100% 50%}
-.up-im3__front,.up-im3__cover{position:absolute;inset:0;overflow:hidden;border-radius:24px 0 0 24px;color:#fff;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.up-im3__cover{border-radius:0 24px 24px 0;display:grid;place-items:center;transform:rotateY(180deg);background:radial-gradient(120% 130% at 78% 0,#7A3050,#4A1B3C 46%,#2E0F29)}   /* the back of the paper: a passport-like cover */
+.up-im3__flap{position:absolute;transform-origin:100% 50%}
+.up-im3__front,.up-im3__cover{position:absolute;inset:0;overflow:hidden;border-radius:24px 0 0 24px;color:#fff}
+.up-im3__cover{border-radius:0 24px 24px 0;display:grid;place-items:center;transform:scaleX(-1);background:radial-gradient(120% 130% at 78% 0,#7A3050,#4A1B3C 46%,#2E0F29)}   /* the back of the paper: a passport-like cover */
 .up-im3__cover::before{content:"";position:absolute;inset:16px;border:1px solid rgba(246,205,174,.38);border-radius:12px}
 .up-im3__cover span{display:grid;place-items:center;width:76px;height:76px;border:1.5px solid var(--gold);border-radius:50%}
 .up-im3__cover svg{width:36px;height:36px;fill:var(--gold);transform:rotate(45deg)}
@@ -2785,7 +2786,7 @@ body.nt-lock .rc-toast{z-index:260}
 .up-im3 .up-im3__sheen--foil{background:linear-gradient(90deg,transparent,rgba(255,214,176,.05) 25%,rgba(255,214,176,.22) 50%,rgba(255,214,176,.05) 75%,transparent)}
 .is-tall .up-im3__flap{transform-origin:50% 0}
 .is-tall :is(.up-im3__front,.up-im3__cover){border-radius:0}
-.is-tall .up-im3__cover{border-radius:20px 20px 0 0;transform:rotateX(180deg)}
+.is-tall .up-im3__cover{border-radius:20px 20px 0 0;transform:scaleY(-1)}
 .is-tall .up-im3__dim{background:linear-gradient(0deg,rgba(24,5,20,.55),rgba(24,5,20,.95))}
 /* phones: the pass stacks (photo, details, then the stub under a horizontal perforation) */
 @media (max-width:640px){
@@ -6111,7 +6112,7 @@ const im3Under = (q, style, html) => { q.lift.style.filter = 'none'; q.lift.styl
 const im3Px = (...v) => v.map(n => `${n.toFixed(1)}px`).join(' ');
 /* 2 · Through the window: a round window with the sunset in it leaves the strip's own circle, grows over the campus, then stretches into the ticket itself while the camera pulls back.
    Dusk comes in from the left with the words on it, and the stub slides out from behind the photo */
-const im3StubBox = q => `left:${q.stub.offsetLeft * q.unit}px;top:${q.stub.offsetTop * q.unit}px;width:${q.stub.offsetWidth}px;height:${q.stub.offsetHeight}px;transform-origin:${getComputedStyle(q.stub).transformOrigin};border-radius:${q.phone ? '0 0 20px 20px' : '0 24px 24px 0'}`;
+const im3StubBox = q => `left:${q.stub.offsetLeft * q.unit}px;top:${q.stub.offsetTop * q.unit}px;width:${q.stub.offsetWidth}px;height:${q.stub.offsetHeight - 2}px;transform-origin:${getComputedStyle(q.stub).transformOrigin};border-radius:${q.phone ? '0 0 20px 20px' : '0 24px 24px 0'}`;
 const im3Through = {
   end:2000, from:230, back:480,
   make(w, q){
@@ -6156,29 +6157,34 @@ const im3Unfold = {
   end:2120, from:270, back:500,
   make(w, q){
     const m = q.main, main = w.querySelector('.up-im3__main'), at = q.phone ? Math.round(q.head - m.y - 14) : 430; q.at = at; q.n.classList.remove('is-rolling');
-    const tray = q.pass.closest('.up-im3__tray'), r = tray.getBoundingClientRect(), side = r.left * tray.offsetWidth / r.width + m.x - 2, far = q.phone ? Math.max(2300, Math.ceil((m.h - at) * (1 + m.w / 2 / side))) : 2300;   /* phones: the cover may swing out to the edge of the screen, never past it */
-    const box = `left:${m.x}px;top:${m.y}px;width:${m.w}px;height:${m.h}px;perspective:${far}px;perspective-origin:${q.phone ? '50% 30%' : `${at}px 6%`}`, flap = q.phone ? `left:0;top:${at}px;width:100%;height:${m.h - at}px` : `left:0;top:0;width:${at}px;height:100%`;
-    q.fold = im3Add(q, q.sky, `<div class="up-im3__fold${q.phone ? ' is-tall' : ''}" style="${box}"><div class="up-im3__flap" style="${flap}"><i class="up-im3__air"></i><div class="up-im3__front"><i class="up-im3__dim"></i></div><div class="up-im3__cover"><span>${q.local
-      ? '<svg viewBox="-12 -24 24 28"><path fill-rule="evenodd" d="M0-21a8 8 0 0 0-8 8c0 6 8 13 8 13s8-7 8-13a8 8 0 0 0-8-8zm0 5.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/></svg>' : IM_PLANE}</span><i class="up-im3__dim"></i></div></div></div>`);
-    q.flap = q.fold.firstElementChild; q.air = q.flap.firstElementChild;
-    [q.castStub, , q.castFlap] = im3Under(q, `width:${m.w}px;height:${m.h}px`,
-      `<i style="${im3StubBox(q)}"></i><i style="${q.phone ? `left:0;top:0;width:100%;height:${at}px;border-radius:20px 20px 0 0` : `left:${at}px;top:0;width:${m.w - at}px;height:100%`}"></i><b style="perspective:${far}px;perspective-origin:${q.phone ? '50% 30%' : `${at}px 6%`}"><i style="${flap};transform-origin:${q.phone ? '50% 0' : '100% 50%;border-radius:24px 0 0 24px'}"></i></b>`); q.castFlap = q.castFlap.firstElementChild;
+    const tray = q.pass.closest('.up-im3__tray'), r = tray.getBoundingClientRect(), side = r.left * tray.offsetWidth / r.width + m.x - 2, full = w.querySelector('.up-im3__bay').offsetHeight,
+      over = 10, under = full - m.h - 4, far = q.phone ? Math.max(2300, Math.ceil((m.h - at) * (1 + m.w / 2 / side))) : Math.ceil(at * (1 + m.h / (over + under))),
+      eye = q.phone ? '50% 30%' : `${at}px ${(100 * over / (over + under)).toFixed(1)}%`;   /* the raised cover comes closer and looks bigger: phones let it reach the edge of the screen, wider screens the space around the pass, never the tabs below */
+    q.wing = Math.max(0, Math.min(80, Math.floor(side - m.x)));
+    const box = `left:0;top:0;width:${m.w}px;height:${m.h}px;perspective:${far}px;perspective-origin:${eye}`, flap = q.phone ? `left:0;top:${at}px;width:100%;height:${m.h - at}px` : `left:0;top:0;width:${at}px;height:100%`;
+    q.fold = im3Add(q, q.sky, `<div class="up-im3__swing" style="left:${-q.wing}px;right:${-q.wing}px"><div class="up-im3__fold${q.phone ? ' is-tall' : ''}" style="${box}"><div class="up-im3__flap" style="${flap}"><i class="up-im3__air"></i><div class="up-im3__front"><i class="up-im3__dim"></i></div><div class="up-im3__cover"><span>${q.local
+      ? '<svg viewBox="-12 -24 24 28"><path fill-rule="evenodd" d="M0-21a8 8 0 0 0-8 8c0 6 8 13 8 13s8-7 8-13a8 8 0 0 0-8-8zm0 5.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/></svg>' : IM_PLANE}</span><i class="up-im3__dim"></i></div></div></div></div>`);
+    q.swing = q.fold; q.fold = q.swing.firstElementChild; q.half = main; (q.also ||= []).push(main); q.pass.style.overflow = 'visible'; main.style.overflow = 'hidden'; main.style.borderRadius = q.phone ? '20px 20px 0 0' : '24px 0 0 24px'; q.stub.style.borderRadius = q.phone ? '0 0 20px 20px' : '0 24px 24px 0';   /* each half rounds its own corners: Safari cuts the turning stub short when the pass does it */
+    q.flap = q.fold.firstElementChild; [q.air, ...q.sides] = q.flap.children; q.turn90 = 90 + (q.phone ? Math.atan((at - .3 * m.h) / far) * 180 / Math.PI : 0);                      /* the angle at which the page is seen exactly edge-on */
+    [q.castStub, , q.castFlap] = im3Under(q, `width:${m.w - 2}px;height:${m.h - 2}px`,
+      `<i style="${im3StubBox(q)}"></i><i style="${q.phone ? `left:0;top:0;width:100%;height:${at}px;border-radius:20px 20px 0 0` : `left:${at}px;top:0;right:0;height:100%`}"></i><b style="perspective:${far}px;perspective-origin:${eye}"><i style="${flap};transform-origin:${q.phone ? '50% 0' : '100% 50%;border-radius:24px 0 0 24px'}"></i></b>`); q.castFlap = q.castFlap.firstElementChild;
     q.notch = parseFloat(getComputedStyle(q.pass).getPropertyValue('--n')) || 10;
     const copy = main.cloneNode(true); copy.style.cssText = `position:absolute;left:0;top:${q.phone ? -at : 0}px;width:${m.w}px;height:${m.h}px`; q.air.nextElementSibling.prepend(copy); im3Put(copy, 0, 0); q.ink = copy.querySelector('.up-im3__trail').getContext('2d');
     q.dims = [...q.fold.querySelectorAll('.up-im3__dim')]; q.cast = im3Add(q, main, `<i class="up-im3__cast" style="${q.phone ? `left:0;right:0;top:0;height:${at}px` : `left:${at}px;top:0;bottom:0;right:0`}"></i>`);
-    q.crease = im3Add(q, main, `<i class="up-im3__crease" style="${q.phone ? `left:0;right:0;top:${at - 14}px;height:28px` : `top:0;bottom:0;left:${at - 14}px;width:28px`}"></i>`); q.foil = im3Add(q, q.flap.lastElementChild, '<i class="up-im3__sheen up-im3__sheen--foil"></i>');
-    q.full = w.querySelector('.up-im3__bay').offsetHeight; q.mid = q.phone ? -Math.max(0, m.h - 2 * at + 26) : at * 1.5 - (m.x + (q.W - 2 * m.x) / 2 - m.x);                                             /* how far from the middle the folded ticket sits (phones: its cover is longer than what it covers) */
+    q.creases = [main, copy].map(el => im3Add(q, el, `<i class="up-im3__crease" style="${q.phone ? `left:0;right:0;top:${at - 14}px;height:28px` : `top:0;bottom:0;left:${at - 14}px;width:28px`}"></i>`)); q.foil = im3Add(q, q.flap.lastElementChild, '<i class="up-im3__sheen up-im3__sheen--foil"></i>');
+    q.full = full; q.mid = q.phone ? -Math.max(0, m.h - 2 * at + 26) : at * 1.5 - (m.x + (q.W - 2 * m.x) / 2 - m.x);                                             /* how far from the middle the folded ticket sits (phones: its cover is longer than what it covers) */
   },
   draw(w, q, u){
     const m = q.main, H = q.phone ? q.at : m.h, slide = im3Out(im3P(u, 270, 500)), open = im3Io(im3P(u, 570, 700), 1.75, 2.35), a = 180 * (1 - open), k = a * Math.PI / 180, flat = open >= 1, T = q.phone ? 1240 : 1010;
     const off = -q.mid * (1 - open), dy = (q.phone ? off : 0) - (1 - slide) * (H + 24 + (q.phone ? off : 0)), dx = q.phone ? 0 : off, move = `translate(${im3Px(dx)},${im3Px(dy)})`;
-    q.lift.style.transform = move; q.fold.style.transform = `translate(${im3Px(dx)},${im3Px(dy + q.bar.now.h - q.strip)})`; q.pass.style.visibility = slide > 0 ? '' : 'hidden'; q.fold.style.visibility = slide > 0 && !flat ? 'visible' : 'hidden';
-    q.clip.style.transition = 'none'; q.clip.style.clipPath = slide < 1 ? 'inset(0)' : '';                                                                                   /* it comes from under the strip, not over it */
-    q.fold.style.clipPath = slide < 1 || q.dr < 1 ? `inset(${im3Px(slide < 1 ? -dy : -400)} -80px ${im3Px(m.h - (q.full * q.dr - dy))} -80px)` : 'none';
-    q.pass.style.clipPath = flat ? 'none' : q.phone ? `inset(0 0 calc(100% - ${q.at + 1}px) 0)` : `inset(0 0 0 ${q.at - 1}px)`;
+    q.lift.style.transform = move; const top = q.bar.now.h - Math.max(0, 16 * im3P(u, 600, 120));                                          /* the cover is only ever seen inside the drawer (once it is in, its raised corner may just touch the strip): nothing jumps out over the tabs */
+    q.swing.style.top = im3Px(top); q.swing.style.height = im3Px(q.bar.now.h - top + q.full * q.dr); q.fold.style.transform = `translate(${im3Px(q.wing + m.x + dx)},${im3Px(m.y + dy + q.bar.now.h - q.strip - top)})`; q.pass.style.visibility = slide > 0 ? '' : 'hidden'; q.fold.style.visibility = slide > 0 && !flat ? 'visible' : 'hidden';
+    q.clip.style.transition = 'none'; q.clip.style.overflow = 'clip visible'; q.clip.style.clipPath = slide < 1 || q.dr < 1 ? `inset(${im3Px(slide < 1 ? 0 : -16)} 0 ${im3Px(-q.full * q.dr * (1 - q.dr))})` : '';                                                                                   /* it comes from under the strip, not over it */
+    q.half.style.clipPath = flat ? 'none' : q.phone ? `inset(0 0 calc(100% - ${q.at + 1}px) 0)` : `inset(0 0 0 ${q.at - 1}px)`;
     q.castFlap.style.transform = q.flap.style.transform = `rotate${q.phone ? 'X' : 'Y'}(${a.toFixed(2)}deg)`; q.air.style.opacity = Math.abs(Math.sin(2 * k)).toFixed(3); if (q.phone) q.air.style.borderRadius = q.castFlap.style.borderRadius = a > 90 ? '0 0 20px 20px' : 0; q.under.style.visibility = q.pass.style.visibility;
+    q.sides.forEach((el, i) => { el.style.visibility = (a < q.turn90) === !i ? 'inherit' : 'hidden'; });                                                                    /* a flat page with one side showing at a time. Two real sides in 3D look different in Safari: it shows the words through the cover */
     q.dims[0].style.opacity = (.62 * Math.sin(Math.min(k, Math.PI / 2))).toFixed(3); q.dims[1].style.opacity = (.55 * Math.sin(Math.max(k, Math.PI / 2))).toFixed(3); q.cast.style.opacity = (.85 * Math.pow(Math.sin(k / 2), 1.2)).toFixed(3);
-    q.crease.style.opacity = flat ? (.3 * (1 - im3Io(im3P(u, 1270, 420), 1.2, 1.4))).toFixed(3) : 0;
+    const cr = (.3 * (1 - im3Io(im3P(u, 1020, 480), 1.3, 1.5))).toFixed(3); q.creases.forEach(el => { el.style.opacity = cr; });
     const st = im3P(u, T, 760), turn = 88 * (1 - im3Spring(st)); q.pass.style.setProperty('--n', `${(q.notch * im3P(st, 0, .3)).toFixed(1)}px`); q.stub.style.visibility = turn > 87 ? 'hidden' : ''; q.stub.style.transform = `perspective(1500px) ${q.phone ? `rotateX(${(-turn).toFixed(2)}deg)` : `rotateY(${turn.toFixed(2)}deg)`}`;
     q.castStub.style.visibility = slide > 0 && turn <= 87 ? '' : 'hidden'; q.castStub.style.transform = q.stub.style.transform;
     q.stub.style.setProperty('--shade', im3Clamp(turn / 100).toFixed(3)); q.stub.style.setProperty('--seen', im3Clamp((66 - turn) / 30).toFixed(3));
