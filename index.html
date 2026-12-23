@@ -2699,27 +2699,39 @@ body.nt-lock .rc-toast{z-index:260}
 .up-im3__lock{margin-top:15px}.up-im3__on{margin-top:13px}.up-im3 .up-im3__rail{height:80px;padding-bottom:0}
 .up-im3__stub{padding-top:24px;padding-bottom:22px}.up-im3__date{margin-top:14px}.up-im3 .up-im3__x{top:16px}
 }
-/* the strip while the pass is closed: this is what has to win a click, so it gets a taller bar, a window with a plane that takes off every few seconds, the deadline in a pill
-   and a real button. It all calms down to one quiet line when the pass opens, where "Express Interest" is the only button */
-.up-im3.is-shut .up-im3__strip{height:84px;gap:16px}
-.up-im3.is-shut .up-im3__ic{width:56px;height:56px;margin:0 0 0 -4px}
-.up-im3.is-shut .up-im3__txt b{display:block;font-size:18px;line-height:26px;letter-spacing:-.02em}
-.up-im3.is-shut .up-im3__due{padding:0 8px 0 0;border:0}
-.up-im3.is-shut .up-im3__due i{position:relative}
-.up-im3.is-shut .up-im3__due i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--red);animation:im3Dot 2.4s ease-out infinite}
-.up-im3.is-shut .up-im3__cta{--cut:44px;position:relative;gap:16px;height:42px;padding:0 0 0 18px;border-radius:11px;font-size:14px;   /* a small ticket: the arrow is its tear-off stub. It stays still, the plane does the moving */
-  background:radial-gradient(circle 5px at calc(100% - var(--cut)) 0,#0000 96%,#fff) top/100% 51% no-repeat,radial-gradient(circle 5px at calc(100% - var(--cut)) 100%,#0000 96%,#fff) bottom/100% 51% no-repeat;
-  filter:drop-shadow(0 0 .6px rgba(90,30,40,.45)) drop-shadow(0 4px 6px rgba(90,30,40,.16));transition:transform .2s,filter .2s}
-.up-im3.is-shut .up-im3__cta::before{content:"";position:absolute;right:calc(var(--cut) - .75px);top:9px;bottom:9px;border-left:1.5px dashed rgba(90,30,40,.28)}
-.up-im3.is-shut .up-im3__cta svg{width:var(--cut);height:16px;color:#C81B2A;stroke-width:2.8;transition:transform .2s}
-.up-im3.is-shut .up-im3__strip:hover .up-im3__cta{transform:translateY(-1px);filter:drop-shadow(0 0 .6px rgba(90,30,40,.6)) drop-shadow(0 7px 9px rgba(90,30,40,.24))}
+/* the strip while the pass is closed: a night sky with a plane that takes off in its window every few seconds. Same height as the open strip, so only the colours change:
+   the night is a layer of its own that fades away when the pass opens */
+.up-im3 .up-im3__strip{position:relative}
+.up-im3__strip>:not(.up-im3__night){position:relative}
+.up-im3__night{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .26s;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#D9D2FF 20%,#F0505A 50%,#D9D2FF 80%,transparent) top/100% 1px no-repeat,radial-gradient(440px 150px at 7% 150%,rgba(240,80,90,.24),transparent 70%),radial-gradient(520px 170px at 64% -60%,rgba(150,130,255,.44),transparent 70%),linear-gradient(90deg,#10162A 0,#1A2238 42%,#1F1E3E 72%,#121729)}
+.up-im3__night i{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#EDEBFF;box-shadow:0 0 6px 2px rgba(200,190,255,.5);opacity:.7}
+.up-im3.is-shut .up-im3__night{opacity:1}
+.up-im3.is-shut .up-im3__night i{animation:im3Star 6s var(--d) ease-in-out infinite}
+.up-im3.is-shut .up-im3__strip:hover{background:none}
+.up-im3.is-shut .up-im3__strip:focus-visible{outline-color:#D9D2FF}
+.up-im3__ic::before{content:"";position:absolute;inset:6.25%;border-radius:50%;opacity:0;box-shadow:0 0 0 3px rgba(200,190,255,.18),0 0 18px rgba(160,140,255,.6);transition:opacity .26s}
+.up-im3__ic .is-moon{opacity:0;transition:opacity .26s}
+.up-im3__ic :is(.is-far,.is-near,.is-fly) path{transition:fill .26s}
+.up-im3.is-shut .up-im3__ic::before,.up-im3.is-shut .up-im3__ic .is-moon{opacity:1}
+.up-im3.is-shut .up-im3__ic :is(.is-far,.is-near) path{fill:#AC9DF2}
+.up-im3.is-shut .up-im3__ic .is-fly path{fill:#1A1640}
+.up-im3__ic .is-fly{transform-origin:28px 28px}
+.up-im3.is-shut .up-im3__txt{font-size:14.5px;color:#CFCBE6}
+.up-im3.is-shut .up-im3__txt b{color:#DDD7FF}
+.up-im3.is-shut .up-im3__due{gap:7px;height:28px;margin-right:10px;padding:0 12px;border:0;border-radius:99px;font-size:12.5px;font-weight:600;color:#FFD9DC;background:rgba(240,80,90,.15);box-shadow:inset 0 0 0 1px rgba(240,80,90,.38)}
+.up-im3.is-shut .up-im3__due i{position:relative;width:7px;height:7px;background:#F0505A}
+.up-im3.is-shut .up-im3__due i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#F0505A;animation:im3Dot 2.4s ease-out infinite}
+.up-im3.is-shut .up-im3__cta{gap:5px;height:38px;padding:0 14px 0 18px;border-radius:99px;font-size:14px;color:#16132E;background:linear-gradient(135deg,#fff,#E4DEFF 55%,#C7BBFF);box-shadow:0 6px 18px rgba(150,130,255,.32),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .2s,box-shadow .2s}
+.up-im3.is-shut .up-im3__cta svg{transition:transform .2s}
+.up-im3.is-shut .up-im3__strip:hover .up-im3__cta{transform:translateY(-1px);box-shadow:0 10px 24px rgba(150,130,255,.5),inset 0 1px 0 rgba(255,255,255,.8)}
 .up-im3.is-shut .up-im3__strip:hover .up-im3__cta svg{transform:translateY(2px)}
 .up-im3.is-shut .up-im3__strip:active .up-im3__cta{transform:scale(.98)}
 .up-im3.is-shut .up-im3__ic .is-fly{animation:im3Fly 6.4s infinite}
 .up-im3.is-shut .up-im3__ic .is-fly--pin{animation-name:im3Hop}
 .up-im3.is-shut .up-im3__ic .is-far{animation:im3Drift 13s linear infinite}
 .up-im3.is-shut .up-im3__ic .is-near{animation:im3Drift 8s linear infinite}
-@media (min-width:641px) and (max-height:740px){.up-im3.is-shut .up-im3__strip{height:74px}.up-im3.is-shut .up-im3__ic{width:50px;height:50px}}
+@keyframes im3Star{0%,100%{opacity:.25}50%{opacity:1}}
 @keyframes im3Fly{0%,30%{transform:none;animation-timing-function:ease-in-out}15%,42%{transform:translate(0,-1.5px);animation-timing-function:ease-in-out}52%{transform:translate(-2.5px,2.5px);animation-timing-function:cubic-bezier(.6,0,.85,.5)}
   63%{transform:translate(38px,-38px);animation-timing-function:step-end}63.1%{transform:translate(-38px,38px);animation-timing-function:cubic-bezier(.12,.65,.3,1)}82%,100%{transform:none}}   /* hover, dip, take off to the top right, come back in from the bottom left */
 @keyframes im3Hop{0%,52%,82%,100%{transform:none}60%{transform:translateY(-6px)}68%{transform:none}74%{transform:translateY(-2px)}}
@@ -2743,12 +2755,13 @@ body.nt-lock .rc-toast{z-index:260}
 .up-im3__due{grid-column:1/3;padding:0;border:0;font-size:12.5px}
 .up-im3__cta{gap:6px;height:24px;padding:0;font-size:12.5px}
 .up-im3 .up-im3__strip{align-content:start}
-.up-im3.is-shut .up-im3__strip{height:auto;gap:0 13px;padding:17px 16px 18px}
-.up-im3.is-shut .up-im3__ic{grid-row:1/3;align-self:start;margin:0 0 0 -3px}
-.up-im3.is-shut .up-im3__txt b{font-size:15.5px;line-height:21px}
-.up-im3.is-shut .up-im3__due{grid-column:2/-1;justify-self:start;height:20px;margin-top:9px;padding:0 0 0 4px;font-size:12.5px}
-.up-im3.is-shut .up-im3__cta{grid-column:1/-1;justify-content:center;height:46px;margin-top:14px;padding:0 var(--cut) 0 0}
-.up-im3.is-shut .up-im3__cta svg{position:absolute;right:0;top:15px}
+.up-im3.is-shut .up-im3__strip{gap:0 13px;padding:17px 16px 18px}
+.up-im3.is-shut .up-im3__ic{grid-row:1/3;align-self:start;width:48px;height:48px;margin:0 0 0 -3px}
+.up-im3__night i{--x:93%!important;--y:9%!important}.up-im3__night i:nth-child(2){--x:87%!important;--y:51%!important}.up-im3__night i:nth-child(3){--x:5%!important;--y:55%!important}.up-im3__night i:nth-child(n+4){display:none}   /* clear of the text */
+.up-im3.is-shut .up-im3__txt{font-size:13px}
+.up-im3.is-shut .up-im3__txt b{display:block;font-size:15.5px;line-height:21px;letter-spacing:-.02em}
+.up-im3.is-shut .up-im3__due{grid-column:2/-1;justify-self:start;height:27px;margin:10px 0 0;padding:0 11px;font-size:12px}
+.up-im3.is-shut .up-im3__cta{grid-column:1/-1;justify-content:center;height:46px;margin-top:15px;padding:0}
 .up-im3__bay{padding:0 10px 18px}
 .up-im3__pass{display:block;height:auto;border-radius:20px;background:none;-webkit-mask:none;mask:none}
 .up-im3__pass::after{display:none}
@@ -5758,11 +5771,11 @@ const im3Seal = pct => {
           <g stroke-width="6.8" stroke-linecap="round">${Array.from({ length:24 }, (_, i) => `<path d="M${at(36.5, i)}L${at(43.5, i)}" stroke="${i < Math.round(pct * .24) ? 'url(#im3SealG)' : '#D5E3DA'}"/>`).join('')}</g>
           <circle cx="50" cy="50" r="36" fill="#fff"/><circle cx="50" cy="50" r="31.5" fill="none" stroke="#0B7F42" stroke-opacity=".28" stroke-dasharray="1.5 2.6"/></svg><b aria-hidden="true">${pct}<i>%</i></b></span>`;
 };
-/* the window in the strip: a sunset sky with clouds drifting past, and the plane (or the pin, when the campus is in the learner's own city) */
+/* the window in the strip: a sunset sky (moonlight while the pass is closed) with clouds drifting past, and the plane (or the pin, when the campus is in the learner's own city) */
 const im3Window = local => {
   const cloud = (x, y, k, o) => [0, 64].map(d => `<path transform="translate(${x + d} ${y}) scale(${k})" fill="#fff" fill-opacity="${o}" d="M4 10a4 4 0 0 1 .6-7.9A5.5 5.5 0 0 1 15 3.5 3.3 3.3 0 0 1 16 10z"/>`).join('');
-  return `<svg viewBox="0 0 56 56"><defs><linearGradient id="im3Sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3A1331"/><stop offset=".52" stop-color="#84334F"/><stop offset=".8" stop-color="#E8866B"/><stop offset="1" stop-color="#FBC79B"/></linearGradient><clipPath id="im3Pane"><circle cx="28" cy="28" r="22"/></clipPath></defs>
-          <circle cx="28" cy="28" r="24.5" fill="#fff"/><circle cx="28" cy="28" r="22" fill="url(#im3Sky)"/>
+  return `<svg viewBox="0 0 56 56"><defs><linearGradient id="im3Sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3A1331"/><stop offset=".52" stop-color="#84334F"/><stop offset=".8" stop-color="#E8866B"/><stop offset="1" stop-color="#FBC79B"/></linearGradient><radialGradient id="im3Moon" cx=".35" cy=".3" r=".75"><stop stop-color="#fff"/><stop offset="1" stop-color="#C9BEFF"/></radialGradient><clipPath id="im3Pane"><circle cx="28" cy="28" r="24.5"/></clipPath></defs>
+          <circle cx="28" cy="28" r="24.5" fill="#fff"/><circle cx="28" cy="28" r="22" fill="url(#im3Sky)"/><circle class="is-moon" cx="28" cy="28" r="24.5" fill="url(#im3Moon)"/>
           <g clip-path="url(#im3Pane)"><g class="is-far">${cloud(14, 11, .6, .24)}${cloud(48, 17, .5, .2)}</g><g class="is-near">${cloud(6, 36, .9, .5)}${cloud(38, 41, 1, .62)}</g>
           <g class="is-fly${local ? ' is-fly--pin' : ''}">${local ? '<path fill="#fff" fill-rule="evenodd" transform="translate(28 39)" d="M0-21a8 8 0 0 0-8 8c0 6 8 13 8 13s8-7 8-13a8 8 0 0 0-8-8zm0 5.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/>'
             : '<path fill="#fff" transform="translate(28 28) rotate(45) translate(-11.5 -12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>'}</g></g></svg>`;
@@ -5791,6 +5804,7 @@ function immHero(tabs){
     </div>
     <div class="up-im3__tray">
       <button type="button" class="up-im3__strip" data-im3 aria-expanded="${still}" aria-controls="upIm3Drawer">
+        <span class="up-im3__night" aria-hidden="true">${[[21, 84, 0], [36, 20, -1.5], [47, 81, -3.4], [58.5, 22, -4.6], [28, 17, -2.4]].map(([x, y, d]) => `<i style="--x:${x}%;--y:${y}%;--d:${d}s"></i>`).join('')}</span>
         <span class="up-im3__ic" aria-hidden="true">${im3Window(local)}</span>
         <span class="up-im3__txt"><b>Spend 5 days on campus in Singapore.</b> An optional immersion, ${SG.dates}.</span>
         <span class="up-im3__due"><i aria-hidden="true"></i>Opt-in closes in ${SG.closes} days</span>
@@ -5904,7 +5918,7 @@ function im3Trail(q, s, fade){
     side(1); side(-1); c.fill(); });
   c.globalAlpha = 1;
 }
-/* the strip changes too: a tall bar with a button while the pass is closed, one quiet line while it is open. The old look fades out, the new one fades in, and the bar and the
+/* the strip changes too: a night sky with a button while the pass is closed, one quiet line while it is open. The old look fades out, the new one fades in, and the bar and the
    window ease from one size to the other throughout */
 const im3Dress = (w, open) => { w.classList.toggle('is-shut', !open); w.querySelector('[data-im3-l]').textContent = `${open ? 'Hide' : 'View'} boarding pass`; };
 function im3Bar(w, phone){
