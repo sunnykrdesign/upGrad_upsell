@@ -2572,11 +2572,11 @@ body.nt-lock .rc-toast{z-index:260}
 @media (prefers-reduced-motion:reduce){.up-ab2.up-sp2.is-open .up-sp2-card{animation:none}.up-sp2-card{transition:none}}
 .up-sp2-card .up-ab2-card__meta{margin-bottom:18px}
 /* ─── I3 · Immersion option 11 · "Sunset skyline" boarding pass, in a drawer under a light program header ───
-   One card, top to bottom: white program header, lilac strip, drawer with the pass (plum with a sunset photo of Marina Bay, and a paper stub), tabs.
+   One card, top to bottom: white program header, peach strip, drawer with the pass (plum with a sunset photo of Marina Bay, and a paper stub), tabs.
    Everything here is the resting look. The opening flight (drawer, plane, pass, stub) is drawn by im3Frame in the script.
    Sizes are written at 100% page zoom, so the card cancels the page's own 90% (zoom:1.1111). Phones get their own stacked layout at the end. */
 .up-im3{--ink:#1B1220;--mut:#6A5E66;--red:#D41F2E;--plum:#2E0F29;--fm:#E3CFD6;--gold:#F6CDAE;
-  --paper:linear-gradient(180deg,#DAD4F2 0,#C8C0EA 45%,#D3CCF0);--dots:#CFC6EE;--cast:60,35,100;   /* the drawer: its colour, the perforation (the drawer showing through) and the tint of its shadows */
+  --paper:linear-gradient(180deg,#FBDFCD 0,#FCE6D8 40%,#FDEDE3);--dots:#FCE6D8;   /* the drawer: its colour, and the perforation (the drawer showing through) */
   --n:12px;--seam:820px;--ph:312px;
   zoom:1.1111;position:relative;width:1152px;margin:14px auto 0;border-radius:28px;background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(70,30,30,.04),0 28px 60px -24px rgba(90,40,30,.18)}
 .up-im3 svg{display:block}
@@ -2596,16 +2596,16 @@ body.nt-lock .rc-toast{z-index:260}
 .up-im3__seal b{position:absolute;left:0;right:0;top:25px;font-size:21px;font-weight:600;line-height:28px;letter-spacing:-.04em;text-align:center}
 .up-im3__seal b i{margin-left:1px;font-size:.58em;font-style:normal;letter-spacing:0;color:var(--mut)}
 /* strip and drawer */
-.up-im3__tray{position:relative;background:var(--paper);box-shadow:inset 0 14px 16px -18px rgba(var(--cast),.55)}
-.up-im3 .up-im3__strip{display:flex;align-items:center;gap:14px;width:100%;height:64px;padding:0 34px 0 36px;font:inherit;color:inherit;text-align:left;cursor:pointer;background:radial-gradient(620px 130px at 24% -30px,rgba(255,255,255,.55),transparent 72%);transition:background-color .2s}
-.up-im3:not(.is-open) .up-im3__strip:hover{background-color:rgba(255,255,255,.28)}
+.up-im3__tray{position:relative;background:var(--paper);box-shadow:inset 0 12px 16px -18px rgba(120,50,20,.4)}
+.up-im3 .up-im3__strip{display:flex;align-items:center;gap:14px;width:100%;height:64px;padding:0 34px 0 36px;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .2s}
+.up-im3:not(.is-open) .up-im3__strip:hover{background:rgba(255,255,255,.28)}
 .up-im3 .up-im3__strip:focus-visible{outline-offset:-4px;border-radius:8px}
 .up-im3__ic{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:#3A1331}
 .up-im3__ic svg{width:15px;height:15px;fill:#FFE3CC;transform:rotate(45deg);transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
 .up-im3__strip:hover .up-im3__ic svg{transform:rotate(45deg) translateY(-2px)}
-.up-im3__txt{flex:1;font-size:14px;line-height:20px;color:#4B3F55}
+.up-im3__txt{flex:1;font-size:14px;line-height:20px;color:#5E4A50}
 .up-im3__txt b{font-weight:600;color:var(--ink)}
-.up-im3__due{display:flex;align-items:center;gap:8px;height:20px;padding-right:22px;border-right:1px solid rgba(var(--cast),.28);font-size:13px;font-weight:500;white-space:nowrap;color:#A01320}
+.up-im3__due{display:flex;align-items:center;gap:8px;height:20px;padding-right:22px;border-right:1px solid rgba(80,30,40,.18);font-size:13px;font-weight:500;white-space:nowrap;color:#A81624}
 .up-im3__due i,.up-im3__left i{width:6px;height:6px;flex:none;border-radius:50%;background:var(--red)}
 .up-im3__cta{display:flex;align-items:center;gap:8px;padding-left:8px;font-size:13.5px;font-weight:600;white-space:nowrap}
 .up-im3__cta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
@@ -2614,7 +2614,7 @@ body.nt-lock .rc-toast{z-index:260}
 .up-im3.is-open .up-im3__drawer{grid-template-rows:1fr}
 .up-im3__clip{position:relative;min-height:0;overflow:hidden}
 .up-im3__bay{padding:0 22px 26px}
-.up-im3__lift{filter:drop-shadow(0 1px 2px rgba(var(--cast),.22)) drop-shadow(0 20px 13px rgba(var(--cast),.26))}
+.up-im3__lift{filter:drop-shadow(0 1px 2px rgba(90,30,30,.14)) drop-shadow(0 16px 18px rgba(130,55,40,.2))}
 /* the opening: a veil in the drawer's own colour draws back over the pass; a plane flies a U in front of it, blended in at first and clear by the end */
 .up-im3__veilout{position:absolute;left:0;bottom:0;width:calc(100% + 2*var(--fe,150px) + 90px);top:calc(var(--sh,64px) * -1);z-index:4;visibility:hidden;pointer-events:none;will-change:transform;background:var(--paper);
   -webkit-mask:linear-gradient(96deg,transparent 46px,rgba(0,0,0,.5) calc(46px + var(--fe,150px)*.42),#000 calc(46px + var(--fe,150px)));mask:linear-gradient(96deg,transparent 46px,rgba(0,0,0,.5) calc(46px + var(--fe,150px)*.42),#000 calc(46px + var(--fe,150px)))}
@@ -5657,7 +5657,7 @@ function i2Fly(el){
 new MutationObserver(() => document.querySelectorAll('[data-up-bp]:not([data-fly])').forEach(el => { el.dataset.fly = 1; i2Fly(el); }))
   .observe(document.body, { childList:true, subtree:true });
 /* ─── I3 · Immersion option 11 · "Sunset skyline" boarding pass ───
-   The whole program header becomes one light card: course details, a lilac strip, a drawer with the pass, and the tabs (passed in by program.js).
+   The whole program header becomes one light card: course details, a peach strip, a drawer with the pass, and the tabs (passed in by program.js).
    Opening: the drawer opens, then the pass appears in the wake of a plane that flies a U across it, leaning left. The plane and its trail start out blended into the
    background and only reach full strength on the way up; the plane ends in the sunset, where the "Singapore campus" tag pops up, while the stub unfolds from the
    perforation (im3Frame). The same-city state has no plane, only the reveal.
