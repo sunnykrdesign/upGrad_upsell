@@ -2598,18 +2598,20 @@ body.nt-lock .rc-toast{z-index:260}
 /* strip and drawer */
 .up-im3__tray{position:relative;background:var(--paper);box-shadow:inset 0 12px 16px -18px rgba(120,50,20,.4)}
 .up-im3 .up-im3__strip{display:flex;align-items:center;gap:14px;width:100%;height:64px;padding:0 34px 0 36px;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .2s}
-.up-im3:not(.is-open) .up-im3__strip:hover{background:rgba(255,255,255,.28)}
+.up-im3.is-shut .up-im3__strip:hover{background:rgba(255,255,255,.28)}
 .up-im3 .up-im3__strip:focus-visible{outline-offset:-4px;border-radius:8px}
-.up-im3__ic{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:#3A1331}
-.up-im3__ic svg{width:15px;height:15px;fill:#FFE3CC;transform:rotate(45deg);transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
-.up-im3__strip:hover .up-im3__ic svg{transform:rotate(45deg) translateY(-2px)}
+.up-im3__ic{width:36px;height:36px;flex:none;margin:0 -2px;transform-origin:0 50%}   /* a plane window at sunset */
+.up-im3__ic svg{width:100%;height:100%;overflow:visible}
+.up-im3__ic :is(.is-dots,.is-ping){fill:none;opacity:0;transform-origin:28px 28px}
+.up-im3__ic .is-dots{stroke:#3A1331;stroke-width:1.2;stroke-dasharray:.1 5.6;stroke-linecap:round}
+.up-im3__ic .is-ping{stroke:#C8505A;stroke-width:1.6}
 .up-im3__txt{flex:1;font-size:14px;line-height:20px;color:#5E4A50}
 .up-im3__txt b{font-weight:600;color:var(--ink)}
 .up-im3__due{display:flex;align-items:center;gap:8px;height:20px;padding-right:22px;border-right:1px solid rgba(80,30,40,.18);font-size:13px;font-weight:500;white-space:nowrap;color:#A81624}
 .up-im3__due i,.up-im3__left i{width:6px;height:6px;flex:none;border-radius:50%;background:var(--red)}
 .up-im3__cta{display:flex;align-items:center;gap:8px;padding-left:8px;font-size:13.5px;font-weight:600;white-space:nowrap}
 .up-im3__cta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
-.up-im3.is-open .up-im3__cta svg{transform:rotate(180deg)}
+.up-im3.is-open:not(.is-shut) .up-im3__cta svg{transform:rotate(180deg)}
 .up-im3__drawer{display:grid;grid-template-rows:0fr}
 .up-im3.is-open .up-im3__drawer{grid-template-rows:1fr}
 .up-im3__clip{position:relative;min-height:0;overflow:hidden}
@@ -2698,6 +2700,37 @@ body.nt-lock .rc-toast{z-index:260}
 .up-im3__lock{margin-top:15px}.up-im3__on{margin-top:13px}.up-im3 .up-im3__rail{height:80px;padding-bottom:0}
 .up-im3__stub{padding-top:24px;padding-bottom:22px}.up-im3__date{margin-top:14px}.up-im3 .up-im3__x{top:16px}
 }
+/* the strip while the pass is closed: this is what has to win a click, so it gets a taller bar, a window with a plane that takes off every few seconds, the deadline in a pill
+   and a real button. It all calms down to one quiet line when the pass opens, where "Express Interest" is the only button */
+.up-im3.is-shut .up-im3__strip{height:84px;gap:16px}
+.up-im3.is-shut .up-im3__ic{width:56px;height:56px;margin:0 0 0 -4px}
+.up-im3.is-shut .up-im3__txt b{display:block;font-size:18px;line-height:26px;letter-spacing:-.02em}
+.up-im3.is-shut .up-im3__due{height:34px;padding:0 14px 0 13px;border:0;border-radius:99px;background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 1px rgba(168,22,36,.16)}
+.up-im3.is-shut .up-im3__due i{position:relative}
+.up-im3.is-shut .up-im3__due i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--red);animation:im3Dot 2.4s ease-out infinite}
+.up-im3.is-shut .up-im3__cta{position:relative;gap:13px;height:46px;padding:0 7px 0 20px;border-radius:99px;overflow:hidden;font-size:14.5px;color:#fff;
+  background:linear-gradient(180deg,#DD2433,#C81B2A);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 10px 18px -8px rgba(190,30,45,.6);transition:transform .2s,box-shadow .2s}
+.up-im3.is-shut .up-im3__cta svg{width:32px;height:32px;padding:8px;border-radius:50%;background:#fff;color:#C81B2A;stroke-width:2.8;transition:none}
+.up-im3.is-shut .up-im3__cta::after{content:"";position:absolute;inset:0;background:linear-gradient(108deg,transparent 38%,rgba(255,255,255,.4) 50%,transparent 62%);transform:translateX(-110%);animation:im3Shine 6.4s ease-in-out infinite}
+.up-im3.is-shut .up-im3__strip:hover .up-im3__cta{transform:translateY(-1px);background:linear-gradient(180deg,#C91C2B,#AC1321);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 14px 22px -8px rgba(190,30,45,.7)}
+.up-im3.is-shut .up-im3__strip:active .up-im3__cta{transform:scale(.98)}
+.up-im3.is-shut .up-im3__cta svg>*{animation:im3Nudge 6.4s ease-in-out infinite}
+.up-im3.is-shut .up-im3__ic .is-dots{opacity:.4;animation:im3Turn 26s linear infinite}
+.up-im3.is-shut .up-im3__ic .is-ping{animation:im3Ping 6.4s ease-out infinite}
+.up-im3.is-shut .up-im3__ic .is-fly{animation:im3Fly 6.4s infinite}
+.up-im3.is-shut .up-im3__ic .is-fly--pin{animation-name:im3Hop}
+.up-im3.is-shut .up-im3__ic .is-far{animation:im3Drift 13s linear infinite}
+.up-im3.is-shut .up-im3__ic .is-near{animation:im3Drift 8s linear infinite}
+@media (min-width:641px) and (max-height:740px){.up-im3.is-shut .up-im3__strip{height:74px}.up-im3.is-shut .up-im3__ic{width:50px;height:50px}.up-im3.is-shut .up-im3__cta{height:44px}.up-im3.is-shut .up-im3__cta svg{width:30px;height:30px;padding:7px}}
+@keyframes im3Fly{0%,30%{transform:none;animation-timing-function:ease-in-out}15%,42%{transform:translate(0,-1.5px);animation-timing-function:ease-in-out}52%{transform:translate(-2.5px,2.5px);animation-timing-function:cubic-bezier(.6,0,.85,.5)}
+  63%{transform:translate(38px,-38px);animation-timing-function:step-end}63.1%{transform:translate(-38px,38px);animation-timing-function:cubic-bezier(.12,.65,.3,1)}82%,100%{transform:none}}   /* hover, dip, take off to the top right, come back in from the bottom left */
+@keyframes im3Hop{0%,52%,82%,100%{transform:none}60%{transform:translateY(-6px)}68%{transform:none}74%{transform:translateY(-2px)}}
+@keyframes im3Drift{to{transform:translateX(-64px)}}
+@keyframes im3Turn{to{transform:rotate(360deg)}}
+@keyframes im3Ping{0%,58%{transform:scale(.88);opacity:0}62%{opacity:.6}84%,100%{transform:scale(1.32);opacity:0}}
+@keyframes im3Dot{0%{transform:none;opacity:.5}70%,100%{transform:scale(3.2);opacity:0}}
+@keyframes im3Shine{0%,62%{transform:translateX(-110%)}80%,100%{transform:translateX(110%)}}
+@keyframes im3Nudge{0%,68%,92%,100%{transform:none}76%{transform:translateY(3px)}84%{transform:translateY(-1px)}}
 /* phones: the pass stacks (photo, details, then the stub under a horizontal perforation) */
 @media (max-width:640px){
 .up-im3{--n:10px;zoom:1;width:auto;margin:12px 0 0;border-radius:24px}
@@ -2715,6 +2748,13 @@ body.nt-lock .rc-toast{z-index:260}
 .up-im3__txt{grid-column:2/-1;font-size:13px;line-height:19px}
 .up-im3__due{grid-column:1/3;padding:0;border:0;font-size:12.5px}
 .up-im3__cta{gap:6px;height:24px;padding:0;font-size:12.5px}
+.up-im3 .up-im3__strip{align-content:start}
+.up-im3.is-shut .up-im3__strip{height:auto;gap:0 13px;padding:17px 16px 18px}
+.up-im3.is-shut .up-im3__ic{grid-row:1/3;align-self:start;margin:0 0 0 -3px}
+.up-im3.is-shut .up-im3__txt b{font-size:15.5px;line-height:21px}
+.up-im3.is-shut .up-im3__due{grid-column:2/-1;justify-self:start;height:28px;margin-top:9px;padding:0 11px 0 10px;font-size:12px}
+.up-im3.is-shut .up-im3__cta{grid-column:1/-1;justify-content:center;height:48px;margin-top:15px;padding:0 8px;font-size:15px}
+.up-im3.is-shut .up-im3__cta svg{position:absolute;right:8px;top:8px}
 .up-im3__bay{padding:0 10px 18px}
 .up-im3__pass{display:block;height:auto;border-radius:20px;background:none;-webkit-mask:none;mask:none}
 .up-im3__pass::after{display:none}
@@ -2793,7 +2833,7 @@ body:has(.up-im3) .up-ix__web{padding:14px}
 .pd:has(.up-im3) .cc__title{font-size:14.5px}
 .pd:has(.up-im3) .cc__chips .chip{font-size:10.5px}
 }
-@media (prefers-reduced-motion:reduce){.up-im3 *{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.up-im3 *,.up-im3 *::after{transition:none!important;animation:none!important}}
 
 /* ═════════ Program page · Notes tab (Figma 98:17259) ═════════ */
 .nt-head{display:flex;justify-content:space-between;align-items:center;margin-top:31px;padding-left:3px;min-height:44px}
@@ -5674,6 +5714,15 @@ const im3Seal = pct => {
           <g stroke-width="6.8" stroke-linecap="round">${Array.from({ length:24 }, (_, i) => `<path d="M${at(36.5, i)}L${at(43.5, i)}" stroke="${i < Math.round(pct * .24) ? 'url(#im3SealG)' : '#D5E3DA'}"/>`).join('')}</g>
           <circle cx="50" cy="50" r="36" fill="#fff"/><circle cx="50" cy="50" r="31.5" fill="none" stroke="#0B7F42" stroke-opacity=".28" stroke-dasharray="1.5 2.6"/></svg><b aria-hidden="true">${pct}<i>%</i></b></span>`;
 };
+/* the window in the strip: a sunset sky with clouds drifting past, and the plane (or the pin, when the campus is in the learner's own city) */
+const im3Window = local => {
+  const cloud = (x, y, k, o) => [0, 64].map(d => `<path transform="translate(${x + d} ${y}) scale(${k})" fill="#fff" fill-opacity="${o}" d="M4 10a4 4 0 0 1 .6-7.9A5.5 5.5 0 0 1 15 3.5 3.3 3.3 0 0 1 16 10z"/>`).join('');
+  return `<svg viewBox="0 0 56 56"><defs><linearGradient id="im3Sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3A1331"/><stop offset=".52" stop-color="#84334F"/><stop offset=".8" stop-color="#E8866B"/><stop offset="1" stop-color="#FBC79B"/></linearGradient><clipPath id="im3Pane"><circle cx="28" cy="28" r="22"/></clipPath></defs>
+          <circle class="is-ping" cx="28" cy="28" r="25"/><circle class="is-dots" cx="28" cy="28" r="27.3"/><circle cx="28" cy="28" r="24.5" fill="#fff"/><circle cx="28" cy="28" r="22" fill="url(#im3Sky)"/>
+          <g clip-path="url(#im3Pane)"><g class="is-far">${cloud(14, 11, .6, .24)}${cloud(48, 17, .5, .2)}</g><g class="is-near">${cloud(6, 36, .9, .5)}${cloud(38, 41, 1, .62)}</g>
+          <g class="is-fly${local ? ' is-fly--pin' : ''}">${local ? '<path fill="#fff" fill-rule="evenodd" transform="translate(28 39)" d="M0-21a8 8 0 0 0-8 8c0 6 8 13 8 13s8-7 8-13a8 8 0 0 0-8-8zm0 5.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/>'
+            : '<path fill="#fff" transform="translate(28 28) rotate(45) translate(-11.5 -12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>'}</g></g></svg>`;
+};
 let im3Open = false, im3Land = false, im3T = 0, im3Raf = 0;
 /* landing on the program page from another page counts as landing (runs before program.js re-renders on hashchange) */
 window.addEventListener('hashchange', e => { const was = '#' + (e.oldURL.split('#')[1] || ''); if (!/^#program/.test(was) && /^#program/.test(location.hash)) im3Land = true; });
@@ -5686,7 +5735,7 @@ function immHero(tabs){
   const still = im3Open;
   const clock = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.4"/></svg>';
   return `
-  <section class="up-im3${still ? ' is-open' : ''}" aria-labelledby="pd-title" data-im3-new>
+  <section class="up-im3${still ? ' is-open' : im3Land ? '' : ' is-shut'}" aria-labelledby="pd-title" data-im3-new>
     <div class="up-im3__head">
       <div class="up-im3__title"><h1 id="pd-title">Human Computer Interaction</h1>
         <p>Human-Computer Interaction (HCI) is the fascinating field focused on designing and improving how people interact with computers and digital systems.</p></div>
@@ -5698,7 +5747,7 @@ function immHero(tabs){
     </div>
     <div class="up-im3__tray">
       <button type="button" class="up-im3__strip" data-im3 aria-expanded="${still}" aria-controls="upIm3Drawer">
-        <span class="up-im3__ic" aria-hidden="true">${IM_PLANE}</span>
+        <span class="up-im3__ic" aria-hidden="true">${im3Window(local)}</span>
         <span class="up-im3__txt"><b>Spend 5 days on campus in Singapore.</b> An optional immersion, ${SG.dates}.</span>
         <span class="up-im3__due"><i aria-hidden="true"></i>Opt-in closes in ${SG.closes} days</span>
         <span class="up-im3__cta"><span data-im3-l>${still ? 'Hide' : 'View'} boarding pass</span>${ICON.down}</span>
@@ -5788,7 +5837,7 @@ function im3Measure(w){
   q.stubT = q.phone ? 930 : when(q.seam - 30);
   const cv = q.trail, r = Math.min(2, devicePixelRatio || 1); cv.width = main.w * r; cv.height = Math.min(main.h, 420) * r; cv.style.height = cv.height / r + 'px'; q.ctx = cv.getContext('2d'); q.ctx.scale(r, r);
   q.n.classList.add('is-rolling');
-  q.veilout.style.setProperty('--sh', `${$('strip').offsetHeight}px`); q.veilout.style.setProperty('--fe', `${q.fe}px`);
+  q.veilout.style.setProperty('--fe', `${q.fe}px`);
   return q;
 }
 const im3Air = t => im3Io(im3P(t, IM3_FLY[0], IM3_FLY[1] - IM3_FLY[0]), 1.35, 1.6);           /* how far along its path the plane is */
@@ -5811,17 +5860,38 @@ function im3Trail(q, s, fade){
     side(1); side(-1); c.fill(); });
   c.globalAlpha = 1;
 }
+/* the strip changes too: a tall bar with a button while the pass is closed, one quiet line while it is open. The old look fades out, the new one fades in, and the bar and the
+   window ease from one size to the other throughout */
+const im3Dress = (w, open) => { w.classList.toggle('is-shut', !open); w.querySelector('[data-im3-l]').textContent = `${open ? 'Hide' : 'View'} boarding pass`; };
+function im3Bar(w, phone){
+  const el = w.querySelector('.up-im3__strip'), ic = w.querySelector('.up-im3__ic'), text = [...w.querySelectorAll('.up-im3__txt,.up-im3__due,.up-im3__cta')], old = w.im3Q?.bar;
+  const look = () => ({ h:el.offsetHeight, size:ic.offsetWidth, x:ic.offsetLeft, y:phone ? ic.offsetTop + ic.offsetHeight / 2 : 0 });
+  [el, ic, ...text].forEach(n => n.removeAttribute('style'));
+  const done = w.classList.contains('is-shut') === !im3Open, from = look(); im3Dress(w, im3Open); const to = look(); if (!done) im3Dress(w, !im3Open);
+  return { w, el, ic, text, from, to, done, was:old ? old.now : from, op:old ? old.op : 1, o0:old ? old.op : 1, open:im3Open };
+}
+function im3Morph(q, p, t, swap){
+  const b = q.bar, m = k => b.was[k] + (b.to[k] - b.was[k]) * p; b.now = { h:m('h'), size:m('size'), x:m('x'), y:m('y') };
+  if (!b.done && t >= swap) { b.done = true; b.o0 = 0; b.t0 = swap; im3Dress(b.w, b.open); }
+  b.op = b.done ? b.o0 + (1 - b.o0) * im3P(t, b.t0 || 0, 170) : b.o0 * (1 - im3P(t, swap - 80, 80));
+  b.el.style.height = `${b.now.h.toFixed(1)}px`; q.veilout.style.setProperty('--sh', `${b.now.h.toFixed(1)}px`);
+  const at = b.done ? b.to : b.from;                                                                 /* where the stylesheet puts the window right now */
+  b.ic.style.transform = `translate(${(b.now.x - at.x).toFixed(1)}px,${(b.now.y - at.y).toFixed(1)}px) scale(${(b.now.size / at.size).toFixed(3)})`;
+  b.text.forEach(n => { n.style.opacity = b.op.toFixed(3); });
+}
 /* the three things that open and close the pass: the drawer (0 to 1), the veil's edge (px) and the stub's angle (degrees) */
 function im3Set(q, v){
   Object.assign(q, v);
   q.drawer.style.gridTemplateRows = `${q.dr.toFixed(4)}fr`;
-  q.veilout.style.visibility = q.edge > q.W + q.fe ? 'hidden' : 'visible'; q.veilout.style.transform = `translateX(${(q.edge - q.fe - 46).toFixed(1)}px)`;
-  q.pass.style.visibility = q.edge < q.main.x - 20 ? 'hidden' : '';                                  /* fully covered: nothing can show through at the drawer's edge */
+  const covered = q.edge < Math.max(2, q.main.x - 20);                                              /* then the drawer is simply empty: nothing can show through at its edge */
+  q.veilout.style.visibility = covered || q.edge > q.W + q.fe ? 'hidden' : 'visible'; q.veilout.style.transform = `translateX(${(q.edge - q.fe - 46).toFixed(1)}px)`;
+  q.pass.style.visibility = covered ? 'hidden' : '';
   q.stub.style.visibility = q.turn > 87 ? 'hidden' : ''; q.stub.style.transform = `perspective(1500px) ${q.phone ? `rotateX(${(-q.turn).toFixed(2)}deg)` : `rotateY(${q.turn.toFixed(2)}deg)`}`;
   q.stub.style.setProperty('--shade', im3Clamp(q.turn / 100).toFixed(3)); q.stub.style.setProperty('--seen', im3Clamp((66 - q.turn) / 30).toFixed(3));
 }
 function im3Frame(w, q, t){
   const s = im3Air(t), [x, y, h] = im3Spot(q, s), flying = !q.local && s > 0 && s < 1, st = im3P(t, q.stubT, 720);
+  im3Morph(q, im3Io(im3P(t, 0, 320), 1.5, 2.2), t, 80);
   im3Set(q, { dr:im3Io(im3P(t, 0, 350), 1.6, 2.6), edge:im3Veil(q, t), turn:88 * (1 - im3Spring(st)) });
   q.pass.style.setProperty('--pf', `${(im3Out(im3P(t, q.stubT - 60, 420)) * 100).toFixed(1)}%`);
   /* the plane: a soft hint at first, it comes into focus and grows while it turns upwards, then gets smaller again as it reaches the sky */
@@ -5845,7 +5915,7 @@ function im3Frame(w, q, t){
 function im3Rest(w){
   cancelAnimationFrame(im3Raf);
   const q = w.im3Q; w.im3Q = null;
-  if (q) { [q.drawer, q.veilout, q.sky, q.jet, q.glint, q.trail, q.photo, q.roll, q.tag, q.stub, q.pass, q.x, ...q.lines.map(l => l.el)].forEach(el => el.removeAttribute('style')); q.n.classList.remove('is-rolling'); q.trail.width = 0; }
+  if (q) { [q.drawer, q.veilout, q.sky, q.jet, q.glint, q.trail, q.photo, q.roll, q.tag, q.stub, q.pass, q.x, q.bar.el, q.bar.ic, ...q.bar.text, ...q.lines.map(l => l.el)].forEach(el => el.removeAttribute('style')); q.n.classList.remove('is-rolling'); q.trail.width = 0; }
   im3Put(w);
 }
 function im3Run(step, end, done){
@@ -5853,31 +5923,35 @@ function im3Run(step, end, done){
   const tick = now => { t += last ? Math.min(50, now - last) : 0; last = now; step(Math.min(t, end)); if (t < end) im3Raf = requestAnimationFrame(tick); else done(); };   /* a slow frame delays the flight instead of skipping part of it */
   im3Raf = requestAnimationFrame(tick);
 }
+/* measured in the look it is going to have; then the strip goes back to what the learner is looking at */
+function im3Start(w){
+  const was = w.classList.contains('is-shut'), n = w.classList; n.toggle('is-shut', !im3Open); const q = im3Measure(w); n.toggle('is-shut', was);
+  q.bar = im3Bar(w, q.phone); return q;
+}
 function im3Move(w){
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { im3Rest(w); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { im3Dress(w, im3Open); im3Rest(w); return; }
   const q = w.im3Q;
   if (im3Open && !q) {                                                                              /* closed: the full flight */
-    const n = w.im3Q = im3Measure(w); im3Frame(w, n, 0);
+    const n = w.im3Q = im3Start(w); im3Frame(w, n, 0);
     im3Run(t => im3Frame(w, n, t), IM3_END, () => im3Rest(w)); return;
   }
   /* closing, or changing one's mind halfway: a short move from wherever it is. The stub folds, the veil comes back, then the drawer shuts */
-  const n = q || (w.im3Q = im3Measure(w)); if (!q) im3Set(n, { dr:1, edge:n.W + n.fe, turn:0 });
-  const a = { dr:n.dr, edge:n.edge, turn:n.turn }, b = im3Open ? { dr:1, edge:n.W + n.fe + 1, turn:0 } : { dr:0, edge:0, turn:88 }, m = (k, p) => a[k] + (b[k] - a[k]) * p;
+  const n = q || (w.im3Q = im3Start(w)); if (q) q.bar = im3Bar(w, q.phone); if (!q) im3Set(n, { dr:1, edge:n.W + n.fe, turn:0 });
+  const a = { dr:n.dr, edge:n.edge, turn:n.turn }, b = im3Open ? { dr:1, edge:n.W + n.fe + 1, turn:0 } : { dr:0, edge:Math.min(0, n.main.x - 40), turn:88 }, m = (k, p) => a[k] + (b[k] - a[k]) * p;
   n.jet.style.transition = n.glint.style.transition = n.trail.style.transition = 'opacity .12s'; n.jet.style.opacity = n.glint.style.opacity = 0;
   if (im3Open) {                                                                                    /* anything the flight left half-way eases into place as well */
     [n.roll, n.tag, n.x, n.photo, ...n.lines.map(l => l.el)].forEach(el => { el.style.transition = 'transform .3s ease-out,opacity .3s'; el.style.transform = 'none'; el.style.opacity = 1; });
     n.trail.style.opacity = 0; n.pass.style.removeProperty('--pf'); im3Put(w);
-    im3Run(t => im3Set(n, { dr:m('dr', im3Out(im3P(t, 0, 300))), edge:m('edge', im3Io(im3P(t, 60, 340), 1.4, 2)), turn:m('turn', im3Out(im3P(t, 160, 320))) }), 480, () => im3Rest(w)); return;
+    im3Run(t => { im3Morph(n, im3Out(im3P(t, 0, 300)), t, 80); im3Set(n, { dr:m('dr', im3Out(im3P(t, 0, 300))), edge:m('edge', im3Io(im3P(t, 60, 340), 1.4, 2)), turn:m('turn', im3Out(im3P(t, 160, 320))) }); }, 480, () => im3Rest(w)); return;
   }
   n.x.style.transition = 'opacity .08s'; n.x.style.opacity = 0;
-  im3Run(t => im3Set(n, { turn:m('turn', Math.pow(im3P(t, 0, 170), 1.6)), edge:m('edge', im3Io(im3P(t, 60, 250), 1.4, 1.8)), dr:m('dr', im3Io(im3P(t, 210, 310), 1.7, 2.2)) }), 520, () => im3Rest(w));
+  im3Run(t => { im3Morph(n, im3Io(im3P(t, 180, 320), 1.7, 2.2), t, 200); im3Set(n, { turn:m('turn', Math.pow(im3P(t, 0, 170), 1.6)), edge:m('edge', im3Io(im3P(t, 60, 250), 1.4, 1.8)), dr:m('dr', im3Io(im3P(t, 210, 310), 1.7, 2.2)) }); }, 520, () => im3Rest(w));
 }
 function im3Toggle(force){
   const w = document.querySelector('.up-im3'); if (!w) return;
   im3Open = force ?? !im3Open; im3Land = false; clearTimeout(im3T);
   w.classList.toggle('is-open', im3Open);
   w.querySelector('[data-im3]').setAttribute('aria-expanded', im3Open);
-  w.querySelector('[data-im3-l]').textContent = `${im3Open ? 'Hide' : 'View'} boarding pass`;
   w.querySelector('.up-im3__drawer').inert = !im3Open;
   im3Move(w);
 }
