@@ -3509,6 +3509,43 @@ body:not(.is-program) .rv2--strip{display:none}
 .rv2--strip{transition:height .3s cubic-bezier(.4,0,.2,1),margin-top .3s cubic-bezier(.4,0,.2,1),opacity .2s,border-color .3s}
 .rv2--strip.is-closing{height:0;margin-top:0;opacity:0;border-color:transparent}
 
+/* program page strip of variation 2: "light rays". The reward is the biggest thing on it, warm rays turn slowly behind the gift, and there is one button.
+   Built by rays() below from the usual banner, so copying, inviting and closing work the same */
+@property --rvr-turn{syntax:'<angle>';inherits:false;initial-value:0deg}
+.rv2--strip.rvr{height:88px;border:0;border-radius:24px;padding:0 24px 0 32px;background:linear-gradient(95deg,#FFE39B,#FFF0C6 40%,#FFF8E6);box-shadow:0 10px 26px -14px rgba(90,60,30,.32),0 1px 2px rgba(90,60,30,.06);color:#1C1220;letter-spacing:-.01em;isolation:isolate}
+.rvr{display:flex;align-items:center}   /* kept this light on purpose: the rules that hide the strip (closed, other pages, phones) have to win */
+.rv2--strip.rvr.is-closing{height:0}
+.rvr__sky{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.rvr__sky i{position:absolute;inset:0;background:repeating-conic-gradient(from var(--rvr-turn) at 64px 50%,rgba(255,168,30,.34) 0 6deg,rgba(255,168,30,0) 7.5deg 11.5deg,rgba(255,168,30,.34) 12deg);
+  -webkit-mask:radial-gradient(circle at 64px 50%,#000 60px,rgba(0,0,0,.6) 130px,rgba(0,0,0,.26) 330px,rgba(0,0,0,.2) 1100px,transparent 1400px);mask:radial-gradient(circle at 64px 50%,#000 60px,rgba(0,0,0,.6) 130px,rgba(0,0,0,.26) 330px,rgba(0,0,0,.2) 1100px,transparent 1400px);
+  animation:rvr-turn 26s steps(780) infinite}   /* 30 small steps a second: looks smooth, half the painting */
+.rvr__sky b{position:absolute;left:-46px;top:50%;width:220px;height:220px;margin-top:-110px;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));animation:rvr-glow 7s ease-in-out infinite}
+.rvr__sky svg{position:absolute;fill:#F5A623;animation:rvr-star 7s ease-in-out infinite}
+@keyframes rvr-turn{to{--rvr-turn:12deg}}
+@keyframes rvr-glow{50%{transform:scale(1.15);opacity:.8}}
+@keyframes rvr-star{50%{transform:scale(.4) rotate(45deg);opacity:.35}}
+.rvr__gift{flex:none;width:64px;height:64px;margin-right:22px;overflow:visible;transform-origin:50% 88%}
+.rvr__gift .is-lid{transform-box:fill-box;transform-origin:0 100%}
+.rvr.is-turning .rvr__gift{animation:rvr-hop .7s cubic-bezier(.34,1.3,.5,1)}
+.rvr.is-turning .rvr__gift .is-lid{animation:rvr-lid .7s cubic-bezier(.34,1.3,.5,1)}   /* link copied: the gift hops and its lid lifts */
+@keyframes rvr-hop{25%{transform:scale(1.07,.92)}50%{transform:translateY(-4px) rotate(-3deg)}}
+@keyframes rvr-lid{25%{transform:none}55%{transform:translate(-1px,-6px) rotate(-12deg)}}
+.rvr__big{flex:none;font-size:14px;line-height:20px;font-weight:500;color:#3F2F35}
+.rvr__big strong{display:block;font-size:34px;line-height:36px;font-weight:700;letter-spacing:-.04em;color:#C1162A}
+.rvr__sub{flex:1;min-width:0;margin-left:28px;padding-left:28px;font-size:13.5px;line-height:20px;color:#4F3D43;background:linear-gradient(rgba(60,30,40,.2),rgba(60,30,40,.2)) 0 50%/1px 46px no-repeat}
+.rvr__sub span{display:block;max-width:350px}
+.rvr__sub b{font-weight:600;color:#1C1220}
+.rv2--strip.rvr .cta{position:relative;inset:auto;flex:none;width:auto;height:44px;padding:0 18px;border:0;border-radius:12px;background:none;box-shadow:none;font-size:14.5px;font-weight:600;letter-spacing:-.01em;color:#1C1220}
+.rv2--strip.rvr .rv2__cta{min-width:184px}
+.rv2--strip.rvr .rv2__cta:hover{transform:none;background:rgba(120,75,0,.09)}
+.rv2--strip.rvr .rv2__cta.is-copied{color:#0A6B3B}
+.rv2--strip.rvr .rv2__cta svg{width:18px;height:18px}
+.rv2--strip.rvr .rv2__invite{margin-left:8px;padding:0 22px;background:#fff;color:#B3172A;box-shadow:0 5px 14px -6px rgba(120,75,0,.45)}
+.rv2--strip.rvr .rv2__invite:hover{box-shadow:0 9px 18px -6px rgba(120,75,0,.5)}
+.rv2--strip.rvr .rv2__close{position:relative;inset:auto;flex:none;width:32px;height:32px;margin-left:18px;color:#5E4A50}
+@media (max-height:740px){.rv2--strip.rvr:not(.is-closing){height:72px}.rvr__gift{width:54px;height:54px}.rvr__big strong{font-size:28px;line-height:30px}.rv2--strip.rvr .cta{height:42px}}   /* short laptops: no taller than before, so the boarding pass still fits */
+@media (prefers-reduced-motion:reduce){.rvr *{animation:none!important}}
+
 /* breadcrumb gap: 24px under a visible strip (either variation), back to 28px while one closes */
 body:has(.rv2--strip:not([hidden]),.boost--strip:not([hidden])) .pd > .pd-crumb{margin-top:24px}
 body:has(.rv2--strip.is-closing,.boost--strip.is-closing) .pd > .pd-crumb{margin-top:28px}
@@ -9002,12 +9039,27 @@ v4.hidden = true;
 v3.after(v4);
 let current = 1;
 
+/* the program page strip: turns a built banner into the "light rays" design. The copy button, the invite link and the live region are the banner's own nodes */
+function rays(el){
+  const own = ['.rv2__cta', '.rv2__invite', '[aria-live]'].map(s => el.querySelector(s));
+  const star = (x, y, s, d) => `<svg viewBox="0 0 20 20" style="left:${x}px;top:${y}%;width:${s}px;animation-delay:${d}s"><path d="M10 0c.8 6 3 8.7 10 10-7 1.3-9.2 4-10 10-.8-6-3-8.7-10-10 7-1.3 9.2-4 10-10z"/></svg>`;
+  el.classList.add('rvr');
+  el.innerHTML = `<div class="rvr__sky" aria-hidden="true"><i></i><b></b>${star(101, 9, 11, 0)}${star(19, 64, 9, -2.5)}${star(872, 22, 16, -1.2)}${star(912, 60, 10, -4)}</div>
+    <svg class="rvr__gift" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="rvrBox" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F4525F"/><stop offset="1" stop-color="#C5162A"/></linearGradient><linearGradient id="rvrLid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FF7A84"/><stop offset="1" stop-color="#DB2436"/></linearGradient><linearGradient id="rvrBow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF3D6"/><stop offset="1" stop-color="#F6C768"/></linearGradient></defs>
+      <ellipse cx="36" cy="64" rx="23" ry="3.5" fill="#7A1220" opacity=".16"/><rect x="14" y="33" width="44" height="30" rx="5" fill="url(#rvrBox)"/><path d="M14 33h44v5H14z" fill="#8F0F1F" opacity=".28"/><rect x="31" y="33" width="10" height="30" fill="url(#rvrBow)"/>
+      <g class="is-lid"><rect x="10" y="24" width="52" height="12" rx="4" fill="url(#rvrLid)"/><rect x="31" y="24" width="10" height="12" fill="url(#rvrBow)"/><path d="M35 24C28 10 13 8 14 17c.6 6 11 7 21 7zM37 24c7-14 22-16 21-7-.6 6-11 7-21 7z" fill="url(#rvrBow)"/><path d="M34 23.5C28 16 20 13 19 17.5c-.4 4 8 5.5 15 6zM38 23.5c6-7.5 14-10.5 15-6 .4 4-8 5.5-15 6z" fill="#D99A2E" opacity=".55"/><rect x="32" y="18.5" width="8" height="7" rx="3" fill="#FFE3A3"/></g></svg>
+    <p class="rvr__big">Refer a friend and get rewards worth upto <strong>₹80,000</strong></p>
+    <p class="rvr__sub"><span>Share your referral link or code, and your friend gets upto <b>₹1,00,000</b> off their program fee.</span></p>`;
+  el.append(...own);
+  return el;
+}
+
 /* ---------- strip on the program detail page (#program, #program/course-N, #program/live[/past]), below the navigation ----------
    Variations 1 and 2 show the single banner as the strip; 3 shows the booster, 4 the birthday banner. One close hides any. */
 const pdPage = document.getElementById('program-page');
 let syncStrip = () => {};
 if (pdPage) {
-  const strips = { 2: build('pd-refer', 'program_refer_strip'), 3: ReferralBooster.build('pd-boost', 'program_referral_booster'),
+  const strips = { 2: rays(build('pd-refer', 'program_refer_strip')), 3: ReferralBooster.build('pd-boost', 'program_referral_booster'),
                    4: build('pd-birthday', 'program_birthday_strip', BIRTHDAY) };
   strips[2].classList.add('rv2--strip'); strips[3].classList.add('boost--strip'); boostEls.push(strips[3]); strips[4].classList.add('rv2--strip');
   const DISMISS = 'prism.referral.strip.closed';
