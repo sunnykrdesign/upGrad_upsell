@@ -2576,7 +2576,7 @@ body.nt-lock .rc-toast{z-index:260}
    Everything here is the resting look. The opening flight (drawer, plane, pass, stub) is drawn by im3Frame in the script.
    Sizes are written at 100% page zoom, so the card cancels the page's own 90% (zoom:1.1111). Phones get their own stacked layout at the end. */
 .up-im3{--ink:#1B1220;--mut:#6A5E66;--red:#D41F2E;--plum:#2E0F29;--fm:#E3CFD6;--gold:#F6CDAE;
-  --paper:linear-gradient(180deg,#FBDFCD 0,#FCE6D8 40%,#FDEDE3);--dots:#FCE6D8;   /* the drawer: its colour, and the perforation (the drawer showing through) */
+  --paper:linear-gradient(180deg,#FDEEE4 0,#FEF3EB 40%,#FEF7F1);--dots:#FEF3EB;   /* the drawer: its colour, and the perforation (the drawer showing through) */
   --n:12px;--seam:820px;--ph:312px;
   zoom:1.1111;position:relative;width:1152px;margin:14px auto 0;border-radius:28px;background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(70,30,30,.04),0 28px 60px -24px rgba(90,40,30,.18)}
 .up-im3 svg{display:block}
@@ -2614,9 +2614,11 @@ body.nt-lock .rc-toast{z-index:260}
 .up-im3.is-open:not(.is-shut) .up-im3__cta svg{transform:rotate(180deg)}
 .up-im3__drawer{display:grid;grid-template-rows:0fr}
 .up-im3.is-open .up-im3__drawer{grid-template-rows:1fr}
-.up-im3__clip{position:relative;min-height:0;overflow:hidden}
+.up-im3__clip{position:relative;min-height:0;overflow:hidden;overflow:clip visible;clip-path:inset(0 0 0);transition:clip-path .2s}
+.up-im3.is-open .up-im3__clip{clip-path:inset(-16px 0 0)}   /* while the pass is open its shadow may show above the drawer, so its top edge is marked too. Sideways it stays cut off: the veil is wider than the page */
+.up-im3.is-shut .up-im3__clip{overflow:hidden}
 .up-im3__bay{padding:0 22px 26px}
-.up-im3__lift{filter:drop-shadow(0 1px 2px rgba(90,30,30,.14)) drop-shadow(0 16px 18px rgba(130,55,40,.2))}
+.up-im3__lift{filter:drop-shadow(0 1px 6px rgba(105,40,48,.38)) drop-shadow(0 14px 18px rgba(130,55,40,.18))}
 /* the opening: a veil in the drawer's own colour draws back over the pass; a plane flies a U in front of it, blended in at first and clear by the end */
 .up-im3__veilout{position:absolute;left:0;bottom:0;width:calc(100% + 2*var(--fe,150px) + 90px);top:calc(var(--sh,64px) * -1);z-index:4;visibility:hidden;pointer-events:none;will-change:transform;background:var(--paper);
   -webkit-mask:linear-gradient(96deg,transparent 46px,rgba(0,0,0,.5) calc(46px + var(--fe,150px)*.42),#000 calc(46px + var(--fe,150px)));mask:linear-gradient(96deg,transparent 46px,rgba(0,0,0,.5) calc(46px + var(--fe,150px)*.42),#000 calc(46px + var(--fe,150px)))}
