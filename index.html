@@ -3512,26 +3512,39 @@ body:not(.is-program) .rv2--strip{display:none}
 /* program page strip of variation 2: "light rays". The reward is the biggest thing on it, warm rays turn slowly behind the gift, and there is one button.
    Built by rays() below from the usual banner, so copying, inviting and closing work the same */
 @property --rvr-turn{syntax:'<angle>';inherits:false;initial-value:0deg}
-.rv2--strip.rvr{height:88px;border:0;border-radius:24px;padding:0 24px 0 32px;background:linear-gradient(95deg,#FFE39B,#FFF0C6 40%,#FFF8E6);box-shadow:0 10px 26px -14px rgba(90,60,30,.32),0 1px 2px rgba(90,60,30,.06);color:#1C1220;letter-spacing:-.01em;isolation:isolate}
+.rv2--strip.rvr{height:88px;border:0;border-radius:24px;padding:0 24px 0 32px;background:linear-gradient(95deg,#FFE39B,#FFF0C6 40%,#FFF8E6);box-shadow:0 10px 26px -14px rgba(90,60,30,.32),0 1px 2px rgba(90,60,30,.06);color:#1C1220;letter-spacing:-.01em;isolation:isolate;overflow:visible;--beat:8s;--wait:2.4s}   /* --wait: the first beat starts once the boarding pass has opened */
 .rvr{display:flex;align-items:center}   /* kept this light on purpose: the rules that hide the strip (closed, other pages, phones) have to win */
-.rv2--strip.rvr.is-closing{height:0}
-.rvr__sky{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.rv2--strip.rvr.is-closing{height:0;overflow:hidden}
+.rvr__sky{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;border-radius:inherit}
 .rvr__sky i{position:absolute;inset:0;background:repeating-conic-gradient(from var(--rvr-turn) at 64px 50%,rgba(255,168,30,.34) 0 6deg,rgba(255,168,30,0) 7.5deg 11.5deg,rgba(255,168,30,.34) 12deg);
   -webkit-mask:radial-gradient(circle at 64px 50%,#000 60px,rgba(0,0,0,.6) 130px,rgba(0,0,0,.26) 330px,rgba(0,0,0,.2) 1100px,transparent 1400px);mask:radial-gradient(circle at 64px 50%,#000 60px,rgba(0,0,0,.6) 130px,rgba(0,0,0,.26) 330px,rgba(0,0,0,.2) 1100px,transparent 1400px);
-  animation:rvr-turn 26s steps(780) infinite}   /* 30 small steps a second: looks smooth, half the painting */
-.rvr__sky b{position:absolute;left:-46px;top:50%;width:220px;height:220px;margin-top:-110px;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));animation:rvr-glow 7s ease-in-out infinite}
-.rvr__sky svg{position:absolute;fill:#F5A623;animation:rvr-star 7s ease-in-out infinite}
+  animation:rvr-turn 13s steps(390) infinite}   /* 30 small steps a second: looks smooth, half the painting */
+.rvr__sky b{position:absolute;left:-46px;top:50%;width:220px;height:220px;margin-top:-110px;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));animation:rvr-glow var(--beat) var(--wait) ease-out infinite}
+.rvr__sky u{position:absolute;top:0;bottom:0;left:0;width:300px;opacity:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75) 50%,transparent);animation:rvr-sweep var(--beat) var(--wait) linear infinite}
+.rvr__sky svg{position:absolute;fill:#F5A623;animation:rvr-star 4s ease-in-out infinite}
 @keyframes rvr-turn{to{--rvr-turn:12deg}}
-@keyframes rvr-glow{50%{transform:scale(1.15);opacity:.8}}
 @keyframes rvr-star{50%{transform:scale(.4) rotate(45deg);opacity:.35}}
-.rvr__gift{flex:none;width:64px;height:64px;margin-right:22px;overflow:visible;transform-origin:50% 88%}
-.rvr__gift .is-lid{transform-box:fill-box;transform-origin:0 100%}
-.rvr.is-turning .rvr__gift{animation:rvr-hop .7s cubic-bezier(.34,1.3,.5,1)}
-.rvr.is-turning .rvr__gift .is-lid{animation:rvr-lid .7s cubic-bezier(.34,1.3,.5,1)}   /* link copied: the gift hops and its lid lifts */
-@keyframes rvr-hop{25%{transform:scale(1.07,.92)}50%{transform:translateY(-4px) rotate(-3deg)}}
-@keyframes rvr-lid{25%{transform:none}55%{transform:translate(-1px,-6px) rotate(-12deg)}}
+/* one beat, every 8 seconds: the gift shakes, its lid pops, confetti and three coins jump out, the coins land in the amount, and a light runs along the banner to the button.
+   All parts share one clock (--beat), so the percentages below line up: 11.5% the lid pops, 21% the first coin lands */
+.rvr__gift{position:relative;z-index:1;flex:none;width:64px;height:64px;margin-right:22px;pointer-events:none}
+.rvr__gift svg{position:relative;display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 88%;animation:rvr-shake var(--beat) var(--wait) infinite}
+.rvr__gift .is-lid{transform-box:fill-box;transform-origin:0 100%;animation:rvr-lid var(--beat) var(--wait) infinite}
+.rvr__coin{position:absolute;left:0;top:0;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;opacity:0;font:700 12px/1 Poppins,system-ui,sans-serif;color:#9A5A05;
+  background:linear-gradient(135deg,#FFE9A6,#FBC94A 50%,#EFA920);box-shadow:inset 0 0 0 2px rgba(201,132,18,.55),1px 2px 0 #C07C12,0 4px 8px rgba(120,70,0,.3);
+  offset-path:var(--p);offset-rotate:0deg;animation:rvr-coin var(--beat) calc(var(--wait) + var(--d)) linear infinite}
+.rvr__bit{position:absolute;left:29px;top:16px;width:6px;height:9px;border-radius:2px;background:var(--c);opacity:0;animation:rvr-bit var(--beat) var(--wait) infinite}
+.rvr__bit:nth-of-type(3n){width:7px;height:7px;border-radius:50%}
+@keyframes rvr-shake{0%,100%{transform:none}2%{transform:rotate(-3deg)}3.6%{transform:rotate(3deg)}5.2%{transform:rotate(-5deg)}6.8%{transform:rotate(5deg)}8.4%{transform:rotate(-6deg)}9.6%{transform:rotate(3deg)}11.2%{transform:scale(1.1,.86)}13.4%{transform:translateY(-5px) scale(.96,1.07)}16%{transform:scale(1.04,.96)}18.5%{transform:none}30.5%{transform:none}31.5%{transform:scale(1.04,.95)}33.5%{transform:none}}
+@keyframes rvr-lid{0%,11.2%,31%,100%{transform:none}13.6%{transform:translate(-4px,-15px) rotate(-18deg)}16.5%{transform:translate(-3px,-10px) rotate(-13deg)}27%{transform:translate(-3px,-11px) rotate(-14deg)}}
+@keyframes rvr-coin{0%,11.8%{offset-distance:0%;opacity:0;transform:scale(.4)}13%{opacity:1}16%{transform:scale(1.08)}21%{offset-distance:100%;opacity:1;transform:scale(.9)}22.4%,100%{offset-distance:100%;opacity:0;transform:scale(.3)}}
+@keyframes rvr-bit{0%,11.8%{opacity:0;transform:scale(.3);animation-timing-function:cubic-bezier(.15,.7,.4,1)}13%{opacity:1}17%{transform:translate(var(--x),var(--y)) rotate(var(--r));animation-timing-function:cubic-bezier(.35,.05,.8,.65)}25%{opacity:1}29%,100%{opacity:0;transform:translate(calc(var(--x)*1.06),calc(var(--y) + 70px)) rotate(calc(var(--r)*2.4))}}
+@keyframes rvr-amount{0%,20.6%,100%{transform:none}22%{transform:scale(1.07)}23.2%{transform:scale(1.02)}24.4%{transform:scale(1.08)}25.4%{transform:scale(1.03)}26.4%{transform:scale(1.09)}30%{transform:none}}
+@keyframes rvr-shine{0%,21%{background-position:100% 0}34%,100%{background-position:0 0}}
+@keyframes rvr-glow{0%,11%,100%{transform:none;opacity:.85}14.5%{transform:scale(1.75);opacity:1}32%{transform:scale(1.1);opacity:.85}}
+@keyframes rvr-sweep{0%,13%{transform:translateX(-300px);opacity:0}15%{opacity:1}33%{opacity:1}36%,100%{transform:translateX(1400px);opacity:0}}
 .rvr__big{flex:none;font-size:14px;line-height:20px;font-weight:500;color:#3F2F35}
-.rvr__big strong{display:block;font-size:34px;line-height:36px;font-weight:700;letter-spacing:-.04em;color:#C1162A}
+.rvr__big strong{display:block;font-size:34px;line-height:36px;font-weight:700;letter-spacing:-.04em;color:#C1162A;width:fit-content;transform-origin:0 60%;background:linear-gradient(100deg,#C1162A 44%,#FF9A5A 50%,#C1162A 56%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:rvr-amount var(--beat) var(--wait) ease-in-out infinite,rvr-shine var(--beat) var(--wait) ease-in-out infinite}
 .rvr__sub{flex:1;min-width:0;margin-left:28px;padding-left:28px;font-size:13.5px;line-height:20px;color:#4F3D43;background:linear-gradient(rgba(60,30,40,.2),rgba(60,30,40,.2)) 0 50%/1px 46px no-repeat}
 .rvr__sub span{display:block;max-width:350px}
 .rvr__sub b{font-weight:600;color:#1C1220}
@@ -3543,8 +3556,8 @@ body:not(.is-program) .rv2--strip{display:none}
 .rv2--strip.rvr .rv2__invite{margin-left:8px;padding:0 22px;background:#fff;color:#B3172A;box-shadow:0 5px 14px -6px rgba(120,75,0,.45)}
 .rv2--strip.rvr .rv2__invite:hover{box-shadow:0 9px 18px -6px rgba(120,75,0,.5)}
 .rv2--strip.rvr .rv2__close{position:relative;inset:auto;flex:none;width:32px;height:32px;margin-left:18px;color:#5E4A50}
-@media (max-height:740px){.rv2--strip.rvr:not(.is-closing){height:72px}.rvr__gift{width:54px;height:54px}.rvr__big strong{font-size:28px;line-height:30px}.rv2--strip.rvr .cta{height:42px}}   /* short laptops: no taller than before, so the boarding pass still fits */
-@media (prefers-reduced-motion:reduce){.rvr *{animation:none!important}}
+@media (max-height:740px){.rv2--strip.rvr:not(.is-closing){height:72px}.rvr__gift{zoom:.85}.rvr__big strong{font-size:28px;line-height:30px}.rv2--strip.rvr .cta{height:42px}}   /* short laptops: no taller than before, so the boarding pass still fits */
+@media (prefers-reduced-motion:reduce){.rvr *{animation:none!important}.rvr__sky u{display:none}}
 
 /* breadcrumb gap: 24px under a visible strip (either variation), back to 28px while one closes */
 body:has(.rv2--strip:not([hidden]),.boost--strip:not([hidden])) .pd > .pd-crumb{margin-top:24px}
@@ -9043,14 +9056,19 @@ let current = 1;
 function rays(el){
   const own = ['.rv2__cta', '.rv2__invite', '[aria-live]'].map(s => el.querySelector(s));
   const star = (x, y, s, d) => `<svg viewBox="0 0 20 20" style="left:${x}px;top:${y}%;width:${s}px;animation-delay:${d}s"><path d="M10 0c.8 6 3 8.7 10 10-7 1.3-9.2 4-10 10-.8-6-3-8.7-10-10 7-1.3 9.2-4 10-10z"/></svg>`;
+  const coins = ['M32 22C44-26 78-30 104 40', 'M32 22C50-40 104-34 142 40', 'M32 22C56-46 138-36 184 40'].map((p, i) => `<span class="rvr__coin" style="--p:path('${p}');--d:${i * .1}s">₹</span>`).join('');
+  const bits = [[-50, -10, 200], [-42, -26, -260], [-30, -36, 160], [-14, -30, -180], [-2, -40, 240], [14, -34, -220], [28, -38, 180], [42, -24, -300], [-38, -4, 320], [48, -8, 260]]
+    .map(([x, y, r], i) => `<em class="rvr__bit" style="--x:${x}px;--y:${y}px;--r:${r}deg;--c:${['#EE2C3C', '#FFB62E', '#5DBE8C', '#A98BF0', '#FF8E7A'][i % 5]}"></em>`).join('');
   el.classList.add('rvr');
-  el.innerHTML = `<div class="rvr__sky" aria-hidden="true"><i></i><b></b>${star(101, 9, 11, 0)}${star(19, 64, 9, -2.5)}${star(872, 22, 16, -1.2)}${star(912, 60, 10, -4)}</div>
-    <svg class="rvr__gift" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="rvrBox" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F4525F"/><stop offset="1" stop-color="#C5162A"/></linearGradient><linearGradient id="rvrLid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FF7A84"/><stop offset="1" stop-color="#DB2436"/></linearGradient><linearGradient id="rvrBow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF3D6"/><stop offset="1" stop-color="#F6C768"/></linearGradient></defs>
+  el.innerHTML = `<div class="rvr__sky" aria-hidden="true"><i></i><b></b><u></u>${star(101, 9, 11, 0)}${star(19, 64, 9, -2.5)}${star(872, 22, 16, -1.2)}${star(912, 60, 10, -3)}${star(838, 66, 11, -2)}</div>
+    <div class="rvr__gift" aria-hidden="true">${coins}${bits}<svg viewBox="0 0 72 72"><defs><linearGradient id="rvrBox" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F4525F"/><stop offset="1" stop-color="#C5162A"/></linearGradient><linearGradient id="rvrLid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FF7A84"/><stop offset="1" stop-color="#DB2436"/></linearGradient><linearGradient id="rvrBow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF3D6"/><stop offset="1" stop-color="#F6C768"/></linearGradient></defs>
       <ellipse cx="36" cy="64" rx="23" ry="3.5" fill="#7A1220" opacity=".16"/><rect x="14" y="33" width="44" height="30" rx="5" fill="url(#rvrBox)"/><path d="M14 33h44v5H14z" fill="#8F0F1F" opacity=".28"/><rect x="31" y="33" width="10" height="30" fill="url(#rvrBow)"/>
-      <g class="is-lid"><rect x="10" y="24" width="52" height="12" rx="4" fill="url(#rvrLid)"/><rect x="31" y="24" width="10" height="12" fill="url(#rvrBow)"/><path d="M35 24C28 10 13 8 14 17c.6 6 11 7 21 7zM37 24c7-14 22-16 21-7-.6 6-11 7-21 7z" fill="url(#rvrBow)"/><path d="M34 23.5C28 16 20 13 19 17.5c-.4 4 8 5.5 15 6zM38 23.5c6-7.5 14-10.5 15-6 .4 4-8 5.5-15 6z" fill="#D99A2E" opacity=".55"/><rect x="32" y="18.5" width="8" height="7" rx="3" fill="#FFE3A3"/></g></svg>
+      <g class="is-lid"><rect x="10" y="24" width="52" height="12" rx="4" fill="url(#rvrLid)"/><rect x="31" y="24" width="10" height="12" fill="url(#rvrBow)"/><path d="M35 24C28 10 13 8 14 17c.6 6 11 7 21 7zM37 24c7-14 22-16 21-7-.6 6-11 7-21 7z" fill="url(#rvrBow)"/><path d="M34 23.5C28 16 20 13 19 17.5c-.4 4 8 5.5 15 6zM38 23.5c6-7.5 14-10.5 15-6 .4 4-8 5.5-15 6z" fill="#D99A2E" opacity=".55"/><rect x="32" y="18.5" width="8" height="7" rx="3" fill="#FFE3A3"/></g></svg></div>
     <p class="rvr__big">Refer a friend and get rewards worth upto <strong>₹80,000</strong></p>
     <p class="rvr__sub"><span>Share your referral link or code, and your friend gets upto <b>₹1,00,000</b> off their program fee.</span></p>`;
   el.append(...own);
+  /* link copied: jump straight to the moment the lid pops, then carry on from there */
+  el.celebrate = () => el.getAnimations({ subtree:true }).forEach(a => { const n = a.animationName; if (/^rvr-/.test(n) && !/turn|star/.test(n)) a.currentTime = a.effect.getTiming().delay + 760; });
   return el;
 }
 
