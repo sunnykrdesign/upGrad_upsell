@@ -2662,6 +2662,80 @@ body.nt-lock .rc-toast{z-index:260}
 @keyframes upUyFill{from{transform:scaleX(0)}}
 @keyframes upUySun{from{opacity:.15}}
 @media (prefers-reduced-motion:reduce){.up-ab2.is-open .up-uy-card,.up-ab2.is-open .up-uy-card__prog u,.up-ab2.is-open .up-uy-card.is-lit::before,.up-ab2--sun .up-ab-strip__stars i{animation:none}.up-uy-card,.up-uy-card__btn,.up-uy-card__btn svg{transition:none}.up-uy-card:not(.is-now):hover{transform:none}}
+
+/* ─── Z2 · upgrade drawer, "Calm": white cards, one blush of the ticket's sunset on the Diploma, one filled button.
+   The bar is the idea: every block is 6 months, the first block is the learner's own certificate, so the longer bar is the higher award ─── */
+.pd-hero--strip2:has(.up-ab2.up-ab2--n1.up-ab2--calm:not(.up-sp2).is-open){--ab2h:330px}
+.up-uz__grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:18px;margin-top:21px}
+.up-uz-card{--line:#EFE5E0;position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;height:244px;padding:20px 22px 22px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.up-uz-card svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.up-uz-card.is-now{--line:transparent;background:#FAF7F5}
+.up-uz-card__top{display:flex;align-items:center;justify-content:space-between;gap:8px;height:18px;font-size:13.5px;line-height:18px;font-weight:600;white-space:nowrap;color:#A63A55}
+.up-uz-card.is-now .up-uz-card__top{color:var(--good)}
+.up-uz-card__tag{font-size:12.5px;font-weight:500;color:var(--mute)}
+.up-uz-card h3{margin-top:6px;font-size:20px;line-height:27px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;color:var(--plum)}
+.up-uz-card__bar{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:4px;margin-top:14px}
+.up-uz-card__bar i{height:6px;border-radius:6px;overflow:hidden;background:linear-gradient(90deg,#FAD3BF,#F2AD9B)}
+.up-uz-card__bar i:first-child{background:#D3E8DB}
+.up-uz-card__bar u{display:block;width:var(--done);height:100%;border-radius:6px;background:#1E9A57;transform-origin:0 50%}
+.up-uz-card__facts{margin-top:11px;list-style:none;font-size:13.5px;line-height:21px;white-space:nowrap;color:var(--mute)}
+.up-uz-card__facts li{display:flex;align-items:center;gap:6px}
+.up-uz-card__facts b{font-weight:600;color:var(--plum)}
+.up-uz-card .is-good{color:var(--good)}
+.up-uz-card__foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto}
+.up-uz-card__on{display:flex;align-items:center;gap:6px;margin-top:auto;font-size:13.5px;line-height:20px;font-weight:600;white-space:nowrap}
+.up-uz-card__fee{white-space:nowrap}
+.up-uz-card__fee b{display:block;font-size:26px;line-height:32px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--plum)}
+.up-uz-card__fee small{display:block;font-size:13.5px;line-height:19px;color:var(--mute)}
+.up-uz-card__btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;height:42px;padding:0 16px;border:0;border-radius:12px;font:inherit;font-size:14.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;color:#4A1939;background:transparent;box-shadow:inset 0 0 0 1px #D9C6CB;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background .2s}
+.up-uz-card__btn svg{width:14px;height:14px;stroke-width:2.4;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.up-uz-card__btn:hover{background:#FBF5F3;box-shadow:inset 0 0 0 1px #A7808D}
+.up-uz-card__btn:hover svg{transform:translateX(3px)}
+.up-uz-card__btn:active{transform:scale(.97)}
+.up-uz-card__btn:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+/* the Diploma: a blush in the corner, a warm hairline and the only filled button */
+.up-uz-card.is-rec{--line:#F2CFBF;box-shadow:inset 0 0 0 1px var(--line),0 18px 34px -24px rgba(150,60,60,.45)}
+.up-uz-card.is-rec::before{content:"";position:absolute;z-index:-1;inset:1px;border-radius:17px;background:radial-gradient(300px 170px at 100% 0,rgba(255,190,148,.62),rgba(250,170,140,.3) 42%,transparent 76%)}
+.up-uz-card.is-rec .up-uz-card__tag{height:24px;margin-right:-4px;padding:0 10px;border-radius:12px;line-height:24px;font-weight:600;color:#4A1939;background:rgba(255,255,255,.82)}
+.is-rec .up-uz-card__btn,.is-rec .up-uz-card__btn:hover{color:#fff;background:linear-gradient(100deg,#3B1231,#6A2947);box-shadow:none}
+.is-rec .up-uz-card__btn:hover{box-shadow:0 10px 18px -10px rgba(60,18,50,.8)}
+.up-uz-card:not(.is-now):hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px #E6CFC6,0 18px 32px -22px rgba(120,60,60,.5)}
+/* one upgrade: a single quiet sheet, read left to right: where you are, what you earn, what it costs */
+.up-uz--c2 .up-uz__grid{position:relative;grid-template-columns:348px minmax(0,1fr);gap:0;border-radius:18px;box-shadow:inset 0 0 0 1px #F2DDD3}
+.up-uz--c2 .up-uz-card,.up-uz--c2 .up-uz-card:hover{height:208px;padding:25px 28px 24px;border-radius:0;box-shadow:none;transform:none;background:none}
+.up-uz--c2 .up-uz-card.is-now{border-radius:18px 0 0 18px;background:#FAF7F5}
+.up-uz--c2 .up-uz-card.is-rec{display:grid;grid-template-columns:minmax(0,1fr) 262px;grid-template-rows:auto auto auto auto 1fr;padding-left:46px}
+.up-uz--c2 .up-uz-card.is-rec::before{border-radius:0 17px 17px 0;background:radial-gradient(420px 220px at 100% 0,rgba(255,190,148,.6),rgba(250,170,140,.27) 44%,transparent 78%)}
+.up-uz--c2 .is-rec>*{grid-column:1}
+.up-uz--c2 .is-rec .up-uz-card__on{align-self:end;margin:0;font-weight:500}
+.up-uz--c2 .is-rec .up-uz-card__facts li:first-child{display:grid;grid-template-columns:194px auto;gap:0}
+.up-uz--c2 .up-uz-card__facts li>span{display:flex;gap:6px}
+.up-uz--c2 .is-rec .up-uz-card__foot{grid-column:2;grid-row:1/-1;flex-direction:column;align-items:stretch;justify-content:space-between;margin:0}
+.up-uz--c2 .up-uz-card__fee b{font-size:30px;line-height:36px}
+.up-uz--c2 .up-uz-card__btn{height:46px}
+.up-uz--c2 .up-uz-card__bar{grid-template-columns:repeat(2,190px)}
+.up-uz__step{position:absolute;z-index:1;left:348px;top:93px;display:grid;place-items:center;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;color:#C4505A;background:#fff;box-shadow:0 0 0 1px #F2DDD3,0 6px 14px -8px rgba(120,50,50,.5)}
+.up-uz__step svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* three upgrades: four narrower cards */
+.up-uz--c4 .up-uz__grid{gap:14px}
+.up-uz--c4 .up-uz-card{padding:18px 17px 17px}
+.up-uz--c4 .up-uz-card h3{font-size:16.5px;line-height:24px}
+.up-uz--c4 .up-uz-card__top{font-size:13px}
+.up-uz--c4 .up-uz-card__tag{font-size:11.5px;letter-spacing:-.01em}
+.up-uz--c4 .is-rec .up-uz-card__tag{padding:0 8px}
+.up-uz--c4 .up-uz-card__bar{margin-top:11px}
+.up-uz--c4 .up-uz-card__facts{margin-top:9px;font-size:12.5px;line-height:20px}
+.up-uz--c4 .up-uz-card__foot{flex-direction:column;align-items:stretch;gap:9px}
+.up-uz--c4 .up-uz-card__fee{display:flex;align-items:baseline;gap:7px}
+.up-uz--c4 .up-uz-card__fee b{font-size:21px;line-height:26px}
+.up-uz--c4 .up-uz-card__fee small{font-size:12.5px}
+.up-uz--c4 .up-uz-card__btn{height:40px}
+/* opening: the cards settle one after the other and the months draw themselves from left to right */
+.up-ab2.is-open .up-uz-card{animation:upUxIn .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(.22s + var(--i) * .07s)}
+.up-uz--c2 .up-uz-card,.up-uz__step{--i:0}
+.up-ab2.is-open .up-uz-card__bar i{animation:upUxDraw .4s cubic-bezier(.4,0,.2,1) calc(.46s + var(--b) * .16s) backwards}
+.up-ab2.is-open .up-uz-card__bar u{animation:upUyFill .6s cubic-bezier(.3,.7,.2,1) .6s backwards}
+@media (prefers-reduced-motion:reduce){.up-ab2.is-open .up-uz-card,.up-ab2.is-open .up-uz-card__bar i,.up-ab2.is-open .up-uz-card__bar u{animation:none}.up-uz-card,.up-uz-card__btn,.up-uz-card__btn svg{transition:none}.up-uz-card:not(.is-now):hover{transform:none}}
 .up-sp2-card .up-ab2-card__meta{margin-bottom:18px}
 /* ─── I3 · Immersion option 11 · "Sunset skyline" boarding pass, in a drawer under the program header ───
    Top to bottom: program header (--own: the original black one; --new: our white redesign, kept for review), peach strip, drawer with the pass (plum with a sunset photo of Marina Bay, and a paper stub), tabs.
@@ -5569,7 +5643,7 @@ window.PrismUpsell = (() => {
 const KEY = 'prism.pd.upsell';
 let on = false, opt = 'a', head = 'original';   /* head: the program header above I3, 'original' (black) or 'redesign' (white) */
 let motion = 'flight';   /* how the I3 pass opens: 'flight', 'window' or 'fold'. Not remembered: a fresh visit always starts with the current one */
-let drawer = 'new';      /* Z2's upgrade drawer: 'new' or 'previous'. Not remembered either */
+let drawer = 'calm';     /* Z2's upgrade drawer: 'calm', 'spotlight' or 'previous'. Not remembered either */
 try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v) { on = !!v.on; opt = v.opt || 'a'; if (v.head === 'redesign') head = v.head; } } catch {}
 const qs = new URLSearchParams(location.search);
 if (qs.get('pd')) on = qs.get('pd') === 'upsell';
@@ -5577,7 +5651,7 @@ if (/^([a-z]|z2|z2u|z1u|z2s2|z2s3|s1|s2|i2|i3|i3b|i3s2|i3s3|l2|l2c5|l2c3)$/.test
 if (opt === 'i3b') opt = 'i3';                     /* I3's Version 2 is now I3 itself */
 if (/^(original|redesign)$/.test(qs.get('header') || '')) head = qs.get('header');
 if (/^(flight|window|fold)$/.test(qs.get('motion') || '')) motion = qs.get('motion');
-if (qs.get('drawer') === 'previous') drawer = 'previous';
+if (/^(calm|spotlight|previous)$/.test(qs.get('drawer') || '')) drawer = qs.get('drawer');
 
 const ICON = {
   immersion:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5.5 20V9.5L12 5l6.5 4.5V20M9.5 20v-5h5v5"/></svg>',
@@ -6945,6 +7019,38 @@ function uyInner(){
       </div>
 `;
 }
+/* Z2's drawer, "Calm" (the current one): the same facts as `uyCard`, on white, with a bar of 6-month blocks instead of a coloured card */
+function uzCard(t, k, n){
+  const dur = `<li>Total duration: <b>${t.total}</b></li>`, own = '<i style="--b:0"><u style="--done:50%"></u></i>';
+  const bar = `<div class="up-uz-card__bar" aria-hidden="true">${own}${Array.from({ length:k }, (_, b) => `<i style="--b:${b + 1}"></i>`).join('')}</div>`;
+  const pct = t.pct ? `${ICON.check}${t.pct}% of learners here choose this` : '';
+  const facts = t.now ? `${dur}<li>50% done · keep going</li>`
+    : n === 1 ? `<li><span>Total duration: <b>${t.total}</b></span><b>${t.add}</b></li><li>Your 6 courses count towards it</li>`
+    : `${dur}${pct ? `<li class="is-good">${pct}</li>` : `<li>${t.add} on top of your certificate</li>`}`;
+  const tag = t.now ? 'Current program' : t.rec && n > 1 ? 'Recommended for you' : '';
+  return `
+    <article class="up-uz-card is-${t.now ? 'now' : t.rec ? 'rec' : t.id}" style="--i:${k}" aria-label="${t.kind}: ${t.name}">
+      <p class="up-uz-card__top">${t.now ? 'Your program' : `Earn a ${t.kind}`}${tag ? `<span class="up-uz-card__tag">${tag}</span>` : ''}</p>
+      <h3>${t.name}</h3>
+      ${bar}
+      <ul class="up-uz-card__facts">${facts}</ul>
+      ${t.now ? `<p class="up-uz-card__on is-good">${ICON.check}You’re enrolled</p>`
+        : `${n === 1 && pct ? `<p class="up-uz-card__on is-good">${pct}</p>` : ''}<div class="up-uz-card__foot"><p class="up-uz-card__fee"><b>${t.fee}</b><small>or ${t.emi}</small></p>
+        <button type="button" class="up-uz-card__btn" data-ux-interest="${t.id}">Express Interest${ICON.go}</button></div>`}
+    </article>`;
+}
+function uzInner(){
+  const T = ab2Tiers(), n = T.length - 1;
+  return `
+      <div class="up-ab2__in up-uy up-uz--c${T.length}" style="--cols:${T.length}">
+        <header class="up-ab2__head">
+          <h2>Upgrade your certificate <span aria-hidden="true">${ICON.go}</span> ${ab2Names()}</h2>
+          <button type="button" class="up-ab2__x" data-ab2-close aria-label="Close upgrades">${ICON.x}</button>
+        </header>
+        <div class="up-uz__grid">${T.map((t, k) => uzCard(t, k, n)).join('')}${n === 1 ? `<span class="up-uz__step" aria-hidden="true">${ICON.go}</span>` : ''}</div>
+      </div>
+`;
+}
 /* the confirmation pop-up: State A on the first click for a program, State B on any later click (no duplicate lead) */
 function uxInterest(id, opener, back){
   const UI = window.PrismNotes?.ui; if (!UI) return;
@@ -7011,7 +7117,7 @@ function artStrip2(n = 3){
      or switching to a Z2 option); a re-render while the panel is already on screen keeps what the learner chose (× or Hide upgrades closes it) */
   if (!document.querySelector('.up-ab2:not(.up-ab2--dlg):not(.up-sp2)')) ab2Open = true;
   return `
-  <div class="up-ab2${n === 3 ? '' : ` up-ab2--n${n}`}${drawer === 'new' ? ' up-ab2--sun' : ''}${ab2Open ? ' is-open' : ''}">
+  <div class="up-ab2${n === 3 ? '' : ` up-ab2--n${n}`}${drawer === 'previous' ? '' : ` up-ab2--sun up-ab2--${drawer}`}${ab2Open ? ' is-open' : ''}">
     <button type="button" class="up-ab-strip up-ab2__strip" data-up-ab2 aria-expanded="${ab2Open}" aria-controls="upAb2Panel">
       <span class="up-ab-strip__sweep" aria-hidden="true"></span>
       <span class="up-ab-strip__stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
@@ -7021,7 +7127,7 @@ function artStrip2(n = 3){
       <span class="up-ab-strip__cta up-ab2__cta"><span data-ab2-l>${ab2Lbl()}</span>${ICON.down}</span>
     </button>
     <div class="up-ab2__panel" id="upAb2Panel" role="region" aria-label="Upgrade options"${ab2Open ? '' : ' inert'}>
-      ${drawer === 'new' ? uyInner() : uxInner('data-ab2-close')}
+      ${drawer === 'calm' ? uzInner() : drawer === 'spotlight' ? uyInner() : uxInner('data-ab2-close')}
     </div>
   </div>`;
 }
@@ -7438,7 +7544,7 @@ if (dock) {
   /* I3 only: which program header it sits under. The original one is the design; our redesign is kept here for review */
   const HEAD_PICK = `<label class="uoseg__pick">I3 · Program header<select data-head><option value="original">Original black header</option><option value="redesign">Redesign: white, certificate seal</option></select></label>`
     + `<label class="uoseg__pick">I3 · Opening animation<select data-motion><option value="flight">1 · Flight (current)</option><option value="window">2 · Through the window</option><option value="fold">3 · Unfolding ticket</option></select></label><button type="button" class="uoseg__play" data-replay>Play it again</button>`;
-  const DRAWER_PICK = `<label class="uoseg__pick">Z2 · Upgrade drawer<select data-drawer><option value="new">New: Diploma in the spotlight</option><option value="previous">Previous drawer</option></select></label>`;
+  const DRAWER_PICK = `<label class="uoseg__pick">Z2 · Upgrade drawer<select data-drawer><option value="calm">1 · Calm, minimal (current)</option><option value="spotlight">2 · Diploma in the spotlight</option><option value="previous">3 · Previous drawer</option></select></label>`;
   /* a collapsible sub-group (Immersion has New options, open by default, and Old options); the group holding the current option also opens */
   const sub = (h, items, open = false, more = '') => `<details class="uoseg__sub"${open || items.some(([v]) => v === opt) ? ' open' : ''}><summary>${h}<span>${items.length}</span></summary><div class="uoseg__in">`
     + items.map(([v, t, c]) => `<button type="button" data-v="${v}"${c ? ` class="${c}"` : ''}>${t}</button>`).join('') + more + '</div></details>';
