@@ -5868,7 +5868,7 @@ const im3Window = local => {
           <g class="is-fly${local ? ' is-fly--pin' : ''}">${local ? '<path fill="#fff" fill-rule="evenodd" transform="translate(28 41.5) scale(1.3)" d="M0-21a8 8 0 0 0-8 8c0 6 8 13 8 13s8-7 8-13a8 8 0 0 0-8-8zm0 5.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/>'
             : '<path fill="#fff" transform="translate(28.8 27.2) rotate(45) scale(1.6) translate(-11.5 -12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>'}</g></g></svg>`;
 };
-let im3Open = false, im3Land = false, im3T = 0, im3Raf = 0;
+let im3Open = false, im3Land = false, im3T = 0, im3Raf = 0, im3Pace = 1;
 /* landing on the program page from another page counts as landing (runs before program.js re-renders on hashchange) */
 window.addEventListener('hashchange', e => { const was = '#' + (e.oldURL.split('#')[1] || ''); if (!/^#program/.test(was) && /^#program/.test(location.hash)) im3Land = true; });
 const isImm3 = () => on && /^i3(s[23])?$/.test(opt);
@@ -5966,8 +5966,9 @@ const im3Spring = p => 1 - Math.exp(-4 * p) * Math.cos(4.2 * p) * (1 - p * p * p
 /* positions, measured once per opening in the card's own pixels (offsets ignore transforms and the page zoom) */
 function im3Measure(w){
   const $ = c => w.querySelector('.up-im3__' + c), tray = $('tray'), q = {};
-  const box = el => { let x = 0, y = 0, n = el; while (n && n !== tray) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return { x, y, w:el.offsetWidth, h:el.offsetHeight }; };
+  const box = el => { let x = 0, y = 0, n = el; while (n && n !== tray) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return { x:x * q.unit, y:y * q.unit, w:el.offsetWidth, h:el.offsetHeight }; };
   ['lift', 'clip', 'veil', 'drawer', 'veilout', 'sky', 'jet', 'glint', 'trail', 'photo', 'roll', 'tag', 'stub', 'pass', 'x'].forEach(c => { q[c] = $(c); });
+  const z = $('main').offsetWidth / q.stub.offsetLeft; q.unit = z > .8 && z < 1.25 ? z : 1;                                       /* Safari gives positions inside the zoomed card in other units than sizes. Everywhere else this is 1 */
   q.n = $('n'); q.local = !!w.querySelector('.up-im3__route--local');
   const main = box($('main')), stub = box(q.stub), tag = box(q.tag);
   q.phone = stub.y > main.y + 10; q.W = tray.offsetWidth; q.fe = q.phone ? 90 : 150; q.main = main; q.seam = main.x + main.w;
@@ -6074,8 +6075,8 @@ function im3Rest(w){
   im3Put(w);
 }
 function im3Run(step, end, done){
-  cancelAnimationFrame(im3Raf); let last = 0, t = 0;
-  const tick = now => { t += last ? Math.min(50, now - last) : 0; last = now; step(Math.min(t, end)); if (t < end) im3Raf = requestAnimationFrame(tick); else done(); };   /* a slow frame delays the flight instead of skipping part of it */
+  cancelAnimationFrame(im3Raf); im3Pace = 1; let last = 0, t = 0;
+  const tick = now => { t += last ? Math.min(50, now - last) * im3Pace : 0; last = now; step(Math.min(t, end)); if (t < end) im3Raf = requestAnimationFrame(tick); else done(); };   /* a slow frame delays the flight instead of skipping part of it */
   im3Raf = requestAnimationFrame(tick);
 }
 /* measured in the look it is going to have; then the strip goes back to what the learner is looking at */
@@ -6083,35 +6084,34 @@ function im3Start(w, open = im3Open){
   const was = w.classList.contains('is-shut'), n = w.classList; n.toggle('is-shut', !open); const q = im3Measure(w); n.toggle('is-shut', was);
   q.bar = im3Bar(w, q.phone); return q;
 }
+/* closed. If it was asked to open again meanwhile, it does so now, from the start */
+function im3Closed(w){ im3Rest(w); if (im3Open) im3Move(w); }
 function im3Move(w){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { im3Dress(w, im3Open); im3Rest(w); return; }
-  if (IM3_MORE[motion]) { im3Play(w, IM3_MORE[motion]); return; }
   const q = w.im3Q;
-  if (im3Open && !q) {                                                                              /* closed: the full flight */
+  if (q?.closing) { im3Pace = im3Open ? 3 : 1; return; }                                            /* asked to open while still closing: it finishes closing quickly, then plays the whole opening (im3Closed) */
+  if (q && im3Open) return;
+  if (IM3_MORE[motion]) { im3Play(w, IM3_MORE[motion]); return; }
+  if (im3Open) {                                                                                    /* the full flight */
     const n = w.im3Q = im3Start(w); im3Frame(w, n, 0);
     im3Run(t => im3Frame(w, n, t), IM3_END, () => im3Rest(w)); return;
   }
-  /* closing, or changing one's mind halfway: a short move from wherever it is. The stub folds, the veil comes back, then the drawer shuts */
+  /* closing: a short move from wherever it is. The stub folds, the veil comes back, then the drawer shuts */
   const n = q || (w.im3Q = im3Start(w)); if (q) q.bar = im3Bar(w, q.phone); if (!q) im3Set(n, { dr:1, edge:n.W + n.fe, turn:0 });
-  const a = { dr:n.dr, edge:n.edge, turn:n.turn }, b = im3Open ? { dr:1, edge:n.W + n.fe + 1, turn:0 } : { dr:0, edge:Math.min(0, n.main.x - 40), turn:88 }, m = (k, p) => a[k] + (b[k] - a[k]) * p;
+  const a = { dr:n.dr, edge:n.edge, turn:n.turn }, b = { dr:0, edge:Math.min(0, n.main.x - 40), turn:88 }, m = (k, p) => a[k] + (b[k] - a[k]) * p;
   n.jet.style.transition = n.glint.style.transition = n.trail.style.transition = 'opacity .12s'; n.jet.style.opacity = n.glint.style.opacity = 0;
-  if (im3Open) {                                                                                    /* anything the flight left half-way eases into place as well */
-    [n.roll, n.tag, n.x, n.photo, ...n.lines.map(l => l.el)].forEach(el => { el.style.transition = 'transform .3s ease-out,opacity .3s'; el.style.transform = 'none'; el.style.opacity = 1; });
-    n.trail.style.opacity = 0; n.pass.style.removeProperty('--pf'); im3Put(w);
-    im3Run(t => { im3Morph(n, im3Out(im3P(t, 0, 300)), t, 80); im3Set(n, { dr:m('dr', im3Out(im3P(t, 0, 300))), edge:m('edge', im3Io(im3P(t, 60, 340), 1.4, 2)), turn:m('turn', im3Out(im3P(t, 160, 320))) }); }, 480, () => im3Rest(w)); return;
-  }
-  n.x.style.transition = 'opacity .08s'; n.x.style.opacity = 0;
-  im3Run(t => { im3Morph(n, im3Io(im3P(t, 180, 320), 1.7, 2.2), t, 200); im3Set(n, { turn:m('turn', Math.pow(im3P(t, 0, 170), 1.6)), edge:m('edge', im3Io(im3P(t, 60, 250), 1.4, 1.8)), dr:m('dr', im3Io(im3P(t, 210, 310), 1.7, 2.2)) }); }, 520, () => im3Rest(w));
+  n.closing = true; n.x.style.transition = 'opacity .08s'; n.x.style.opacity = 0;
+  im3Run(t => { im3Morph(n, im3Io(im3P(t, 180, 320), 1.7, 2.2), t, 200); im3Set(n, { turn:m('turn', Math.pow(im3P(t, 0, 170), 1.6)), edge:m('edge', im3Io(im3P(t, 60, 250), 1.4, 1.8)), dr:m('dr', im3Io(im3P(t, 210, 310), 1.7, 2.2)) }); }, 520, () => im3Closed(w));
 }
 /* ── two more ways to open it, for review ("Opening animation" in the review panel, or ?motion=window | fold) ──
-   Each is one timeline: draw(w, q, u) shows the pass at moment u. Closing runs the same timeline backwards, faster, so both can be interrupted and turned round at any point. */
+   Each is one timeline: draw(w, q, u) shows the pass at moment u. Closing runs the same timeline backwards, faster, from whatever point it had reached. */
 const im3Add = (q, parent, html) => { parent.insertAdjacentHTML('beforeend', html); const el = parent.lastElementChild; el.setAttribute('aria-hidden', 'true'); (q.extra ||= []).push(el); return el; };
 /* while a pass moves, its soft shadow is made of light pieces that travel with its parts: re-blurring the whole ticket on every frame is what makes slower computers stutter */
 const im3Under = (q, style, html) => { q.lift.style.filter = 'none'; q.lift.style.position = 'relative'; q.under = im3Add(q, q.lift, `<div class="up-im3__under" style="${style}">${html}</div>`); q.lift.prepend(q.under); return [...q.under.children]; };
 const im3Px = (...v) => v.map(n => `${n.toFixed(1)}px`).join(' ');
 /* 2 · Through the window: a round window with the sunset in it leaves the strip's own circle, grows over the campus, then stretches into the ticket itself while the camera pulls back.
    Dusk comes in from the left with the words on it, and the stub slides out from behind the photo */
-const im3StubBox = q => `left:${q.stub.offsetLeft}px;top:${q.stub.offsetTop}px;width:${q.stub.offsetWidth}px;height:${q.stub.offsetHeight}px;transform-origin:${getComputedStyle(q.stub).transformOrigin};border-radius:${q.phone ? '0 0 20px 20px' : '0 24px 24px 0'}`;
+const im3StubBox = q => `left:${q.stub.offsetLeft * q.unit}px;top:${q.stub.offsetTop * q.unit}px;width:${q.stub.offsetWidth}px;height:${q.stub.offsetHeight}px;transform-origin:${getComputedStyle(q.stub).transformOrigin};border-radius:${q.phone ? '0 0 20px 20px' : '0 24px 24px 0'}`;
 const im3Through = {
   end:2000, from:230, back:480,
   make(w, q){
@@ -6119,7 +6119,7 @@ const im3Through = {
     q.port = im3Add(q, q.sky, `<div class="up-im3__port"><div style="left:${m.x}px;top:${m.y}px;width:${m.w}px;height:${m.h}px">${sun}</div></div>`); q.hole = q.port.firstElementChild; q.hole.prepend(pic);
     q.rim = im3Add(q, q.sky, '<i class="up-im3__rim"></i>'); q.pics = [q.photo, pic]; q.suns = [q.hole.lastElementChild, im3Add(q, w.querySelector('.up-im3__main'), sun)];
     q.over = [m.w / 2, q.phone ? 128 : m.h / 2]; q.focus = q.phone ? [m.w / 2, 86] : [m.w * .7, m.h * .3];                                    /* where the window grows, and the part of the photo it looks at */
-    const [ox, oy] = getComputedStyle(q.photo).transformOrigin.split(' ').map(parseFloat); q.axis = [q.photo.offsetLeft + ox, q.photo.offsetTop + oy]; q.rail = w.querySelector('.up-im3__rail');
+    const [ox, oy] = getComputedStyle(q.photo).transformOrigin.split(' ').map(parseFloat); q.axis = [q.photo.offsetLeft * q.unit + ox, q.photo.offsetTop * q.unit + oy]; q.rail = w.querySelector('.up-im3__rail');
     q.half = Math.min(...q.over, m.w / 2); q.notch = parseFloat(getComputedStyle(q.pass).getPropertyValue('--n')) || 10;
     [q.cast] = im3Under(q, `width:${m.w}px;height:${m.h}px`, '<i style="left:0;top:0;background:rgba(128,52,52,.08)"></i>');
     q.stub.style.zIndex = -1; q.stub.style.borderRadius = q.phone ? '0 0 20px 20px' : '0 24px 24px 0'; q.stub.style.overflow = 'hidden'; (q.also ||= []).push(q.rail);
@@ -6200,13 +6200,15 @@ function im3Play(w, S){
   let q = w.im3Q; if (q) q.bar = im3Bar(w, q.phone); else { q = w.im3Q = im3Start(w, true); S.make(w, q); q.fly = im3Open ? 1 : 0; q.u = im3Open ? 0 : S.end; q.dr = im3Open ? 0 : 1; }
   const u = q.u, d = q.dr, show = (at, dr) => { q.u = at; q.dr = dr; q.drawer.style.gridTemplateRows = `${dr.toFixed(4)}fr`; S.draw(w, q, at); };
   im3Morph(q, 0, 0, im3Open ? 80 : S.back - 210); show(u, d);                                                                                         /* right away, so the finished pass never flashes up before the first frame */
-  if (im3Open) im3Run(t => { im3Morph(q, im3Io(im3P(t, 0, 320), 1.5, 2.2), t, 80); show(Math.min(S.end, u + t), d + (1 - d) * im3Io(im3P(t, 0, 350), 1.6, 2.6)); }, Math.max(360, S.end - u), () => im3Rest(w));
-  else im3Run(t => { q.fly = Math.min(q.fly, 1 - im3P(t, 0, 90)); im3Morph(q, im3Io(im3P(t, S.back - 230, 320), 1.7, 2.2), t, S.back - 210); show(u + (Math.min(u, S.from) - u) * im3Io(im3P(t, 0, S.back), 1.2, 1.5), d * (1 - im3Io(im3P(t, S.back - 200, 320), 1.7, 2.2))); }, S.back + 130, () => im3Rest(w));
+  if (im3Open) { im3Run(t => { im3Morph(q, im3Io(im3P(t, 0, 320), 1.5, 2.2), t, 80); show(t, im3Io(im3P(t, 0, 350), 1.6, 2.6)); }, S.end, () => im3Rest(w)); return; }
+  q.closing = true;
+  im3Run(t => { q.fly = Math.min(q.fly, 1 - im3P(t, 0, 90)); im3Morph(q, im3Io(im3P(t, S.back - 230, 320), 1.7, 2.2), t, S.back - 210); show(u + (Math.min(u, S.from) - u) * im3Io(im3P(t, 0, S.back), 1.2, 1.5), d * (1 - im3Io(im3P(t, S.back - 200, 320), 1.7, 2.2))); }, S.back + 130, () => im3Closed(w));
 }
 /* review panel: shut the pass and open it again, to see an opening from the start */
 function im3Replay(){
   const w = document.querySelector('.up-im3'); if (!w) return; clearTimeout(im3T); im3Rest(w); im3Dress(w, im3Open);
-  if (im3Open) im3Toggle(false); im3T = setTimeout(() => im3Toggle(true), 950);
+  if (im3Open) im3Toggle(false);
+  const again = () => { im3T = w.im3Q ? setTimeout(again, 50) : setTimeout(() => im3Toggle(true), 340); }; again();                          /* only once it has really finished closing */
 }
 function im3Toggle(force){
   const w = document.querySelector('.up-im3'); if (!w) return;
