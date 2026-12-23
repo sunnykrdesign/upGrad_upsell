@@ -2571,8 +2571,8 @@ body.nt-lock .rc-toast{z-index:260}
 .up-ab2.up-sp2.is-open .up-sp2-card{animation:upUxIn .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(.22s + var(--i) * .07s)}
 @media (prefers-reduced-motion:reduce){.up-ab2.up-sp2.is-open .up-sp2-card{animation:none}.up-sp2-card{transition:none}}
 .up-sp2-card .up-ab2-card__meta{margin-bottom:18px}
-/* ─── I3 · Immersion option 11 · "Sunset skyline" boarding pass, in a drawer under a light program header ───
-   One card, top to bottom: white program header, peach strip, drawer with the pass (plum with a sunset photo of Marina Bay, and a paper stub), tabs.
+/* ─── I3 · Immersion option 11 · "Sunset skyline" boarding pass, in a drawer under the program header ───
+   Top to bottom: program header (--own: the original black one; --new: our white redesign, kept for review), peach strip, drawer with the pass (plum with a sunset photo of Marina Bay, and a paper stub), tabs.
    Everything here is the resting look. The opening flight (drawer, plane, pass, stub) is drawn by im3Frame in the script.
    Sizes are written at 100% page zoom, so the card cancels the page's own 90% (zoom:1.1111). Phones get their own stacked layout at the end. */
 .up-im3{--ink:#1B1220;--mut:#6A5E66;--red:#D41F2E;--plum:#2E0F29;--fm:#E3CFD6;--gold:#F6CDAE;
@@ -2684,12 +2684,12 @@ body.nt-lock .rc-toast{z-index:260}
 .up-im3 .up-im3__x{position:absolute;right:36px;top:24px;z-index:3;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(60,20,40,.16);transition:background .2s}
 .up-im3__x:hover{background:rgba(60,20,40,.07)}
 .up-im3__x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
-/* tabs, joined to the card */
-.up-im3 .pd-tabs{position:relative;left:auto;top:auto;width:auto;height:58px;border-radius:0 0 28px 28px;background:#fff;box-shadow:none}
-.up-im3 .pd-tabs__list{left:36px;top:14px;gap:26px}
-.up-im3 .pd-tab{padding:0}
-.up-im3 .pd-tab__count{margin-left:5px;color:#757079}
-.up-im3 .pd-tabs__bar{height:2px}
+/* the redesign's tabs, joined to the card */
+.up-im3--new .pd-tabs{position:relative;left:auto;top:auto;width:auto;height:58px;border-radius:0 0 28px 28px;background:#fff;box-shadow:none}
+.up-im3--new .pd-tabs__list{left:36px;top:14px;gap:26px}
+.up-im3--new .pd-tab{padding:0}
+.up-im3--new .pd-tab__count{margin-left:5px;color:#757079}
+.up-im3--new .pd-tabs__bar{height:2px}
 /* short laptops: the same layout, tighter, so the whole pass and its button stay on screen */
 @media (min-width:641px) and (max-height:740px){
 .up-im3{--ph:270px}
@@ -2741,6 +2741,25 @@ body.nt-lock .rc-toast{z-index:260}
 @keyframes im3Hop{0%,52%,82%,100%{transform:none}60%{transform:translateY(-6px)}68%{transform:none}74%{transform:translateY(-2px)}}
 @keyframes im3Drift{to{transform:translateX(-64px)}}
 @keyframes im3Dot{0%{transform:none;opacity:.5}70%,100%{transform:scale(3.2);opacity:0}}
+/* under the original header: that header, the folded corners and the tabs keep their own styles and the page's own zoom, so they look exactly as they always did; only the
+   strip and the drawer cancel the zoom. They take the header's width, 1103px, so the pass is a little narrower */
+.up-im3--own{--seam:780px;zoom:1;width:1280px;margin-top:16px;border-radius:0;background:none;box-shadow:none}
+.up-im3--own .up-im3__card{position:relative;z-index:2;margin:0 27px;border-radius:16px 16px 0 0;box-shadow:0 4px 44px rgba(0,0,0,.14)}
+.up-im3--own .up-im3__tray{zoom:1.1111}
+.up-im3--own .up-im3__top{height:210px}
+.up-im3--own .pd-banner{left:0;box-shadow:none}
+.up-im3--own .up-im3__foot{position:relative;height:66px}
+.up-im3--own .pd-tabs{top:-2px}
+.up-im3--own .pd-fold--l{top:-19px}
+.up-im3--own .pd-fold--r{top:-31px}
+.up-im3--own .up-im3__strip{padding:0 22px 0 72px}   /* starts under the course name, ends with the pass */
+.up-im3--own.is-shut .up-im3__txt{font-size:13px}
+.up-im3--own.is-shut .up-im3__txt b{font-size:14px}
+.up-im3--own.is-shut .up-im3__due{font-size:12px}
+.up-im3--own.is-shut .up-im3__cta{--cut:42px;gap:14px;height:40px;padding-left:17px;font-size:13.5px}
+.up-im3--own .up-im3__photo{left:262px}
+.up-im3--own .up-im3__rail{gap:36px}
+.up-im3--own .up-im3__cap{padding-left:36px}
 /* phones: the pass stacks (photo, details, then the stub under a horizontal perforation) */
 @media (max-width:640px){
 .up-im3{--n:10px;zoom:1;width:auto;margin:12px 0 0;border-radius:24px}
@@ -2761,6 +2780,31 @@ body.nt-lock .rc-toast{z-index:260}
 .up-im3 .up-im3__strip{align-content:start}
 .up-im3.is-shut .up-im3__strip{gap:0 13px;padding:17px 16px 18px}
 .up-im3.is-shut .up-im3__ic{grid-row:1/3;align-self:start;width:48px;height:48px;margin:0 0 0 -3px}
+.up-im3--own{width:auto;margin-top:12px;border-radius:16px;background:#fff}
+.up-im3--own .up-im3__tray{zoom:1}
+.up-im3--own .up-im3__card{margin:0;border-radius:16px 16px 0 0;box-shadow:none}
+.up-im3--own .up-im3__strip{padding:15px 16px 14px}
+.up-im3--own.is-shut .up-im3__due{font-size:12px}
+.up-im3--own.is-shut .up-im3__cta{gap:16px;height:46px;padding:0 var(--cut) 0 0}
+.up-im3--own.is-shut .up-im3__txt b{font-size:15.5px}
+.up-im3--own .up-im3__cap{padding:0}
+.up-im3--own .up-im3__photo{left:-3%}
+/* the original header, restacked: name and dial side by side, then the description, then the extensions and the note */
+.up-im3--own .up-im3__top{height:auto}
+.up-im3--own .pd-banner{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;width:auto;height:auto;padding:16px;border-radius:16px 16px 0 0}
+.up-im3--own .pd-banner>:is(h1,.pd-banner__desc,.pd-ext,.pd-dial__note){position:relative;left:0;top:0;width:auto}
+.up-im3--own .pd-banner h1{grid-area:1/1;align-self:center;font-size:19px;line-height:26px}
+.up-im3--own .pd-banner__desc{grid-area:2/1/3/3}
+.up-im3--own .pd-ext{grid-area:3/1;place-self:center start;font-size:12px;line-height:18px}
+.up-im3--own .pd-dial{position:relative;inset:auto;grid-area:1/2;justify-self:end;width:104px;height:104px;zoom:.66}
+.up-im3--own .pd-dial>*{translate:-1035px -27px}
+.up-im3--own .pd-dial__note{grid-area:3/1/4/3;justify-self:end;font-size:11px;line-height:17px;text-align:right}
+.up-im3--own .pd-banner__v{height:100%}
+.up-im3--own .up-im3__foot{height:auto}
+.up-im3--own .pd-fold{display:none}
+.up-im3--own .pd-tabs{position:relative;top:0;width:auto;box-shadow:none}
+.up-im3--own .pd-tab{padding:0}
+.up-im3--own.up-im3 .pd-tabs{border-radius:0 0 16px 16px}
 .up-im3__night i{--x:93%!important;--y:9%!important}.up-im3__night i:nth-child(2){--x:87%!important;--y:51%!important}.up-im3__night i:nth-child(3){--x:5%!important;--y:55%!important}.up-im3__night i:nth-child(n+4){display:none}   /* clear of the text */
 .up-im3.is-shut .up-im3__txt{font-size:13px}
 .up-im3.is-shut .up-im3__txt b{display:block;font-size:15.5px;line-height:21px;letter-spacing:-.02em}
@@ -2830,6 +2874,7 @@ body:has(.up-im3) .up-ix__next{padding:0 16px 18px}
 body:has(.up-im3) .up-ix__web{padding:14px}
 }
 @media (max-width:374px){
+.up-im3--own .pd-ext{font-size:11px}.up-im3--own .pd-dial__note{font-size:10.5px}
 .up-im3__title h1{font-size:17px}
 .up-im3__lock{gap:8px}.up-im3__n{font-size:94px}.up-im3__in{font-size:20px}.up-im3__lock strong{font-size:42px}
 .up-im3__ext{padding:0 8px;font-size:10.5px}.up-im3__prog p{font-size:10.5px}
@@ -2837,6 +2882,7 @@ body:has(.up-im3) .up-ix__web{padding:14px}
 .up-im3__cap p{font-size:12px;letter-spacing:-.01em}
 }
 @media (max-width:350px){
+.up-im3--own .pd-dial__note{grid-area:4/1/5/3;justify-self:start;text-align:left}.up-im3--own .pd-dial__note b{display:inline}
 .up-im3__title h1{font-size:16px;line-height:22px}
 .up-im3__prog p{grid-area:4/1/5/3;justify-self:start;text-align:left;font-size:12px}.up-im3__prog p b{display:inline}
 .up-im3__due,.up-im3__cta{grid-column:1/-1}.up-im3 .up-im3__strip{row-gap:6px}
@@ -4447,6 +4493,10 @@ body.is-calendar .dock-fab{display:none}
 /* sub-states of one option (Z's 2- and 1-upgrade states): indented under their parent, with a hairline guide */
 .dock .uoseg button.uoseg__state{position:relative;height:34px;margin-left:14px;padding-left:16px;font-size:12.5px}
 .dock .uoseg button.uoseg__state::before{content:"";position:absolute;left:4px;top:-4px;bottom:50%;width:7px;border-left:1.5px solid #C9CDD6;border-bottom:1.5px solid #C9CDD6;border-bottom-left-radius:5px}
+.dock .uoseg__pick{display:grid;gap:5px;margin:4px 0 2px;padding:9px 12px 11px 14px;border-top:1px solid #D9DCE3;font-size:12px;font-weight:600;color:#3A3F4C}
+.dock .uoseg__pick select{width:100%;height:38px;padding:0 34px 0 12px;border:1px solid #C9CDD6;border-radius:10px;font:inherit;font-size:13px;font-weight:500;color:#12151F;cursor:pointer;-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235B6070' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5L6 6l4.5-4.5'/%3E%3C/svg%3E") right 12px center no-repeat}
+.dock .uoseg__pick select:hover{border-color:#8A8F9C}
+.dock .uoseg__pick select:focus-visible{outline:2px solid #12151F;outline-offset:1px}
 
 </style>
 </head>
@@ -5393,12 +5443,13 @@ return { list, watch, bind, close: closeModal, badge: A.badge, title: TITLE };
    ?pd=upsell&up=a … z picks it from the URL. Add-on names, prices and durations are ILLUSTRATIVE, not real upGrad offers. */
 window.PrismUpsell = (() => {
 const KEY = 'prism.pd.upsell';
-let on = false, opt = 'a';
-try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v) { on = !!v.on; opt = v.opt || 'a'; } } catch {}
+let on = false, opt = 'a', head = 'original';   /* head: the program header above I3, 'original' (black) or 'redesign' (white) */
+try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v) { on = !!v.on; opt = v.opt || 'a'; if (v.head === 'redesign') head = v.head; } } catch {}
 const qs = new URLSearchParams(location.search);
 if (qs.get('pd')) on = qs.get('pd') === 'upsell';
 if (/^([a-z]|z2|z2u|z1u|z2s2|z2s3|s1|s2|i2|i3|i3b|i3s2|i3s3|l2|l2c5|l2c3)$/.test(qs.get('up') || '')) { opt = qs.get('up'); on = true; }
 if (opt === 'i3b') opt = 'i3';                     /* I3's Version 2 is now I3 itself */
+if (/^(original|redesign)$/.test(qs.get('header') || '')) head = qs.get('header');
 
 const ICON = {
   immersion:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5.5 20V9.5L12 5l6.5 4.5V20M9.5 20v-5h5v5"/></svg>',
@@ -5759,7 +5810,8 @@ function i2Fly(el){
 new MutationObserver(() => document.querySelectorAll('[data-up-bp]:not([data-fly])').forEach(el => { el.dataset.fly = 1; i2Fly(el); }))
   .observe(document.body, { childList:true, subtree:true });
 /* ─── I3 · Immersion option 11 · "Sunset skyline" boarding pass ───
-   The whole program header becomes one light card: course details, a peach strip, a drawer with the pass, and the tabs (passed in by program.js).
+   Top to bottom: the program header, a strip, a drawer with the pass, and the tabs. The header is the original black one (its markup is passed in by program.js, untouched);
+   our white redesign with the certificate seal is kept for review: "Program header" in the review panel, or ?header=redesign.
    Opening: the drawer opens, then the pass appears in the wake of a plane that flies a U across it, leaning left. The plane and its trail start out blended into the
    background and only reach full strength on the way up; the plane ends in the sunset, where the "Singapore campus" tag pops up, while the stub unfolds from the
    perforation (im3Frame). The same-city state has no plane, only the reveal.
@@ -5790,14 +5842,18 @@ let im3Open = false, im3Land = false, im3T = 0, im3Raf = 0;
 window.addEventListener('hashchange', e => { const was = '#' + (e.oldURL.split('#')[1] || ''); if (!/^#program/.test(was) && /^#program/.test(location.hash)) im3Land = true; });
 const isImm3 = () => on && /^i3(s[23])?$/.test(opt);
 /* The drawer opens by itself whenever the learner lands on the program page; a re-render (a tab or a dock change) keeps it as it was, without replaying */
-function immHero(tabs){
-  const local = opt === 'i3s2', web = opt === 'i3s3';
+function immHero(tabs, inner, folds){
+  const local = opt === 'i3s2', web = opt === 'i3s3', own = head === 'original';
   if (!document.querySelector('.up-im3')) im3Land = true;
   if (im3Land) im3Open = false;                    /* drawn closed; the observer below opens it after a beat */
   const still = im3Open;
   const clock = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.4"/></svg>';
   return `
-  <section class="up-im3${still ? ' is-open' : im3Land ? '' : ' is-shut'}" aria-labelledby="pd-title" data-im3-new>
+  <section class="up-im3 up-im3--${own ? 'own' : 'new'}${still ? ' is-open' : im3Land ? '' : ' is-shut'}" aria-labelledby="pd-title" data-im3-new>
+    <div class="up-im3__card">${own ? `
+    <div class="up-im3__top"><div class="pd-banner">
+      ${inner}
+    </div></div>` : `
     <div class="up-im3__head">
       <div class="up-im3__title"><h1 id="pd-title">Human Computer Interaction</h1>
         <p>Human-Computer Interaction (HCI) is the fascinating field focused on designing and improving how people interact with computers and digital systems.</p></div>
@@ -5806,7 +5862,7 @@ function immHero(tabs){
         ${im3Seal(50)}
         <p><b>Finish Strong! </b>your certificate is waiting!</p>
       </div>
-    </div>
+    </div>`}
     <div class="up-im3__tray">
       <button type="button" class="up-im3__strip" data-im3 aria-expanded="${still}" aria-controls="upIm3Drawer">
         <span class="up-im3__night" aria-hidden="true">${[[21, 84, 0], [36, 20, -1.5], [47, 81, -3.4], [58.5, 22, -4.6], [28, 17, -2.4]].map(([x, y, d]) => `<i style="--x:${x}%;--y:${y}%;--d:${d}s"></i>`).join('')}</span>
@@ -5849,7 +5905,8 @@ function immHero(tabs){
       </div>
       <div class="up-im3__sky" aria-hidden="true"><span class="up-im3__jet">${IM_PLANE}</span><span class="up-im3__glint"></span></div>
     </div>
-    ${tabs}
+    </div>
+    ${own ? `<div class="up-im3__foot">${folds}${tabs}</div>` : tabs}
   </section>`;
 }
 /* draw the route: solid up to t, dotted after it, and the learner's marker at Course 4 at size k (with a small gap in the line around the plane).
@@ -7087,11 +7144,12 @@ document.addEventListener('click', e => {
 /* review controls, placed in the Banner & Nudge panel by dock.js */
 const dock = document.getElementById('dock');
 let seg, oseg;
-function save(){ try { localStorage.setItem(KEY, JSON.stringify({ on, opt })); } catch {} }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify({ on, opt, head })); } catch {} }
 function mark(){
   if (!seg) return;
   [...seg.children].forEach(b => b.setAttribute('aria-pressed', String((b.dataset.v === 'upsell') === on)));
   oseg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === opt)));
+  oseg.querySelector('[data-head]').value = head;
   oseg.hidden = false;
   const sec = oseg.closest('.dock__sec') || oseg; sec.hidden = !on;
 }
@@ -7100,15 +7158,17 @@ if (dock) {
   seg.innerHTML = '<button type="button" data-v="default">Default</button><button type="button" data-v="upsell">Upsell</button>';
   oseg = document.createElement('div'); oseg.className = 'uoseg'; oseg.setAttribute('role', 'group'); oseg.setAttribute('aria-label', 'Where the upsell sits');
   const grp = (h, items) => `<p class="uoseg__h">${h}</p>` + items.map(([v, t]) => `<button type="button" data-v="${v}">${t}</button>`).join('');
+  /* I3 only: which program header it sits under. The original one is the design; our redesign is kept here for review */
+  const HEAD_PICK = `<label class="uoseg__pick">I3 · Program header<select data-head><option value="original">Original black header</option><option value="redesign">Redesign: white, certificate seal</option></select></label>`;
   /* a collapsible sub-group (Immersion has New options, open by default, and Old options); the group holding the current option also opens */
-  const sub = (h, items, open = false) => `<details class="uoseg__sub"${open || items.some(([v]) => v === opt) ? ' open' : ''}><summary>${h}<span>${items.length}</span></summary><div class="uoseg__in">`
-    + items.map(([v, t, c]) => `<button type="button" data-v="${v}"${c ? ` class="${c}"` : ''}>${t}</button>`).join('') + '</div></details>';
+  const sub = (h, items, open = false, more = '') => `<details class="uoseg__sub"${open || items.some(([v]) => v === opt) ? ' open' : ''}><summary>${h}<span>${items.length}</span></summary><div class="uoseg__in">`
+    + items.map(([v, t, c]) => `<button type="button" data-v="${v}"${c ? ` class="${c}"` : ''}>${t}</button>`).join('') + more + '</div></details>';
   oseg.innerHTML = grp('Add-ons', [['a','A · Add-on shelf'],['b','B · In the study plan'],['c','C · Add-ons tab']])
     + '<p class="uoseg__h">Type 1 · Specialisation</p>'
     + sub('New designs', [['s1','S1 · Specialisation Banner Strip'],['s2','S2 · Specialisation Banner Strip option 2']], true)
     + sub('Old designs', [['d','D · Option 1 · strip'],['e','E · Option 2 · sidebar + photo'],['f','F · Option 3 · sidebar']])
     + `<p class="uoseg__h">Type 2 · Immersion</p>`
-    + sub('New options', [['i2','I2 · Option 10 · boarding ticket'],['i3','I3 · Option 11 · sunset skyline boarding pass'],['i3s2','I3 · State 2 · same city','uoseg__state'],['i3s3','I3 · State 3 · webinar button','uoseg__state']], true)
+    + sub('New options', [['i2','I2 · Option 10 · boarding ticket'],['i3','I3 · Option 11 · sunset skyline boarding pass'],['i3s2','I3 · State 2 · same city','uoseg__state'],['i3s3','I3 · State 3 · webinar button','uoseg__state']], true, HEAD_PICK)
     + sub('Old options', [['g','G · Option 1 · sidebar'],['h','H · Option 2 · course card'],['i','I · Option 3 · below the courses'],['p','P · Option 4 · course card + photo'],['t','T · Option 5 · premium course card'],['v','V · Option 6 · gradient course card'],['w','W · Option 7 · boarding pass'],['x','X · Option 8 · diagonal photo split'],['y','Y · Option 9 · dark gradient edge']])
     + '<p class="uoseg__h">Type 3 · Articulation</p>'
     + sub('New designs', [['z','Z · Articulation Banner Strip'],['z2u','Z · State 2 · 2 upgrades','uoseg__state'],['z1u','Z · State 3 · 1 upgrade','uoseg__state'],['z2','Z2 · Articulation Banner Strip option 2'],['z2s2','Z2 · State 2 · 2 upgrades','uoseg__state'],['z2s3','Z2 · State 3 · 1 upgrade','uoseg__state'],['l2','L2 · Diploma card that unfolds into its courses'],['l2c5','L2 · State 2 · 5 courses','uoseg__state'],['l2c3','L2 · State 3 · 3 courses','uoseg__state']], true)
@@ -7117,6 +7177,7 @@ if (dock) {
   const go = () => { save(); mark(); if (!on && /addons/.test(location.hash)) location.hash = '#program'; document.dispatchEvent(new CustomEvent('prism:pd')); };
   seg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { on = b.dataset.v === 'upsell'; go(); } });
   oseg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { opt = b.dataset.v; sessionStorage.removeItem('prism.up.art'); sessionStorage.removeItem('prism.up.spec'); if (opt !== 'c' && /addons/.test(location.hash)) location.hash = '#program'; go(); } });
+  oseg.addEventListener('change', e => { if (!e.target.matches('[data-head]')) return; head = e.target.value; if (!isImm3()) opt = 'i3'; go(); });
 }
 queueMicrotask(mark);
 
@@ -7834,14 +7895,9 @@ function banner(active = 0){
     </div>
     <i class="pd-tabs__bar"></i>
   </div>`;
-  if (UP?.isImm3()) return UP.immHero(tabs);   // I3 draws the whole header as one card
-  return `
-  <div class="pd-hero${UP?.on && /^(z|z2u|z1u|s1)$/.test(UP.opt) ? ' pd-hero--strip' : UP?.on && /^(z2|z2s2|z2s3|s2)$/.test(UP.opt) ? ' pd-hero--strip pd-hero--strip2' : ''}">
-    <img class="pd-fold pd-fold--l" src="${I.foldL}" alt="">
-    <img class="pd-fold pd-fold--r" src="${I.foldR}" alt="">
-    ${tabs}
-    <section class="pd-banner" aria-labelledby="pd-title">
-      ${cells}${rows}${cols}
+  const folds = `<img class="pd-fold pd-fold--l" src="${I.foldL}" alt="">
+    <img class="pd-fold pd-fold--r" src="${I.foldR}" alt="">`;
+  const inner = `${cells}${rows}${cols}
       <h1 id="pd-title">Human Computer Interaction</h1>
       <p class="pd-banner__desc">Human-Computer Interaction (HCI) is the fascinating field focused on designing and improving how people interact with computers and digital systems.</p>
       <p class="pd-ext"><span><img src="${I.moreTime}" alt=""> 1/4 extensions Used</span><img src="${I.infoWhite}" alt="" title="Deadline extensions used out of the four allowed"></p>
@@ -7851,7 +7907,14 @@ function banner(active = 0){
         <div class="pd-dial__pin"><img src="${I.dialPin}" alt=""></div>
         <span class="pd-dial__pct">50%</span>
       </div>
-      <p class="pd-dial__note"><b>Finish Strong! </b>your certificate is waiting!</p>
+      <p class="pd-dial__note"><b>Finish Strong! </b>your certificate is waiting!</p>`;
+  if (UP?.isImm3()) return UP.immHero(tabs, inner, folds);   // I3 puts its strip and pass between the header and the tabs
+  return `
+  <div class="pd-hero${UP?.on && /^(z|z2u|z1u|s1)$/.test(UP.opt) ? ' pd-hero--strip' : UP?.on && /^(z2|z2s2|z2s3|s2)$/.test(UP.opt) ? ' pd-hero--strip pd-hero--strip2' : ''}">
+    ${folds}
+    ${tabs}
+    <section class="pd-banner" aria-labelledby="pd-title">
+      ${inner}
       ${UP?.on && UP.opt === 'z' ? UP.artStrip() : UP?.on && UP.opt === 'z2u' ? UP.artStrip(2) : UP?.on && UP.opt === 'z1u' ? UP.artStrip(1) : UP?.on && UP.opt === 'z2' ? UP.artStrip2() : UP?.on && UP.opt === 'z2s2' ? UP.artStrip2(2) : UP?.on && UP.opt === 'z2s3' ? UP.artStrip2(1) : UP?.on && UP.opt === 's1' ? UP.spStrip() : UP?.on && UP.opt === 's2' ? UP.spStrip2() : ''}
     </section>
   </div>`;
