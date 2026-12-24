@@ -4610,6 +4610,36 @@ body.is-certs{background:#fff}
 /* same pages as before: not on the calendar, and on the program page only in Nudges mode */
 body.is-calendar .dock-fab{display:none}
 
+/* ---------- quick review: only the designs made in this round, one click each (bottom right, faded until it is needed) ---------- */
+.qr{position:fixed;right:20px;bottom:20px;z-index:51;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:13px;letter-spacing:-.01em;color:#12151F}
+.qr[hidden],body.is-calendar .qr{display:none}
+.qr button{font:inherit;letter-spacing:inherit;border:0;cursor:pointer}
+.qr svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qr__btn{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 16px;border-radius:20px;font-weight:600;color:#fff;background:#0E1220;opacity:.42;transition:opacity .2s,box-shadow .2s}
+.qr__btn svg{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.qr__btn:hover,.qr__btn:focus-visible,.qr.is-open .qr__btn{opacity:1;box-shadow:0 10px 26px rgba(14,18,32,.26)}
+.qr.is-open .qr__btn svg{transform:rotate(180deg)}
+.qr button:focus-visible{outline:2px solid #0E1220;outline-offset:2px}
+.qr__pop{width:324px;max-height:calc(100vh / .9 - 100px);overflow:auto;padding:6px 16px 14px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(14,18,32,.07),0 24px 56px -12px rgba(14,18,32,.32);
+  visibility:hidden;opacity:0;transform:translateY(8px) scale(.98);transform-origin:100% 100%;transition:opacity .16s,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s .22s}
+.qr.is-open .qr__pop{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.qr__sec{padding:12px 0 14px;border-top:1px solid #ECEDF1}
+.qr__sec:first-child{border-top:0}
+.qr__h{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;font-size:14px;line-height:20px;font-weight:600}
+.qr__on{display:none;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#0E7A40}
+.qr__on::before{content:"";width:7px;height:7px;border-radius:50%;background:#1E9A57}
+.qr__sec.is-on .qr__on{display:flex}
+.qr__row{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;margin-top:6px}
+.qr__row>span{font-size:12px;color:#5B6070}
+.qr__opts{display:flex;gap:3px;padding:3px;border-radius:11px;background:#F1F2F5}
+.qr__opts button{display:flex;flex:1 1 auto;align-items:center;justify-content:center;gap:4px;height:30px;padding:0 7px;border-radius:8px;font-size:12px;font-weight:500;white-space:nowrap;color:#3A3F4C;background:none;transition:background .15s,color .15s}
+.qr__opts button:hover{background:#E4E6EB}
+.qr__opts button[aria-pressed=true]{color:#12151F;background:#fff;box-shadow:0 1px 3px rgba(14,18,32,.16)}
+.qr__sec.is-on .qr__opts button[aria-pressed=true]{color:#fff;background:#0E1220;box-shadow:none}
+.qr__opts button svg{display:none;width:12px;height:12px;stroke-width:2.4}
+.qr__sec.is-on .qr__opts button[aria-pressed=true] svg{display:block}
+@media (prefers-reduced-motion:reduce){.qr *{transition:none}}
+
 /* the panel */
 .dock,.dock.is-nudges{left:20px;right:auto;bottom:88px;width:364px;max-height:calc(100vh - 112px);overflow:auto;overscroll-behavior:contain;
   padding:22px 20px 20px;border-radius:24px;background:#fff;color:#12151F;font-size:13px;
@@ -9724,6 +9754,81 @@ fab.addEventListener('click', () => setOpen(!dock.classList.contains('is-open'))
 dock.querySelector('.dock__x').addEventListener('click', () => { setOpen(false); fab.focus(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && dock.contains(document.activeElement)) { setOpen(false); fab.focus(); } });
 setOpen(new URLSearchParams(location.search).get('panel') === 'open');
+})();
+
+/* ---------- quick review ----------
+   A short menu with only the designs made in this round. It works the switches of the review panel, so the two always agree. */
+(() => {
+const UP = window.PrismUpsell, dock = document.getElementById('dock');
+if (!UP || !dock) return;
+const pick = k => dock.querySelector(`[data-${k}]`);
+const STATES = { 1:'z2s3', 2:'z2s2', 3:'z2' }, isZ2 = () => /^z2(s2|s3)?$/.test(UP.opt), isI3 = () => /^i3/.test(UP.opt);
+const AGAIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12a7.500 7.500 0 1 0 2.400-5.500L4.500 8.500M4.500 4v4.500H9"/></svg>';
+let ups = '1', pass = 'i3';
+const MENU = [
+  ['up', 'Upgrade drawer', isZ2, [
+    ['drawer', 'Design', [['calm', 'Minimal'], ['spotlight', 'Dark Diploma'], ['previous', 'Original']]],
+    ['ups', 'Upgrades', [['1', '1'], ['2', '2'], ['3', '3']]]]],
+  ['pass', 'Boarding pass', isI3, [
+    ['motion', 'Opening', [['flight', 'Flight'], ['window', 'Window'], ['fold', 'Unfolding']]],
+    ['state', 'Version', [['i3', 'Main'], ['i3s2', 'Same city'], ['i3s3', 'Webinar']]],
+    ['head', 'Header', [['original', 'Black'], ['redesign', 'White']]]]],
+  ['refer', 'Refer a friend', null, [
+    ['refer', 'Banner', [['2', 'New'], ['previous', 'Previous']]]]],
+];
+const el = document.createElement('div'); el.className = 'qr'; el.hidden = dock.hidden;
+el.innerHTML = `<div class="qr__pop" id="qrPop" role="group" aria-label="Quick review">${MENU.map(([id, name, , rows]) => `
+  <section class="qr__sec" data-sec="${id}"><h3 class="qr__h">${name}<span class="qr__on">On screen</span></h3>${rows.map(([k, label, opts]) => `
+    <div class="qr__row" role="group" aria-label="${name}: ${label}"><span>${label}</span><div class="qr__opts">${opts.map(([v, t]) => `<button type="button" data-k="${k}" data-v="${v}"${k === 'motion' ? ' title="Click again to replay"' : ''}>${t}${k === 'motion' ? AGAIN : ''}</button>`).join('')}</div></div>`).join('')}
+  </section>`).join('')}</div>
+  <button type="button" class="qr__btn" aria-expanded="false" aria-controls="qrPop">Quick review<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>`;
+document.body.append(el);
+const btn = el.querySelector('.qr__btn');
+
+function sync(){
+  if (isZ2()) ups = Object.keys(STATES).find(n => STATES[n] === UP.opt); if (isI3()) pass = UP.opt;
+  const now = { ups, state:pass, drawer:pick('drawer').value, motion:pick('motion').value, head:pick('head').value, refer:pick('refer').value };
+  el.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', String(now[b.dataset.k] === b.dataset.v)));
+  const here = location.hash === '#program';
+  MENU.forEach(([id, , on]) => el.querySelector(`[data-sec="${id}"]`).classList.toggle('is-on', here && (on ? UP.on && on() : !!document.querySelector('.rv2--strip:not([hidden])'))));
+}
+const set = (k, v) => { const s = pick(k); s.value = v; s.dispatchEvent(new Event('change', { bubbles:true })); };
+const place = opt => dock.querySelector(`.uoseg [data-v="${opt}"]`).click();
+function show(k, v){
+  if (k !== 'refer' && !UP.on) dock.querySelector('.useg [data-v="upsell"]').click();
+  if (k === 'refer') set('refer', v);
+  else if (k === 'drawer' || k === 'ups') {
+    if (k === 'ups') ups = v;
+    const want = STATES[ups];                        /* read first: switching the design from another option would land on 2 upgrades */
+    if (UP.opt !== want) place(want);
+    if (k === 'drawer') set('drawer', v);
+  } else {
+    if (k === 'state') pass = v;
+    if (UP.opt !== pass) place(pass);
+    if (k !== 'state') set(k, v);
+  }
+  if (location.hash !== '#program') location.hash = '#program';
+  /* the design being reviewed is in view and open, even if it was closed by hand before */
+  setTimeout(() => {
+    window.scrollTo({ top:0 }); sync();
+    const shut = k === 'refer' ? null : document.querySelector('.up-ab2:not(.up-sp2):not(.is-open) [data-up-ab2]') || (k !== 'motion' && document.querySelector('.up-im3:not(.is-open) [data-im3]'));
+    if (shut) shut.click();
+  }, 60);
+}
+let used = false, away;
+function setOpen(open){ el.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); used = false; clearTimeout(away); if (open) sync(); }
+const isOpen = () => el.classList.contains('is-open');
+btn.addEventListener('click', () => setOpen(!isOpen()));
+el.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { show(b.dataset.k, b.dataset.v); used = true; } });
+/* once something has been picked, moving the pointer back to the page tucks the menu away, so nothing covers the design */
+el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && used) away = setTimeout(() => setOpen(false), 450); });
+el.addEventListener('pointerenter', () => clearTimeout(away));
+document.addEventListener('pointerdown', e => { if (isOpen() && !el.contains(e.target)) setOpen(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen() && el.contains(document.activeElement)) { setOpen(false); btn.focus(); } });
+document.addEventListener('prism:pd', () => queueMicrotask(sync));
+dock.addEventListener('change', () => queueMicrotask(sync));
+window.addEventListener('hashchange', () => setTimeout(sync));
+sync();
 })();
 
 </script>
