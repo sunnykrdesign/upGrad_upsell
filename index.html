@@ -3605,6 +3605,51 @@ body.is-program .nt-toast{left:96px}   /* clear of the Banner & Nudge button */
 .rc-head{position:relative}
 @media (prefers-reduced-motion:reduce){.rc,.rc-aura i,.rc::before{animation:none}.rc-card,.rc-img img,.rc-toast{transition:none}.rc-card:hover{transform:none}}
 
+/* ───── Recommended for you · Night sky (default; ?recobg=previous brings the light wash back) ─────
+   A deep evening sky in the boarding pass colours, so the white cards stand out on the cream page. A graduation cap drawn in stars sits in the header.
+   Everything that moves is a layer of its own (transform and opacity only) and rests while the section is off screen */
+.rc--night{padding:32px 24px 30px;border:0;border-radius:28px;animation:none;isolation:isolate;
+  background:radial-gradient(56% 116% at 104% -6%,#EC8A67 0,rgba(196,76,84,.8) 28%,transparent 68%),radial-gradient(46% 90% at 56% 112%,rgba(148,64,190,.62),transparent 72%),radial-gradient(40% 80% at 0 100%,rgba(196,58,96,.5),transparent 72%),linear-gradient(100deg,#210820,#3A1038 44%,#66204A 76%,#8E3350)}
+.rc--night::before{display:none}
+.rc>.rc-night{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.rc-night svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.rc-night__glow{will-change:transform;animation:rcn-drift 14s ease-in-out infinite alternate}
+.rc-night__stars{will-change:opacity;animation:rcn-twinkle 5.200s ease-in-out infinite alternate}
+.rc-night__stars:nth-of-type(3){animation-duration:3.800s;animation-delay:-2s}
+.rc-night__stars:nth-of-type(4){animation-duration:6.600s;animation-delay:-4s}
+.rc-night svg:is(.rc-night__cap,.rc-night__halo){left:auto;right:232px;width:216px;height:120px;fill:none;stroke-linecap:round}
+.rc-night__halo{stroke:#FFB98F;stroke-width:5;opacity:0;will-change:opacity;transition:opacity 1.2s ease 1.3s}
+.rc-night__halo g{filter:blur(5px)}
+.rc-night__cap .is-line{stroke:#FFEBDD;stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1}
+.rc-night__cap g{transform-box:fill-box;transform-origin:50% 50%;opacity:0;transform:scale(.2)}
+.rc-night__cap circle:first-child{fill:url(#rcnStar-home)}
+.rc--mp .rc-night__cap circle:first-child{fill:url(#rcnStar-mp)}
+.rc-night__cap circle:last-child{fill:#fff}
+/* it draws itself the first time it is seen: the board, the cap under it, then the tassel */
+.is-seen .rc-night__cap .is-line{stroke-dashoffset:0;transition:stroke-dashoffset .42s cubic-bezier(.45,.05,.4,1) calc(.25s + var(--n) * .16s)}
+.is-seen .rc-night__cap g{opacity:1;transform:none;transition:opacity .3s ease calc(.15s + var(--n) * .16s),transform .5s cubic-bezier(.3,1.5,.5,1) calc(.15s + var(--n) * .16s)}
+.is-seen .rc-night__halo{opacity:.5;animation:rcn-glow 3.6s ease-in-out 2.5s infinite alternate}
+/* a soft light behind the card under the pointer (or the one the keyboard is on) */
+.rc-night__beam{position:absolute;left:0;top:0;width:620px;height:560px;margin:-280px 0 0 -310px;border-radius:50%;opacity:0;will-change:transform,opacity;
+  background:radial-gradient(closest-side,rgba(255,206,164,.95),rgba(255,146,120,.62) 48%,transparent);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rc-night__beam.is-on{opacity:.85}
+.rc-night__beam.is-new{transition:opacity .45s ease}
+@keyframes rcn-drift{from{transform:translate3d(-14px,5px,0)}to{transform:translate3d(16px,-5px,0)}}
+@keyframes rcn-twinkle{from{opacity:.35}to{opacity:1}}
+@keyframes rcn-glow{from{opacity:.5}to{opacity:.16}}
+.rc--night.is-idle .rc-night *{animation-play-state:paused}
+.rc--night .rc-head{z-index:1;margin-bottom:28px}
+.rc--night .rc-lead h2{font-size:24px;line-height:32px;color:#fff}
+.rc--night .rc-lead p{color:#E7CFDB}
+.rc--night :is(.rc-lead strong,.rc-count,.rc-count b){color:#fff}
+.rc--night .rc-arrow{border-color:transparent}
+.rc--night .rc-arrow:hover:not(:disabled){border-color:transparent;background:#FFE9DB}
+.rc--night .rc-arrow:disabled{border-color:transparent;background:rgba(255,255,255,.2);color:rgba(255,255,255,.75)}
+.rc--night .rc-arrow:focus-visible{outline-color:#fff}
+.rc--night .rc-card{filter:none;border-color:transparent;box-shadow:0 10px 26px -12px rgba(14,2,16,.7);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.rc--night .rc-card:hover{transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){.rc-night *{animation:none!important;transition:none!important}.rc--night .rc-card{transition:none}.rc--night .rc-card:hover{transform:none}}
+
 /* ───── Cross-sell card options (panel: Cross-sell card · ?rcs=1–4): 1 = a Dark spotlight, 2 = b Full-bleed photo, 3 = c Ticket, 4 = d Gradient frame + reason ───── */
 .rc-why{display:none}
 .rc[data-rcs] .rc-card{position:relative;overflow:hidden}
@@ -8498,6 +8543,46 @@ let pct = 82;
 try { const s = localStorage.getItem(KEY); if (s) pct = +s; } catch {}
 const q = new URLSearchParams(location.search).get('progress');
 if (q === '40' || q === '82') pct = +q;
+/* The background: 'night' (a graduation cap drawn in stars) or 'previous' (the light wash). "Background" in the review panels, ?recobg=previous */
+let sky = new URLSearchParams(location.search).get('recobg') === 'previous' ? 'previous' : 'night';
+/* the cap: its stars [x, y, size], then the lines between them in the order they are drawn */
+const CAP = [[14,46,3.8],[102,14,3],[200,44,4],[112,80,3.4],[54,62,2.4],[56,100,2.4],[160,62,2.4],[158,102,2.4],[184,52,2.4],[188,92,3.6]],
+  LINES = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,7],[7,6],[8,9]], SEEN = [0,1,2,3,4,5,7,6,7.4,8.2];
+const night = where => {                                       /* ids carry the page name: Home and My Programs can both be in the document */
+  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, dust = ['', '', ''];
+  for (let i = 0; i < 120; i++) { const x = rnd() * 1280, y = rnd() * 520, r = .5 + rnd() * 1.1; if (y > 24 && y < 100 && (x < 800 || x > 1080)) continue;   /* none on the words */
+    dust[i % 3] += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" opacity="${(.2 + rnd() * .7 * (x / 2560 + .5)).toFixed(2)}"/>`; }
+  const line = ([a, b], c, n) => `<path class="${c}" pathLength="1" style="--n:${n}" d="M${CAP[a][0]} ${CAP[a][1]}L${CAP[b][0]} ${CAP[b][1]}"/>`;
+  return `<div class="rc-night" aria-hidden="true">
+      <svg class="rc-night__glow" viewBox="0 0 1280 520" preserveAspectRatio="none" fill="none"><defs><filter id="rcnBlur-${where}" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
+        <linearGradient id="rcnRose-${where}"><stop stop-color="#FF7F93" stop-opacity="0"/><stop offset=".45" stop-color="#FF8D9C" stop-opacity=".5"/><stop offset="1" stop-color="#FFC79A" stop-opacity=".75"/></linearGradient><linearGradient id="rcnViolet-${where}"><stop stop-color="#8B5CF6" stop-opacity="0"/><stop offset=".5" stop-color="#B26BFF" stop-opacity=".5"/><stop offset="1" stop-color="#FF9FC4" stop-opacity=".2"/></linearGradient></defs>
+        <g filter="url(#rcnBlur-${where})"><path d="M120 150C360 40 560 170 760 96S1080-40 1330 30" stroke="url(#rcnRose-${where})" stroke-width="34"/><path d="M-20 330C260 180 520 330 780 200S1120 90 1320 170" stroke="url(#rcnViolet-${where})" stroke-width="54"/><path d="M200 540C480 420 760 560 1300 420" stroke="url(#rcnRose-${where})" stroke-width="40"/></g></svg>
+      ${dust.map(d => `<svg class="rc-night__stars" viewBox="0 0 1280 520" preserveAspectRatio="xMidYMin slice" fill="#FFE9DA">${d}</svg>`).join('')}
+      <svg class="rc-night__halo" viewBox="0 0 216 120"><g>${LINES.map(l => line(l, '', 0)).join('')}</g></svg>
+      <svg class="rc-night__cap" viewBox="0 0 216 120"><radialGradient id="rcnStar-${where}"><stop stop-color="#FFD9B8" stop-opacity=".9"/><stop offset=".45" stop-color="#FFCFA6" stop-opacity=".42"/><stop offset="1" stop-color="#FFC79A" stop-opacity="0"/></radialGradient>${LINES.map((l, n) => line(l, 'is-line', n)).join('')}${CAP.map(([x, y, r], i) => `<g style="--n:${SEEN[i]}"><circle cx="${x}" cy="${y}" r="15"/><circle cx="${x}" cy="${y}" r="${r}"/></g>`).join('')}</svg>
+      <i class="rc-night__beam"></i>
+    </div>`;
+};
+/* the cap draws itself once enough of the section is in view; a light follows the pointer, or the keyboard, from card to card */
+function wireNight(sec, track){
+  const beam = sec.querySelector('.rc-night__beam'); if (!beam) return;
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { sec.classList.add('is-seen'); io.disconnect(); } }, { threshold:.6 }); io.observe(sec); }
+  else sec.classList.add('is-seen');
+  let last = null;
+  const light = card => {
+    if (card === last) return;
+    if (card) {
+      beam.classList.toggle('is-new', !last);        /* it appears where the pointer comes in, and glides from there */
+      beam.style.transform = `translate(${track.offsetLeft + card.offsetLeft - track.scrollLeft + card.offsetWidth / 2}px,${track.offsetTop + card.offsetTop + card.offsetHeight / 2}px)`;
+    }
+    beam.classList.toggle('is-on', !!card); last = card;
+  };
+  track.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') light(e.target.closest('.rc-card')); });
+  track.addEventListener('pointerleave', () => light(null));
+  track.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) light(e.target.closest('.rc-card')); });
+  track.addEventListener('focusout', () => light(null));
+  track.addEventListener('scroll', () => light(null), { passive:true });
+}
 const asked = new Set();   // counsellor requests made in this visit
 
 function card(p, where){   // same footprint as the My Programs course cards (413 × 370)
@@ -8541,8 +8626,8 @@ document.addEventListener('click', e => {
 function section(where){
   if (pct < THRESHOLD) return '';
   return `
-  <section class="rc rc--${where}"${RCS ? ` data-rcs="${RCS}"` : ''} aria-labelledby="rc-h-${where}" data-rc-where="${where}">
-    <div class="rc-aura" aria-hidden="true"><i></i><i></i><i></i></div>
+  <section class="rc rc--${where}${sky === 'night' ? ' rc--night' : ''}"${RCS ? ` data-rcs="${RCS}"` : ''} aria-labelledby="rc-h-${where}" data-rc-where="${where}">
+    ${sky === 'night' ? night(where) : '<div class="rc-aura" aria-hidden="true"><i></i><i></i><i></i></div>'}
     <div class="rc-head">
       <div class="rc-lead">
         <h2 id="rc-h-${where}">Recommended for you</h2>
@@ -8578,6 +8663,7 @@ function wire(sec){
   /* the background drift only runs while the section is on screen */
   if ('IntersectionObserver' in window)
     new IntersectionObserver(([e]) => sec.classList.toggle('is-idle', !e.isIntersecting)).observe(sec);
+  wireNight(sec, track);
 }
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-rc]'); if (!el) return;
@@ -8638,6 +8724,8 @@ if (dock) {
   dock.querySelector('.dock__head').after(pseg);
   pseg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setPct(+b.dataset.p); });
   [...pseg.children].forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.p === pct)));
+  const bg = document.createElement('label'); bg.className = 'uoseg__pick'; bg.innerHTML = 'Background<select data-sky><option value="night">Night sky (current)</option><option value="previous">Previous light wash</option></select>';
+  bg.firstElementChild.value = sky; bg.addEventListener('change', e => { sky = e.target.value; refresh(); }); pseg.after(bg);
 }
 let cseg = null;
 const markCard = () => cseg && [...cseg.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === RCS)));
@@ -10227,7 +10315,7 @@ section('dock__sec--pdopt', 'Upsell options', dock.querySelector('.uoseg:not(.cs
 section('dock__sec--nudge', 'Nudge', dock.querySelector('.nseg'));
 section('dock__sec--banner', 'Banner', dock.querySelector('.vseg'), dock.querySelector('.vseg+.uoseg__pick'));
 section('dock__sec--month', 'Month', document.getElementById('monthSeg'), document.getElementById('steps'));
-section('dock__sec--reco', 'Recommendations', dock.querySelector('.rseg'));
+section('dock__sec--reco', 'Recommendations', dock.querySelector('.rseg'), dock.querySelector('.rseg+.uoseg__pick'));
 section('dock__sec--rcard', 'Cross-sell card', dock.querySelector('.cseg'));
 window.PrismUpsell?.mark();   // hides Upsell placement now that it sits in its own section
 
@@ -10250,6 +10338,7 @@ const pick = k => dock.querySelector(`[data-${k}]`);
 const STATES = { 1:'z2s3', 2:'z2s2', 3:'z2' }, isZ2 = () => /^z2(s2|s3)?$/.test(UP.opt), isI3 = () => /^i3/.test(UP.opt);
 const AGAIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12a7.500 7.500 0 1 0 2.400-5.500L4.500 8.500M4.500 4v4.500H9"/></svg>';
 let ups = '1', pass = 'i3';
+const reco = () => [...document.querySelectorAll('.rc')].find(s => s.offsetHeight);          /* on Home or on My Programs, whichever is open */
 const MENU = [
   ['head', 'Program header', () => !document.querySelector('.up-im3--new'), [
     ['slim', 'Height', [['compact', 'Compact'], ['original', 'Original']]]]],
@@ -10267,6 +10356,8 @@ const MENU = [
     ['step', 'Step', [['before', 'Before'], ['pop', 'Pop-up'], ['received', 'After OK']]]]],
   ['refer', 'Refer a friend', null, [
     ['refer', 'Banner', [['2', 'New'], ['previous', 'Previous']]]]],
+  ['reco', 'Recommended for you', () => !!reco(), [
+    ['sky', 'Background', [['night', 'Night sky'], ['previous', 'Previous']]]]],
 ];
 const el = document.createElement('div'); el.className = 'qr'; el.hidden = dock.hidden;
 el.innerHTML = `<div class="qr__pop" id="qrPop" role="group" aria-label="Quick review">${MENU.map(([id, name, , rows]) => `
@@ -10279,10 +10370,10 @@ const btn = el.querySelector('.qr__btn');
 
 function sync(){
   if (isZ2()) ups = Object.keys(STATES).find(n => STATES[n] === UP.opt); if (isI3()) pass = UP.opt;
-  const now = { ups, state:pass, drawer:pick('drawer').value, night:pick('night').value, motion:pick('motion').value, head:pick('head').value, near:UP.opt === 'i3s2' ? pick('near').value : '', slim:pick('slim').value, flow:pick('flow').value, step:document.querySelector('.up-iy,.up-ix-dlg') ? 'pop' : pick('sent').value, refer:pick('refer').value };
+  const now = { ups, state:pass, drawer:pick('drawer').value, night:pick('night').value, motion:pick('motion').value, head:pick('head').value, near:UP.opt === 'i3s2' ? pick('near').value : '', slim:pick('slim').value, flow:pick('flow').value, step:document.querySelector('.up-iy,.up-ix-dlg') ? 'pop' : pick('sent').value, refer:pick('refer').value, sky:pick('sky').value };
   el.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', String(now[b.dataset.k] === b.dataset.v)));
   const here = location.hash === '#program';
-  MENU.forEach(([id, , on]) => el.querySelector(`[data-sec="${id}"]`).classList.toggle('is-on', here && (id === 'head' ? on() : on ? UP.on && on() : !!document.querySelector('.rv2--strip:not([hidden])'))));
+  MENU.forEach(([id, , on]) => el.querySelector(`[data-sec="${id}"]`).classList.toggle('is-on', id === 'reco' ? on() : here && (id === 'head' ? on() : on ? UP.on && on() : !!document.querySelector('.rv2--strip:not([hidden])'))));
 }
 const set = (k, v) => { const s = pick(k); s.value = v; s.dispatchEvent(new Event('change', { bubbles:true })); };
 const place = opt => dock.querySelector(`.uoseg [data-v="${opt}"]`).click();
@@ -10303,6 +10394,12 @@ function after(k, v){
 }
 function show(k, v){
   clearInterval(wait);
+  if (k === 'sky') {                                 /* this one lives on Home and My Programs, not on the program page */
+    if (window.PrismReco.pct < 80) dock.querySelector('.rseg [data-p="82"]').click();
+    set('sky', v); if (!/^#(home|programs)?$/.test(location.hash) || !reco()) location.hash = '#home';
+    setTimeout(() => { reco()?.scrollIntoView({ block:'center' }); sync(); }, 60);
+    return;
+  }
   if (k !== 'refer' && k !== 'slim' && !UP.on) dock.querySelector('.useg [data-v="upsell"]').click();
   if (k === 'refer') set('refer', v);
   else if (k === 'slim') { if (isI3() && pick('head').value !== 'original') set('head', 'original'); set('slim', v); }        /* only the black header has two heights */
