@@ -3606,50 +3606,27 @@ body.is-program .nt-toast{left:96px}   /* clear of the Banner & Nudge button */
 @media (prefers-reduced-motion:reduce){.rc,.rc-aura i,.rc::before{animation:none}.rc-card,.rc-img img,.rc-toast{transition:none}.rc-card:hover{transform:none}}
 
 /* ───── Recommended for you · Night sky (default; ?recobg=previous brings the light wash back) ─────
-   A deep evening sky in the boarding pass colours, so the white cards stand out on the cream page. A graduation cap drawn in stars sits in the header.
+   The evening sky of the closed boarding pass, a step lighter, with a few soft stars, so the white cards stay in front.
    Everything that moves is a layer of its own (transform and opacity only) and rests while the section is off screen */
 .rc--night{padding:32px 24px 30px;border:0;border-radius:28px;animation:none;isolation:isolate;
-  background:radial-gradient(56% 116% at 104% -6%,#EC8A67 0,rgba(196,76,84,.8) 28%,transparent 68%),radial-gradient(46% 90% at 56% 112%,rgba(148,64,190,.62),transparent 72%),radial-gradient(40% 80% at 0 100%,rgba(196,58,96,.5),transparent 72%),linear-gradient(100deg,#210820,#3A1038 44%,#66204A 76%,#8E3350)}
+  background:radial-gradient(58% 62% at 74% -12%,rgba(253,214,176,.5),rgba(240,150,118,.3) 46%,transparent 78%),radial-gradient(46% 60% at 100% 112%,rgba(250,180,142,.42),transparent 74%),linear-gradient(90deg,#3B1935 0,#432039 34%,#683050 62%,#853F5E 82%,#914963)}
 .rc--night::before{display:none}
 .rc>.rc-night{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.rc-night svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
-.rc-night__glow{will-change:transform;animation:rcn-drift 14s ease-in-out infinite alternate}
-.rc-night__stars{will-change:opacity;animation:rcn-twinkle 5.200s ease-in-out infinite alternate}
-.rc-night__stars:nth-of-type(3){animation-duration:3.800s;animation-delay:-2s}
-.rc-night__stars:nth-of-type(4){animation-duration:6.600s;animation-delay:-4s}
-.rc-night svg:is(.rc-night__cap,.rc-night__halo){left:auto;right:232px;width:216px;height:120px;fill:none;stroke-linecap:round}
-.rc-night__halo{stroke:#FFB98F;stroke-width:5;opacity:0;will-change:opacity;transition:opacity 1.2s ease 1.3s}
-.rc-night__halo g{filter:blur(5px)}
-.rc-night__cap .is-line{stroke:#FFEBDD;stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1}
-.rc-night__cap g{transform-box:fill-box;transform-origin:50% 50%;opacity:0;transform:scale(.2)}
-.rc-night__cap circle:first-child{fill:url(#rcnStar-home)}
-.rc--mp .rc-night__cap circle:first-child{fill:url(#rcnStar-mp)}
-.rc-night__cap circle:last-child{fill:#fff}
-/* it draws itself the first time it is seen: the board, the cap under it, then the tassel */
-.is-seen .rc-night__cap .is-line{stroke-dashoffset:0;transition:stroke-dashoffset .42s cubic-bezier(.45,.05,.4,1) calc(.25s + var(--n) * .16s)}
-.is-seen .rc-night__cap g{opacity:1;transform:none;transition:opacity .3s ease calc(.15s + var(--n) * .16s),transform .5s cubic-bezier(.3,1.5,.5,1) calc(.15s + var(--n) * .16s)}
-.is-seen .rc-night__halo{opacity:.5;animation:rcn-glow 3.6s ease-in-out 2.5s infinite alternate}
-/* a soft light behind the card under the pointer (or the one the keyboard is on) */
-.rc-night__beam{position:absolute;left:0;top:0;width:620px;height:560px;margin:-280px 0 0 -310px;border-radius:50%;opacity:0;will-change:transform,opacity;
-  background:radial-gradient(closest-side,rgba(255,206,164,.95),rgba(255,146,120,.62) 48%,transparent);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
-.rc-night__beam.is-on{opacity:.85}
-.rc-night__beam.is-new{transition:opacity .45s ease}
-@keyframes rcn-drift{from{transform:translate3d(-14px,5px,0)}to{transform:translate3d(16px,-5px,0)}}
-@keyframes rcn-twinkle{from{opacity:.35}to{opacity:1}}
-@keyframes rcn-glow{from{opacity:.5}to{opacity:.16}}
+.rc-night__star{position:absolute;width:3.5px;height:3.5px;border-radius:50%;background:#FFF3E8;box-shadow:0 0 7px 2px rgba(251,199,155,.45);opacity:.5;animation:rcnStar 9s var(--d) ease-in-out infinite}   /* the only thing that moves, slowly and faintly */
+@keyframes rcnStar{0%,100%{opacity:.25}50%{opacity:.7}}
 .rc--night.is-idle .rc-night *{animation-play-state:paused}
 .rc--night .rc-head{z-index:1;margin-bottom:28px}
 .rc--night .rc-lead h2{font-size:24px;line-height:32px;color:#fff}
-.rc--night .rc-lead p{color:#E7CFDB}
+.rc--night .rc-lead p{color:#F5E6ED}
 .rc--night :is(.rc-lead strong,.rc-count,.rc-count b){color:#fff}
 .rc--night .rc-arrow{border-color:transparent}
 .rc--night .rc-arrow:hover:not(:disabled){border-color:transparent;background:#FFE9DB}
 .rc--night .rc-arrow:disabled{border-color:transparent;background:rgba(255,255,255,.2);color:rgba(255,255,255,.75)}
 .rc--night .rc-arrow:focus-visible{outline-color:#fff}
-.rc--night .rc-card{filter:none;border-color:transparent;box-shadow:0 10px 26px -12px rgba(14,2,16,.7);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.rc--night .rc-card:hover{transform:translateY(-4px)}
+.rc--night .rc-card{filter:none;border-color:transparent;box-shadow:0 10px 26px -12px rgba(14,2,16,.7)}
+.rc--night .rc-card:hover{transform:none}
 .rc--night .rc-track{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}   /* the next card's shadow fades out instead of ending in a line */
-@media (prefers-reduced-motion:reduce){.rc-night *{animation:none!important;transition:none!important}.rc--night .rc-card{transition:none}.rc--night .rc-card:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.rc-night *{animation:none!important;transition:none!important}}
 
 /* ───── Cross-sell card options (panel: Cross-sell card · ?rcs=1–4): 1 = a Dark spotlight, 2 = b Full-bleed photo, 3 = c Ticket, 4 = d Gradient frame + reason ───── */
 .rc-why{display:none}
@@ -8544,46 +8521,11 @@ let pct = 82;
 try { const s = localStorage.getItem(KEY); if (s) pct = +s; } catch {}
 const q = new URLSearchParams(location.search).get('progress');
 if (q === '40' || q === '82') pct = +q;
-/* The background: 'night' (a graduation cap drawn in stars) or 'previous' (the light wash). "Background" in the review panels, ?recobg=previous */
+/* The background: 'night' (the evening sky of the closed boarding pass) or 'previous' (the light wash). "Background" in the review panels, ?recobg=previous */
 let sky = new URLSearchParams(location.search).get('recobg') === 'previous' ? 'previous' : 'night';
-/* the cap: its stars [x, y, size], then the lines between them in the order they are drawn */
-const CAP = [[14,46,3.8],[102,14,3],[200,44,4],[112,80,3.4],[54,62,2.4],[56,100,2.4],[160,62,2.4],[158,102,2.4],[184,52,2.4],[188,92,3.6]],
-  LINES = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,7],[7,6],[8,9]], SEEN = [0,1,2,3,4,5,7,6,7.4,8.2];
-const night = where => {                                       /* ids carry the page name: Home and My Programs can both be in the document */
-  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, dust = ['', '', ''];
-  for (let i = 0; i < 120; i++) { const x = rnd() * 1280, y = rnd() * 520, r = .5 + rnd() * 1.1; if (y > 24 && y < 100 && (x < 800 || x > 1080)) continue;   /* none on the words */
-    dust[i % 3] += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" opacity="${(.2 + rnd() * .7 * (x / 2560 + .5)).toFixed(2)}"/>`; }
-  const line = ([a, b], c, n) => `<path class="${c}" pathLength="1" style="--n:${n}" d="M${CAP[a][0]} ${CAP[a][1]}L${CAP[b][0]} ${CAP[b][1]}"/>`;
-  return `<div class="rc-night" aria-hidden="true">
-      <svg class="rc-night__glow" viewBox="0 0 1280 520" preserveAspectRatio="none" fill="none"><defs><filter id="rcnBlur-${where}" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
-        <linearGradient id="rcnRose-${where}"><stop stop-color="#FF7F93" stop-opacity="0"/><stop offset=".45" stop-color="#FF8D9C" stop-opacity=".5"/><stop offset="1" stop-color="#FFC79A" stop-opacity=".75"/></linearGradient><linearGradient id="rcnViolet-${where}"><stop stop-color="#8B5CF6" stop-opacity="0"/><stop offset=".5" stop-color="#B26BFF" stop-opacity=".5"/><stop offset="1" stop-color="#FF9FC4" stop-opacity=".2"/></linearGradient></defs>
-        <g filter="url(#rcnBlur-${where})"><path d="M120 150C360 40 560 170 760 96S1080-40 1330 30" stroke="url(#rcnRose-${where})" stroke-width="34"/><path d="M-20 330C260 180 520 330 780 200S1120 90 1320 170" stroke="url(#rcnViolet-${where})" stroke-width="54"/><path d="M200 540C480 420 760 560 1300 420" stroke="url(#rcnRose-${where})" stroke-width="40"/></g></svg>
-      ${dust.map(d => `<svg class="rc-night__stars" viewBox="0 0 1280 520" preserveAspectRatio="xMidYMin slice" fill="#FFE9DA">${d}</svg>`).join('')}
-      <svg class="rc-night__halo" viewBox="0 0 216 120"><g>${LINES.map(l => line(l, '', 0)).join('')}</g></svg>
-      <svg class="rc-night__cap" viewBox="0 0 216 120"><radialGradient id="rcnStar-${where}"><stop stop-color="#FFD9B8" stop-opacity=".9"/><stop offset=".45" stop-color="#FFCFA6" stop-opacity=".42"/><stop offset="1" stop-color="#FFC79A" stop-opacity="0"/></radialGradient>${LINES.map((l, n) => line(l, 'is-line', n)).join('')}${CAP.map(([x, y, r], i) => `<g style="--n:${SEEN[i]}"><circle cx="${x}" cy="${y}" r="15"/><circle cx="${x}" cy="${y}" r="${r}"/></g>`).join('')}</svg>
-      <i class="rc-night__beam"></i>
-    </div>`;
-};
-/* the cap draws itself once enough of the section is in view; a light follows the pointer, or the keyboard, from card to card */
-function wireNight(sec, track){
-  const beam = sec.querySelector('.rc-night__beam'); if (!beam) return;
-  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { sec.classList.add('is-seen'); io.disconnect(); } }, { threshold:.6 }); io.observe(sec); }
-  else sec.classList.add('is-seen');
-  let last = null;
-  const light = card => {
-    if (card === last) return;
-    if (card) {
-      beam.classList.toggle('is-new', !last);        /* it appears where the pointer comes in, and glides from there */
-      beam.style.transform = `translate(${track.offsetLeft + card.offsetLeft - track.scrollLeft + card.offsetWidth / 2}px,${track.offsetTop + card.offsetTop + card.offsetHeight / 2}px)`;
-    }
-    beam.classList.toggle('is-on', !!card); last = card;
-  };
-  track.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') light(e.target.closest('.rc-card')); });
-  track.addEventListener('pointerleave', () => light(null));
-  track.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) light(e.target.closest('.rc-card')); });
-  track.addEventListener('focusout', () => light(null));
-  track.addEventListener('scroll', () => light(null), { passive:true });
-}
+/* a few soft stars, like on the closed boarding pass: [x %, y px, delay s], clear of the words and the cards */
+const STARS = [[8,17,0],[27,13,-3.4],[45,20,-1.5],[60,12,-4.6],[67,62,-2.4],[72.5,26,-.8],[77,84,-5.2],[82,36,-3],[33.6,250,-4],[66.4,390,-1.2],[14,497,-2.8],[40,500,-5],[69,496,-.4],[91,499,-3.7]];
+const night = () => `<div class="rc-night" aria-hidden="true">${STARS.map(([x, y, d]) => `<i class="rc-night__star" style="left:${x}%;top:${y}px;--d:${d}s"></i>`).join('')}</div>`;
 const asked = new Set();   // counsellor requests made in this visit
 
 function card(p, where){   // same footprint as the My Programs course cards (413 × 370)
@@ -8628,7 +8570,7 @@ function section(where){
   if (pct < THRESHOLD) return '';
   return `
   <section class="rc rc--${where}${sky === 'night' ? ' rc--night' : ''}"${RCS ? ` data-rcs="${RCS}"` : ''} aria-labelledby="rc-h-${where}" data-rc-where="${where}">
-    ${sky === 'night' ? night(where) : '<div class="rc-aura" aria-hidden="true"><i></i><i></i><i></i></div>'}
+    ${sky === 'night' ? night() : '<div class="rc-aura" aria-hidden="true"><i></i><i></i><i></i></div>'}
     <div class="rc-head">
       <div class="rc-lead">
         <h2 id="rc-h-${where}">Recommended for you</h2>
@@ -8664,7 +8606,6 @@ function wire(sec){
   /* the background drift only runs while the section is on screen */
   if ('IntersectionObserver' in window)
     new IntersectionObserver(([e]) => sec.classList.toggle('is-idle', !e.isIntersecting)).observe(sec);
-  wireNight(sec, track);
 }
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-rc]'); if (!el) return;
