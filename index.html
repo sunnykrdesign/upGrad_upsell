@@ -7435,7 +7435,7 @@ function uzCard(t, k, n){
   const bar = `<div class="up-uz-card__bar" aria-hidden="true">${own}${Array.from({ length:k }, (_, b) => `<i style="--b:${b + 1}"></i>`).join('')}</div>`;
   const pct = t.pct ? `${ICON.check}${t.pct}% of learners here choose this` : '';
   const job = uzSealed(n) ? `<li class="up-uz-card__job">${t.rec ? `<b>${t.career}</b>` : t.career}</li>` : '';
-  const facts = t.now ? `${dur}${job}<li>50% done · keep going</li>`
+  const facts = t.now ? `${dur}${job}${drawer === 'holo' && uzSealed(n) ? '' : '<li>50% done · keep going</li>'}`
     : n === 1 ? `<li><span>Total duration: <b>${t.total}</b></span><b>${t.add}</b></li>${job}<li>Your 6 courses count towards it</li>`
     : `${dur}${job}${pct ? `<li class="is-good">${pct}</li>` : `<li>${t.add} on top of your certificate</li>`}`;
   const tag = t.now ? 'Current program' : t.rec && n > 1 ? 'Recommended for you' : '';
