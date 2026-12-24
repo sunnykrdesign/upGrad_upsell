@@ -3648,6 +3648,7 @@ body.is-program .nt-toast{left:96px}   /* clear of the Banner & Nudge button */
 .rc--night .rc-arrow:focus-visible{outline-color:#fff}
 .rc--night .rc-card{filter:none;border-color:transparent;box-shadow:0 10px 26px -12px rgba(14,2,16,.7);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .rc--night .rc-card:hover{transform:translateY(-4px)}
+.rc--night .rc-track{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}   /* the next card's shadow fades out instead of ending in a line */
 @media (prefers-reduced-motion:reduce){.rc-night *{animation:none!important;transition:none!important}.rc--night .rc-card{transition:none}.rc--night .rc-card:hover{transform:none}}
 
 /* ───── Cross-sell card options (panel: Cross-sell card · ?rcs=1–4): 1 = a Dark spotlight, 2 = b Full-bleed photo, 3 = c Ticket, 4 = d Gradient frame + reason ───── */
@@ -10357,7 +10358,7 @@ const MENU = [
   ['refer', 'Refer a friend', null, [
     ['refer', 'Banner', [['2', 'New'], ['previous', 'Previous']]]]],
   ['reco', 'Recommended for you', () => !!reco(), [
-    ['sky', 'Background', [['night', 'Night sky'], ['previous', 'Previous']]]]],
+    ['sky', 'Backdrop', [['night', 'Night sky'], ['previous', 'Previous']]]]],
 ];
 const el = document.createElement('div'); el.className = 'qr'; el.hidden = dock.hidden;
 el.innerHTML = `<div class="qr__pop" id="qrPop" role="group" aria-label="Quick review">${MENU.map(([id, name, , rows]) => `
