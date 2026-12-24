@@ -2959,10 +2959,16 @@ body.nt-lock .rc-toast{z-index:260}
 .up-im3__sent{display:none}
 .up-im3.is-sent :is(.up-im3__due,.up-im3__cta){display:none}
 .up-im3.is-sent .up-im3__strip{cursor:default}
-@media (min-width:641px){.up-im3.is-sent .up-im3__night::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 52%,rgba(46,15,41,.36) 78%)}}   /* a little deeper behind the message, so it reads clearly */
+@media (min-width:641px){
+/* two matching blocks: same circle, same two lines, and each ends where the header above it ends */
+.up-im3.is-shut.is-sent .up-im3__txt{font-size:13px;line-height:18px}
+.up-im3.is-shut.is-sent .up-im3__txt b{display:block;font-size:14px;line-height:20px}
+.up-im3--own.is-sent .up-im3__sent{padding-right:42px!important}
+.up-im3.is-sent .up-im3__night i:nth-child(1){--x:41%!important;--y:79%!important}.up-im3.is-sent .up-im3__night i:nth-child(2){--x:46.5%!important;--y:25%!important}.up-im3.is-sent .up-im3__night i:nth-child(3){--x:53%!important;--y:68%!important}.up-im3.is-sent .up-im3__night i:nth-child(4){--x:60.5%!important;--y:31%!important}.up-im3.is-sent .up-im3__night i:nth-child(5){--x:66%!important;--y:74%!important}   /* stars only where there is no text */
+.up-im3.is-sent .up-im3__night::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 52%,rgba(46,15,41,.36) 78%)}}   /* a little deeper behind the message, so it reads clearly */
 .up-im3 div.up-im3__strip:focus{outline:none}
-.up-im3.is-sent .up-im3__sent{display:flex;align-items:center;gap:12px;flex:none;padding-right:8px;white-space:nowrap}
-.up-im3__sent i{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;color:#0E7A40;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.16)}
+.up-im3.is-sent .up-im3__sent{display:flex;align-items:center;gap:14px;flex:none;padding-right:2px;white-space:nowrap}
+.up-im3__sent i{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;color:#0E7A40;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
 .up-im3__sent svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24}
 .up-im3__sent b{display:block;font-size:14px;line-height:20px;font-weight:600;color:#fff}
 .up-im3__sent small{display:block;font-size:13px;line-height:18px;color:#FFEBDF}
