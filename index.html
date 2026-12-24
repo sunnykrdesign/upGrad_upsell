@@ -2736,6 +2736,50 @@ body.nt-lock .rc-toast{z-index:260}
 .up-ab2.is-open .up-uz-card__bar i{animation:upUxDraw .4s cubic-bezier(.4,0,.2,1) calc(.46s + var(--b) * .16s) backwards}
 .up-ab2.is-open .up-uz-card__bar u{animation:upUyFill .6s cubic-bezier(.3,.7,.2,1) .6s backwards}
 @media (prefers-reduced-motion:reduce){.up-ab2.is-open .up-uz-card,.up-ab2.is-open .up-uz-card__bar i,.up-ab2.is-open .up-uz-card__bar u{animation:none}.up-uz-card,.up-uz-card__btn,.up-uz-card__btn svg{transition:none}.up-uz-card:not(.is-now):hover{transform:none}}
+
+/* ─── Z2 · upgrade drawer, "With badges" (the current one): on top of Calm. The seals share one shape; size and metal say which award goes further ─── */
+.pd-hero--strip2:has(.up-ab2.up-ab2--n1.up-ab2--badge:not(.up-sp2).is-open){--ab2h:344px}
+.pd-hero--strip2:has(.up-ab2.up-ab2--n2.up-ab2--badge:not(.up-sp2).is-open){--ab2h:374px}
+.up-ab2--badge .up-uz--c2 .up-uz-card,.up-ab2--badge .up-uz--c2 .up-uz-card:hover{height:222px}
+.up-ab2--badge .up-uz--c3 .up-uz-card{height:252px}
+.up-uz-card__job b{color:var(--plum)}
+.up-uz-seal{--s:60px;position:absolute;pointer-events:none;right:28px;display:grid;justify-items:center;width:var(--w,var(--s))}
+.up-uz-card .up-uz-seal svg{display:block;width:var(--s);height:auto;overflow:visible;stroke:none}
+.up-uz-seal .is-ico{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.up-uz-seal__say{position:absolute;height:22px;padding:0 9px;border-radius:6px;font-size:11.5px;line-height:22px;font-weight:600;white-space:nowrap}
+/* certificate: flat and quiet */
+.up-uz-seal.is-cert{--w:80px;bottom:28px;color:#8A727D}
+.up-uz-seal.is-cert svg{margin-bottom:7px}
+.up-uz-seal.is-cert .is-edge{fill:#E6DCD6}.up-uz-seal.is-cert .is-disc{fill:#FBF8F6}
+.up-uz-seal.is-cert .is-ico{transform:translateY(-7px)}
+.up-uz-seal.is-cert .up-uz-seal__say{bottom:0;color:#5E4653;background:#F4EDE8;box-shadow:0 0 0 1px #E3D7D0}
+/* Diploma: the medal */
+.up-uz-seal.is-dip{--s:90px;--w:118px;top:19px;color:#FFE4CB}
+.up-uz-card .up-uz-seal.is-dip svg{box-sizing:content-box;margin:-12px -26px -30px;padding:12px 26px 30px;filter:drop-shadow(0 9px 11px rgba(130,45,50,.28))}
+.up-uz-seal.is-dip .is-ico{stroke-width:2.6;transform:translateY(-3px)}
+.up-uz-seal.is-dip .up-uz-seal__say{top:66px;height:24px;padding:0 11px;border-radius:7px;font-size:12px;line-height:24px;color:#4A1939;background:linear-gradient(100deg,#fff,#FFEBDC);box-shadow:0 0 0 1px rgba(238,176,146,.7),0 4px 9px -3px rgba(90,25,40,.45)}
+/* Degree (two upgrades): a plain seal, no claim */
+.up-uz-seal.is-deg{--s:54px;right:22px;top:108px;color:#8E4A64}
+.up-uz-seal.is-deg .is-edge{fill:#FBE6DA}.up-uz-seal.is-deg .is-disc{fill:#fff}
+.up-uz--c3 .up-uz-seal.is-cert{right:22px;bottom:auto;top:99px}
+.up-uz--c3 .up-uz-seal.is-dip{--s:78px;--w:108px;right:22px;top:55px}
+.up-uz--c3 .up-uz-seal.is-dip .up-uz-seal__say{top:57px;height:22px;padding:0 8px;font-size:11.5px;line-height:22px}
+/* opening: the medal lands once the cards have settled, its ribbon drops and one light passes over it. The other seals just fade in */
+.up-ab2.is-open .up-uz-seal{animation:uzSealIn .4s ease-out .7s backwards}
+.up-ab2.is-open .up-uz-seal.is-dip{animation:none}
+.up-ab2.is-open .is-dip svg{animation:uzMedal .6s cubic-bezier(.3,1.4,.5,1) .72s backwards;transform-origin:50% 36%}
+.up-ab2.is-open .is-dip .is-tail{animation:uzTail .45s cubic-bezier(.2,.8,.2,1) 1.02s backwards;transform-origin:48px 70px}
+.up-ab2.is-open .is-dip .up-uz-seal__say{animation:uzSay .4s cubic-bezier(.2,.8,.2,1) 1.08s backwards}
+.is-dip .is-shine{transform:translateX(0)}
+.up-ab2.is-open .is-dip .is-shine{animation:uzShine .9s cubic-bezier(.4,0,.3,1) 1.5s backwards}
+.up-ab2.is-open .up-uz-card.is-rec:hover .is-shine{animation:uzShineB .9s cubic-bezier(.4,0,.3,1)}
+@keyframes uzSealIn{from{opacity:0}}
+@keyframes uzMedal{from{opacity:0;transform:scale(.72) rotate(-14deg)}}
+@keyframes uzTail{from{transform:scaleY(.2)}}
+@keyframes uzSay{from{opacity:0;transform:translateY(6px)}}
+@keyframes uzShine{to{transform:translateX(150px)}}
+@keyframes uzShineB{to{transform:translateX(150px)}}
+@media (prefers-reduced-motion:reduce){.up-ab2.is-open .up-uz-seal,.up-ab2.is-open .up-uz-seal *,.up-uz-card.is-rec:hover .is-shine{animation:none!important}}
 .up-sp2-card .up-ab2-card__meta{margin-bottom:18px}
 /* ─── I3 · Immersion option 11 · "Sunset skyline" boarding pass, in a drawer under the program header ───
    Top to bottom: program header (--own: the original black one; --new: our white redesign, kept for review), peach strip, drawer with the pass (plum with a sunset photo of Marina Bay, and a paper stub), tabs.
@@ -4694,6 +4738,7 @@ body.is-calendar .dock-fab{display:none}
 .qr__opts button svg{display:none;width:12px;height:12px;stroke-width:2.4}
 .qr__sec.is-on .qr__opts button[aria-pressed=true] svg{display:block}
 @media (prefers-reduced-motion:reduce){.qr *{transition:none}}
+.qr__opts [data-k=drawer]{padding-inline:6px}   /* four choices in this row */
 
 /* the panel */
 .dock,.dock.is-nudges{left:20px;right:auto;bottom:88px;width:364px;max-height:calc(100vh - 112px);overflow:auto;overscroll-behavior:contain;
@@ -5729,7 +5774,7 @@ const KEY = 'prism.pd.upsell';
 let on = false, opt = 'a', head = 'original';   /* head: the program header above I3, 'original' (black) or 'redesign' (white) */
 let motion = 'flight';   /* how the I3 pass opens: 'flight', 'window' or 'fold'. Not remembered: a fresh visit always starts with the current one */
 let slim = true;          /* the black program header: the compact one, or its original height. Not remembered either */
-let drawer = 'calm';     /* Z2's upgrade drawer: 'calm', 'spotlight' or 'previous'. Not remembered either */
+let drawer = 'badge';    /* Z2's upgrade drawer: 'badge', 'calm', 'spotlight' or 'previous'. Not remembered either */
 try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v) { on = !!v.on; opt = v.opt || 'a'; if (v.head === 'redesign') head = v.head; } } catch {}
 const qs = new URLSearchParams(location.search);
 if (qs.get('pd')) on = qs.get('pd') === 'upsell';
@@ -5737,7 +5782,7 @@ if (/^([a-z]|z2|z2u|z1u|z2s2|z2s3|s1|s2|i2|i3|i3b|i3s2|i3s3|l2|l2c5|l2c3)$/.test
 if (opt === 'i3b') opt = 'i3';                     /* I3's Version 2 is now I3 itself */
 if (/^(original|redesign)$/.test(qs.get('header') || '')) head = qs.get('header');
 if (/^(flight|window|fold)$/.test(qs.get('motion') || '')) motion = qs.get('motion');
-if (/^(calm|spotlight|previous)$/.test(qs.get('drawer') || '')) drawer = qs.get('drawer');
+if (/^(badge|calm|spotlight|previous)$/.test(qs.get('drawer') || '')) drawer = qs.get('drawer');
 if (qs.get('height') === 'original') slim = false;
 
 const ICON = {
@@ -7145,14 +7190,39 @@ function uyInner(){
       </div>
 `;
 }
+/* Z2's drawer, "With badges" (the current one): Calm plus one award seal per card and what each award does for your career.
+   Same family, different metal: a small flat seal for the certificate, a large sunset-gold rosette for the Diploma. One or two upgrades only; three stay plain */
+const uzSealed = n => drawer === 'badge' && n < 3;
+const UZ_EDGE = Array.from({ length:181 }, (_, i) => { const a = i / 90 * Math.PI, r = 44.5 + 2.6 * Math.cos(16 * a); return `${i ? 'L' : 'M'}${(48 + r * Math.sin(a)).toFixed(1)} ${(48 - r * Math.cos(a)).toFixed(1)}`; }).join('') + 'Z';
+const UZ_SEAL = {
+  cert:{ say:'Good start', ico:'<path d="M37 34h22v28H37z"/><path d="M42.500 42h11M42.500 48.500h11M42.500 55h6"/>' },
+  dip:{ say:'Better outcome', ico:'<path d="M28 43.500l20-9 20 9-20 9z"/><path d="M36 48v9.500c6.500 5 17.500 5 24 0V48M68 43.500V56"/>' },
+  deg:{ ico:'<path d="M33 43l15-9 15 9zM37 47v11M44.500 47v11M51.500 47v11M59 47v11M34 62h28"/>' } };
+function uzSeal(t){
+  const s = UZ_SEAL[t.id], best = t.id === 'dip';
+  return `<span class="up-uz-seal is-${t.id}">
+        <svg viewBox="0 0 96 ${best ? 118 : 96}" aria-hidden="true">${best ? `
+          <defs><linearGradient id="uzGold" x1=".12" y1="0" x2=".88" y2="1"><stop stop-color="#FFEAD6"/><stop offset=".36" stop-color="#F9BE96"/><stop offset=".7" stop-color="#E68A6C"/><stop offset="1" stop-color="#F8C8A6"/></linearGradient>
+          <linearGradient id="uzPlum" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="#7A2F52"/><stop offset="1" stop-color="#2E0F29"/></linearGradient>
+          <linearGradient id="uzTail" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7E2B49"/><stop offset="1" stop-color="#B5465A"/></linearGradient>
+          <clipPath id="uzClip"><path d="${UZ_EDGE}"/></clipPath></defs>
+          <g class="is-tail" fill="url(#uzTail)"><path d="M27 74l22 6-9 36-8.500-7.500L20.500 112z"/><path d="M69 74l-22 6 9 36 8.500-7.500 11 3.500z"/></g>
+          <path fill="url(#uzGold)" d="${UZ_EDGE}"/><circle cx="48" cy="48" r="36.500" fill="none" stroke="#fff" stroke-opacity=".6"/><circle cx="48" cy="48" r="33.500" fill="url(#uzPlum)"/><circle cx="48" cy="48" r="29.500" fill="none" stroke="#F9C7A2" stroke-opacity=".55" stroke-dasharray=".1 3.600" stroke-linecap="round" stroke-width="1.300"/>
+          <g clip-path="url(#uzClip)"><path class="is-shine" fill="#fff" fill-opacity=".5" d="M-34-6h16L2 104h-16z"/></g>` : `
+          <path class="is-edge" d="${UZ_EDGE}"/><circle class="is-disc" cx="48" cy="48" r="34"/>`}
+          <g class="is-ico">${s.ico}</g></svg>${s.say ? `
+        <b class="up-uz-seal__say">${s.say}</b>` : ''}
+      </span>`;
+}
 /* Z2's drawer, "Calm" (the current one): the same facts as `uyCard`, on white, with a bar of 6-month blocks instead of a coloured card */
 function uzCard(t, k, n){
   const dur = `<li>Total duration: <b>${t.total}</b></li>`, own = '<i style="--b:0"><u style="--done:50%"></u></i>';
   const bar = `<div class="up-uz-card__bar" aria-hidden="true">${own}${Array.from({ length:k }, (_, b) => `<i style="--b:${b + 1}"></i>`).join('')}</div>`;
   const pct = t.pct ? `${ICON.check}${t.pct}% of learners here choose this` : '';
-  const facts = t.now ? `${dur}<li>50% done · keep going</li>`
-    : n === 1 ? `<li><span>Total duration: <b>${t.total}</b></span><b>${t.add}</b></li><li>Your 6 courses count towards it</li>`
-    : `${dur}${pct ? `<li class="is-good">${pct}</li>` : `<li>${t.add} on top of your certificate</li>`}`;
+  const job = uzSealed(n) ? `<li class="up-uz-card__job">${t.rec ? `<b>${t.career}</b>` : t.career}</li>` : '';
+  const facts = t.now ? `${dur}${job}<li>50% done · keep going</li>`
+    : n === 1 ? `<li><span>Total duration: <b>${t.total}</b></span><b>${t.add}</b></li>${job}<li>Your 6 courses count towards it</li>`
+    : `${dur}${job}${pct ? `<li class="is-good">${pct}</li>` : `<li>${t.add} on top of your certificate</li>`}`;
   const tag = t.now ? 'Current program' : t.rec && n > 1 ? 'Recommended for you' : '';
   return `
     <article class="up-uz-card is-${t.now ? 'now' : t.rec ? 'rec' : t.id}" style="--i:${k}" aria-label="${t.kind}: ${t.name}">
@@ -7162,7 +7232,7 @@ function uzCard(t, k, n){
       <ul class="up-uz-card__facts">${facts}</ul>
       ${t.now ? `<p class="up-uz-card__on is-good">${ICON.check}You’re enrolled</p>`
         : `${n === 1 && pct ? `<p class="up-uz-card__on is-good">${pct}</p>` : ''}<div class="up-uz-card__foot"><p class="up-uz-card__fee"><b>${t.fee}</b><small>or ${t.emi}</small></p>
-        <button type="button" class="up-uz-card__btn" data-ux-interest="${t.id}">Express Interest${ICON.go}</button></div>`}
+        <button type="button" class="up-uz-card__btn" data-ux-interest="${t.id}">Express Interest${ICON.go}</button></div>`}${uzSealed(n) ? uzSeal(t) : ''}
     </article>`;
 }
 function uzInner(){
@@ -7243,7 +7313,7 @@ function artStrip2(n = 3){
      or switching to a Z2 option); a re-render while the panel is already on screen keeps what the learner chose (× or Hide upgrades closes it) */
   if (!document.querySelector('.up-ab2:not(.up-ab2--dlg):not(.up-sp2)')) ab2Open = true;
   return `
-  <div class="up-ab2${n === 3 ? '' : ` up-ab2--n${n}`}${drawer === 'previous' ? '' : ` up-ab2--sun up-ab2--${drawer}`}${ab2Open ? ' is-open' : ''}">
+  <div class="up-ab2${n === 3 ? '' : ` up-ab2--n${n}`}${drawer === 'previous' ? '' : ` up-ab2--sun up-ab2--${drawer === 'badge' ? `calm${n < 3 ? ' up-ab2--badge' : ''}` : drawer}`}${ab2Open ? ' is-open' : ''}">
     <button type="button" class="up-ab-strip up-ab2__strip" data-up-ab2 aria-expanded="${ab2Open}" aria-controls="upAb2Panel">
       <span class="up-ab-strip__sweep" aria-hidden="true"></span>
       <span class="up-ab-strip__stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
@@ -7253,7 +7323,7 @@ function artStrip2(n = 3){
       <span class="up-ab-strip__cta up-ab2__cta"><span data-ab2-l>${ab2Lbl()}</span>${ICON.down}</span>
     </button>
     <div class="up-ab2__panel" id="upAb2Panel" role="region" aria-label="Upgrade options"${ab2Open ? '' : ' inert'}>
-      ${drawer === 'calm' ? uzInner() : drawer === 'spotlight' ? uyInner() : uxInner('data-ab2-close')}
+      ${drawer === 'calm' || drawer === 'badge' ? uzInner() : drawer === 'spotlight' ? uyInner() : uxInner('data-ab2-close')}
     </div>
   </div>`;
 }
@@ -7670,7 +7740,7 @@ if (dock) {
   /* I3 only: which program header it sits under. The original one is the design; our redesign is kept here for review */
   const HEAD_PICK = `<label class="uoseg__pick">I3 · Program header<select data-head><option value="original">Original black header</option><option value="redesign">Redesign: white, certificate seal</option></select></label>`
     + `<label class="uoseg__pick">I3 · Opening animation<select data-motion><option value="flight">1 · Flight (current)</option><option value="window">2 · Through the window</option><option value="fold">3 · Unfolding ticket</option></select></label><label class="uoseg__pick">I3 · After Express Interest<select data-sent><option value="before">Not yet: the ticket</option><option value="received">Interest received</option></select></label><button type="button" class="uoseg__play" data-replay>Play it again</button>`;
-  const DRAWER_PICK = `<label class="uoseg__pick">Z2 · Upgrade drawer<select data-drawer><option value="calm">1 · Calm, minimal (current)</option><option value="spotlight">2 · Diploma in the spotlight</option><option value="previous">3 · Previous drawer</option></select></label>`;
+  const DRAWER_PICK = `<label class="uoseg__pick">Z2 · Upgrade drawer<select data-drawer><option value="badge">1 · Minimal with badges (current)</option><option value="calm">2 · Minimal, no badges</option><option value="spotlight">3 · Diploma in the spotlight</option><option value="previous">4 · Previous drawer</option></select></label>`;
   /* a collapsible sub-group (Immersion has New options, open by default, and Old options); the group holding the current option also opens */
   const sub = (h, items, open = false, more = '') => `<details class="uoseg__sub"${open || items.some(([v]) => v === opt) ? ' open' : ''}><summary>${h}<span>${items.length}</span></summary><div class="uoseg__in">`
     + items.map(([v, t, c]) => `<button type="button" data-v="${v}"${c ? ` class="${c}"` : ''}>${t}</button>`).join('') + more + '</div></details>';
@@ -9868,7 +9938,7 @@ const MENU = [
   ['head', 'Program header', () => !document.querySelector('.up-im3--new'), [
     ['slim', 'Height', [['compact', 'Compact'], ['original', 'Original']]]]],
   ['up', 'Upgrade drawer', isZ2, [
-    ['drawer', 'Design', [['calm', 'Minimal'], ['spotlight', 'Dark Diploma'], ['previous', 'Original']]],
+    ['drawer', 'Design', [['badge', 'Badges'], ['calm', 'Minimal'], ['spotlight', 'Dark'], ['previous', 'Original']]],
     ['ups', 'Upgrades', [['1', '1'], ['2', '2'], ['3', '3']]]]],
   ['pass', 'Boarding pass', isI3, [
     ['motion', 'Opening', [['flight', 'Flight'], ['window', 'Window'], ['fold', 'Unfolding']]],
