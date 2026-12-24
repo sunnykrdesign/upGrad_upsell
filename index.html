@@ -320,8 +320,8 @@ body.is-program .pd{display:block}
 .pd-crumb a:hover{color:var(--black);text-decoration:underline}
 
 /* ── program banner + tabs ── */
-.pd-hero{position:relative;height:276px;margin-top:16px}
-.pd-banner{position:absolute;left:27px;top:0;z-index:2;width:1226px;height:210px;overflow:hidden;background:#000;border-radius:16px 16px 0 0;box-shadow:0 4px 44px rgba(0,0,0,.14)}
+.pd-hero{position:relative;height:calc(276px - var(--hd,0px));margin-top:16px}
+.pd-banner{position:absolute;left:27px;top:0;z-index:2;width:1226px;height:calc(210px - var(--hd,0px));overflow:hidden;background:#000;border-radius:16px 16px 0 0;box-shadow:0 4px 44px rgba(0,0,0,.14)}
 .pd-banner__cell{position:absolute;background:var(--grey-7);opacity:.4}
 .pd-banner__h{position:absolute;left:-1.21px;width:1228px;height:1px;background:rgba(255,255,255,.1)}
 .pd-banner__v{position:absolute;top:0;width:1px;height:208px;background:rgba(255,255,255,.12)}
@@ -343,9 +343,9 @@ body.is-program .pd{display:block}
 .pd-dial__note b{display:block;font-weight:500;color:#fff}
 
 .pd-fold{position:absolute;max-width:none}
-.pd-fold--l{left:0;top:191px;width:27px;height:15px}
-.pd-fold--r{left:1253px;top:179px;width:27px;height:27px;transform:rotate(90deg)}
-.pd-tabs{position:absolute;left:0;top:208px;width:1280px;height:68px;background:#fff;border-radius:0 0 16px 16px;box-shadow:var(--pd-shadow-l)}
+.pd-fold--l{left:0;top:calc(191px - var(--hd,0px));width:27px;height:15px}
+.pd-fold--r{left:1253px;top:calc(179px - var(--hd,0px));width:27px;height:27px;transform:rotate(90deg)}
+.pd-tabs{position:absolute;left:0;top:calc(208px - var(--hd,0px));width:1280px;height:68px;background:#fff;border-radius:0 0 16px 16px;box-shadow:var(--pd-shadow-l)}
 .pd-tabs__list{position:absolute;left:39px;top:19px;display:flex;gap:12px}
 .pd-tab{display:flex;align-items:center;height:31px;padding:8px;font-size:14px;line-height:21px;color:var(--grey-6);white-space:nowrap;border-radius:6px}
 .pd-tab:hover{color:var(--black)}
@@ -1670,11 +1670,11 @@ body.lv-locked{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.up-sg.is-torn .up-sg__tear{animation:none}.up-sg.is-torn .up-sg__fib{opacity:0}}
 
 /* ─── Z · Articulation Banner Strip ─── */
-.pd-hero--strip{height:330px}
-.pd-hero--strip .pd-banner{height:264px}
-.pd-hero--strip .pd-tabs{top:262px}
-.pd-hero--strip .pd-fold--l{top:245px}
-.pd-hero--strip .pd-fold--r{top:233px}
+.pd-hero--strip{height:calc(330px - var(--hd,0px))}
+.pd-hero--strip .pd-banner{height:calc(264px - var(--hd,0px))}
+.pd-hero--strip .pd-tabs{top:calc(262px - var(--hd,0px))}
+.pd-hero--strip .pd-fold--l{top:calc(245px - var(--hd,0px))}
+.pd-hero--strip .pd-fold--r{top:calc(233px - var(--hd,0px))}
 .up-ab-strip{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:14px;height:54px;padding:0 22px 0 80px;overflow:hidden;
   font:inherit;text-align:left;color:#EDE6FF;cursor:pointer;border:0;
   background:radial-gradient(420px 130px at 10% 150%,rgba(232,70,124,.34),transparent 70%),radial-gradient(460px 140px at 62% -50%,rgba(139,61,255,.55),transparent 70%),linear-gradient(90deg,#1A0A33 0%,#2A0E58 40%,#24104D 70%,#150A2C 100%);
@@ -1929,13 +1929,13 @@ body.lv-locked{overflow:hidden}
 .up-ab-tix:has(.is-sel) .up-ab-tk:not(.is-sel):hover{filter:saturate(.95) brightness(.97) drop-shadow(0 18px 26px rgba(0,0,0,.5))}
 
 /* ─── Z2 · Articulation Banner Strip option 2: the strip opens in place, between the black header and the tabs ─── */
-.pd-hero--strip2{--ab2h:0px;height:calc(330px + var(--ab2h));transition:height .55s cubic-bezier(.65,0,.15,1)}
+.pd-hero--strip2{--ab2h:0px;height:calc(330px - var(--hd,0px) + var(--ab2h));transition:height .55s cubic-bezier(.65,0,.15,1)}
 .pd-hero--strip2:has(.up-ab2.is-open){--ab2h:684px}
-.pd-hero--strip2 .pd-banner{height:calc(264px + var(--ab2h));transition:height .55s cubic-bezier(.65,0,.15,1)}
-.pd-hero--strip2 .pd-tabs{top:calc(262px + var(--ab2h));transition:top .55s cubic-bezier(.65,0,.15,1)}
-.pd-hero--strip2 .pd-fold--l{top:calc(245px + var(--ab2h));transition:top .55s cubic-bezier(.65,0,.15,1)}
-.pd-hero--strip2 .pd-fold--r{top:calc(233px + var(--ab2h));transition:top .55s cubic-bezier(.65,0,.15,1)}
-.up-ab2{position:absolute;left:0;right:0;top:210px;z-index:3}
+.pd-hero--strip2 .pd-banner{height:calc(264px - var(--hd,0px) + var(--ab2h));transition:height .55s cubic-bezier(.65,0,.15,1)}
+.pd-hero--strip2 .pd-tabs{top:calc(262px - var(--hd,0px) + var(--ab2h));transition:top .55s cubic-bezier(.65,0,.15,1)}
+.pd-hero--strip2 .pd-fold--l{top:calc(245px - var(--hd,0px) + var(--ab2h));transition:top .55s cubic-bezier(.65,0,.15,1)}
+.pd-hero--strip2 .pd-fold--r{top:calc(233px - var(--hd,0px) + var(--ab2h));transition:top .55s cubic-bezier(.65,0,.15,1)}
+.up-ab2{position:absolute;left:0;right:0;top:calc(210px - var(--hd,0px));z-index:3}
 .up-ab2 .up-ab2__strip{position:relative;bottom:auto;width:100%}
 .up-ab2__txt{position:relative;flex:1;min-width:0;font-size:14px;line-height:19px;color:rgba(237,230,255,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .up-ab2__txt b{font-weight:600;color:#FFE2A0}
@@ -2912,7 +2912,7 @@ body.nt-lock .rc-toast{z-index:260}
 .up-im3--own{zoom:1;width:1280px;margin-top:16px;border-radius:0;background:none;box-shadow:none}
 .up-im3--own .up-im3__card{position:relative;z-index:2;margin:0 27px;border-radius:16px 16px 0 0;box-shadow:0 4px 44px rgba(0,0,0,.14)}
 .up-im3--own .up-im3__tray{zoom:1.1111}
-.up-im3--own .up-im3__top{height:210px}
+.up-im3--own .up-im3__top{height:calc(210px - var(--hd,0px))}
 .up-im3--own .pd-banner{left:0;box-shadow:none}
 .up-im3--own .up-im3__foot{position:relative;height:66px}
 .up-im3--own .pd-tabs{top:-2px}
@@ -4597,6 +4597,18 @@ body.is-certs{background:#fff}
 /* ═════════════════════ Banner & Nudge: the review controls ═════════════════════
    A dark round button at the bottom left; it opens a white panel above it, in the style of the shared reference:
    a title with a close button, a grey note, uppercase section labels and grey segmented controls with a white selected pill. */
+/* the compact header: the same header with one row of its grid taken out (210px → 136px), the description on one line and a smaller dial.
+   Everything below it reads --hd, so the original height is simply --hd:0 */
+.hd-slim{--hd:74px}
+.hd-slim .pd-banner h1{top:19px}
+.hd-slim .pd-banner__desc{top:54px;width:960px;letter-spacing:-.01em;white-space:nowrap}
+.hd-slim .pd-ext{top:85px}
+.hd-slim .pd-dial{transform-origin:1087px 82px;transform:translateY(-35px) scale(.62)}
+.hd-slim .pd-dial__pin{top:47px}
+.hd-slim .pd-dial__pct{left:1037px;top:78px;width:100px;font-size:20px;line-height:28px;text-align:center}
+.hd-slim .pd-dial__note{left:987px;top:82px;width:200px}
+@media (max-width:640px){.up-im3--own.hd-slim .pd-banner__desc{letter-spacing:0;white-space:normal}.up-im3--own.hd-slim .pd-dial{transform:none}.up-im3--own.hd-slim .pd-dial__pin{top:56px}.up-im3--own.hd-slim .pd-dial__pct{left:1074px;top:85px;width:auto;font-size:16px;line-height:24px}}   /* on a phone the header is stacked already */
+.dock .useg+.uoseg__pick{margin:10px 0 0;padding:0;border-top:0}
 .dock-fab{position:fixed;left:20px;bottom:20px;z-index:51;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
   background:#0E1220;color:#fff;box-shadow:0 10px 28px rgba(14,18,32,.3);cursor:pointer;transition:transform .2s cubic-bezier(.3,1.4,.5,1),background .2s}
 .dock-fab:hover{transform:scale(1.06);background:#1C2233}
@@ -5673,6 +5685,7 @@ window.PrismUpsell = (() => {
 const KEY = 'prism.pd.upsell';
 let on = false, opt = 'a', head = 'original';   /* head: the program header above I3, 'original' (black) or 'redesign' (white) */
 let motion = 'flight';   /* how the I3 pass opens: 'flight', 'window' or 'fold'. Not remembered: a fresh visit always starts with the current one */
+let slim = true;          /* the black program header: the compact one, or its original height. Not remembered either */
 let drawer = 'calm';     /* Z2's upgrade drawer: 'calm', 'spotlight' or 'previous'. Not remembered either */
 try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v) { on = !!v.on; opt = v.opt || 'a'; if (v.head === 'redesign') head = v.head; } } catch {}
 const qs = new URLSearchParams(location.search);
@@ -5682,6 +5695,7 @@ if (opt === 'i3b') opt = 'i3';                     /* I3's Version 2 is now I3 i
 if (/^(original|redesign)$/.test(qs.get('header') || '')) head = qs.get('header');
 if (/^(flight|window|fold)$/.test(qs.get('motion') || '')) motion = qs.get('motion');
 if (/^(calm|spotlight|previous)$/.test(qs.get('drawer') || '')) drawer = qs.get('drawer');
+if (qs.get('height') === 'original') slim = false;
 
 const ICON = {
   immersion:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5.5 20V9.5L12 5l6.5 4.5V20M9.5 20v-5h5v5"/></svg>',
@@ -6081,7 +6095,7 @@ function immHero(tabs, inner, folds){
   const still = im3Open;
   const clock = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.4"/></svg>';
   return `
-  <section class="up-im3 up-im3--${own ? 'own' : 'new'}${still ? ' is-open' : im3Land ? '' : ' is-shut'}" aria-labelledby="pd-title" data-im3-new>
+  <section class="up-im3 up-im3--${own ? 'own' : 'new'}${own && slim ? ' hd-slim' : ''}${still ? ' is-open' : im3Land ? '' : ' is-shut'}" aria-labelledby="pd-title" data-im3-new>
     <div class="up-im3__card">${own ? `
     <div class="up-im3__top"><div class="pd-banner">
       ${inner}
@@ -7556,13 +7570,13 @@ document.addEventListener('click', e => {
 
 /* review controls, placed in the Banner & Nudge panel by dock.js */
 const dock = document.getElementById('dock');
-let seg, oseg;
+let seg, oseg, slimPick;
 function save(){ try { localStorage.setItem(KEY, JSON.stringify({ on, opt, head })); } catch {} }
 function mark(){
   if (!seg) return;
   [...seg.children].forEach(b => b.setAttribute('aria-pressed', String((b.dataset.v === 'upsell') === on)));
   oseg.querySelectorAll('button[data-v]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === opt)));
-  oseg.querySelector('[data-head]').value = head; oseg.querySelector('[data-motion]').value = motion; oseg.querySelector('[data-drawer]').value = drawer; oseg.querySelector('[data-replay]').disabled = !isImm3();
+  oseg.querySelector('[data-head]').value = head; oseg.querySelector('[data-motion]').value = motion; oseg.querySelector('[data-drawer]').value = drawer; slimPick.querySelector('select').value = slim ? 'compact' : 'original'; oseg.querySelector('[data-replay]').disabled = !isImm3();
   oseg.hidden = false;
   const sec = oseg.closest('.dock__sec') || oseg; sec.hidden = !on;
 }
@@ -7588,7 +7602,10 @@ if (dock) {
     + '<p class="uoseg__h">Type 3 · Articulation</p>'
     + sub('New designs', [['z','Z · Articulation Banner Strip'],['z2u','Z · State 2 · 2 upgrades','uoseg__state'],['z1u','Z · State 3 · 1 upgrade','uoseg__state'],['z2','Z2 · Articulation Banner Strip option 2'],['z2s2','Z2 · State 2 · 2 upgrades','uoseg__state'],['z2s3','Z2 · State 3 · 1 upgrade','uoseg__state'],['l2','L2 · Diploma card that unfolds into its courses'],['l2c5','L2 · State 2 · 5 courses','uoseg__state'],['l2c3','L2 · State 3 · 3 courses','uoseg__state']], true, DRAWER_PICK)
     + sub('Old designs', [['j','J · Option 1 · upgrade path'],['k','K · Option 2 · sidebar'],['l','L · Option 3 · degree courses'],['m','M · Option 4 · banner below'],['n','N · Option 5 · banner on top'],['o','O · Option 6 · diploma upgrade'],['q','Q · Option 7 · bold banner'],['r','R · Option 8 · photo banner'],['s','S · Option 9 · dark slim banner'],['u','U · Option 10 · gradient photo banner']]);
-  dock.querySelector('.dock__head').after(seg, oseg);
+  slimPick = document.createElement('label'); slimPick.className = 'uoseg__pick';
+  slimPick.innerHTML = 'Black header · Height<select data-slim><option value="compact">Compact</option><option value="original">Original height</option></select>';
+  slimPick.addEventListener('change', e => { slim = e.target.value === 'compact'; go(); });
+  dock.querySelector('.dock__head').after(seg, slimPick, oseg);
   const go = () => { save(); mark(); if (!on && /addons/.test(location.hash)) location.hash = '#program'; document.dispatchEvent(new CustomEvent('prism:pd')); };
   seg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { on = b.dataset.v === 'upsell'; go(); } });
   oseg.addEventListener('click', e => { if (e.target.closest('[data-replay]')) { im3Replay(); return; } const b = e.target.closest('button'); if (b) { opt = b.dataset.v; sessionStorage.removeItem('prism.up.art'); sessionStorage.removeItem('prism.up.spec'); if (opt !== 'c' && /addons/.test(location.hash)) location.hash = '#program'; go(); } });
@@ -7604,7 +7621,7 @@ const tearIO = 'IntersectionObserver' in window ? new IntersectionObserver(es =>
 new MutationObserver(() => document.querySelectorAll('.up-sg:not([data-tear])').forEach(el => { el.dataset.tear = '1'; tearIO ? tearIO.observe(el) : el.classList.add('is-torn'); }))
   .observe(document.body, { childList: true, subtree: true });
 return { immHero, isImm3, artStrip, artStrip2, artLadderDialog, artUnfold, spStrip, spStrip2, shelf, inline, spotlight, spec, side, immersion, immersionCard, immersionWide, immersionPass, artPath, artSide, artGrid, artBanner, artDiploma, artDiploma2, artDiploma3, artDiploma4, tabPage, mark,
-  get on(){ return on; }, get opt(){ return opt; }, get tab(){ return on && opt === 'c'; } };
+  get on(){ return on; }, get opt(){ return opt; }, get slim(){ return slim; }, get tab(){ return on && opt === 'c'; } };
 })();
 
 /* ═════════════════════ Program page · Notes tab (Figma 98:17259) ═════════════════════
@@ -8300,9 +8317,9 @@ const readMore = '<span class="read-more">Read More</span>';
 
 function banner(active = 0){
   TABS[6][1] = NT.count(); TABS[5][1] = BM.count();   // the Notes and Bookmarks counts follow adds and removals
-  const cells = [[0,39,80,66],[161,169,83,40],[80,39,81,66],[80,104,82,66]]
+  const cells = (UP?.slim ? [[0,16,80,66],[80,16,81,66],[161,81,83,56]] : [[0,39,80,66],[161,169,83,40],[80,39,81,66],[80,104,82,66]])
     .map(([l,t,w,h]) => `<i class="pd-banner__cell" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px"></i>`).join('');
-  const rows = [-2,40,105,170,210].map(t => `<i class="pd-banner__h" style="top:${t - 1.26}px"></i>`).join('');
+  const rows = (UP?.slim ? [-2,17,82,136] : [-2,40,105,170,210]).map(t => `<i class="pd-banner__h" style="top:${t - 1.26}px"></i>`).join('');
   const cols = [79,161,243,325,407,489,571,653,734,816,898,980,1062,1143].map(l => `<i class="pd-banner__v" style="left:${l}px"></i>`).join('');
   const tabs = `<div class="pd-tabs">
     <div class="pd-tabs__list" role="tablist" aria-label="Program sections">
@@ -8325,7 +8342,7 @@ function banner(active = 0){
       <p class="pd-dial__note"><b>Finish Strong! </b>your certificate is waiting!</p>`;
   if (UP?.isImm3()) return UP.immHero(tabs, inner, folds);   // I3 puts its strip and pass between the header and the tabs
   return `
-  <div class="pd-hero${UP?.on && /^(z|z2u|z1u|s1)$/.test(UP.opt) ? ' pd-hero--strip' : UP?.on && /^(z2|z2s2|z2s3|s2)$/.test(UP.opt) ? ' pd-hero--strip pd-hero--strip2' : ''}">
+  <div class="pd-hero${UP?.on && /^(z|z2u|z1u|s1)$/.test(UP.opt) ? ' pd-hero--strip' : UP?.on && /^(z2|z2s2|z2s3|s2)$/.test(UP.opt) ? ' pd-hero--strip pd-hero--strip2' : ''}${UP?.slim ? ' hd-slim' : ''}">
     ${folds}
     ${tabs}
     <section class="pd-banner" aria-labelledby="pd-title">
@@ -9737,7 +9754,7 @@ const section = (cls, label, ...els) => {
 section('dock__sec--home', 'Home · My Programs widget', dock.querySelector('.hseg'));
 section('dock__sec--mpage', 'My Programs page', dock.querySelector('.mpseg'));
 section('dock__sec--mode', 'Prototype', dock.querySelector('.mseg'));
-section('dock__sec--pd', 'Program page', dock.querySelector('.useg'));
+section('dock__sec--pd', 'Program page', dock.querySelector('.useg'), dock.querySelector('.useg+.uoseg__pick'));
 section('dock__sec--pdopt', 'Upsell options', dock.querySelector('.uoseg:not(.cseg)'));
 section('dock__sec--nudge', 'Nudge', dock.querySelector('.nseg'));
 section('dock__sec--banner', 'Banner', dock.querySelector('.vseg'), dock.querySelector('.vseg+.uoseg__pick'));
@@ -9766,6 +9783,8 @@ const STATES = { 1:'z2s3', 2:'z2s2', 3:'z2' }, isZ2 = () => /^z2(s2|s3)?$/.test(
 const AGAIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12a7.500 7.500 0 1 0 2.400-5.500L4.500 8.500M4.500 4v4.500H9"/></svg>';
 let ups = '1', pass = 'i3';
 const MENU = [
+  ['head', 'Program header', () => !document.querySelector('.up-im3--new'), [
+    ['slim', 'Height', [['compact', 'Compact'], ['original', 'Original']]]]],
   ['up', 'Upgrade drawer', isZ2, [
     ['drawer', 'Design', [['calm', 'Minimal'], ['spotlight', 'Dark Diploma'], ['previous', 'Original']]],
     ['ups', 'Upgrades', [['1', '1'], ['2', '2'], ['3', '3']]]]],
@@ -9787,16 +9806,17 @@ const btn = el.querySelector('.qr__btn');
 
 function sync(){
   if (isZ2()) ups = Object.keys(STATES).find(n => STATES[n] === UP.opt); if (isI3()) pass = UP.opt;
-  const now = { ups, state:pass, drawer:pick('drawer').value, motion:pick('motion').value, head:pick('head').value, refer:pick('refer').value };
+  const now = { ups, state:pass, drawer:pick('drawer').value, motion:pick('motion').value, head:pick('head').value, slim:pick('slim').value, refer:pick('refer').value };
   el.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', String(now[b.dataset.k] === b.dataset.v)));
   const here = location.hash === '#program';
-  MENU.forEach(([id, , on]) => el.querySelector(`[data-sec="${id}"]`).classList.toggle('is-on', here && (on ? UP.on && on() : !!document.querySelector('.rv2--strip:not([hidden])'))));
+  MENU.forEach(([id, , on]) => el.querySelector(`[data-sec="${id}"]`).classList.toggle('is-on', here && (id === 'head' ? on() : on ? UP.on && on() : !!document.querySelector('.rv2--strip:not([hidden])'))));
 }
 const set = (k, v) => { const s = pick(k); s.value = v; s.dispatchEvent(new Event('change', { bubbles:true })); };
 const place = opt => dock.querySelector(`.uoseg [data-v="${opt}"]`).click();
 function show(k, v){
-  if (k !== 'refer' && !UP.on) dock.querySelector('.useg [data-v="upsell"]').click();
+  if (k !== 'refer' && k !== 'slim' && !UP.on) dock.querySelector('.useg [data-v="upsell"]').click();
   if (k === 'refer') set('refer', v);
+  else if (k === 'slim') { if (isI3() && pick('head').value !== 'original') set('head', 'original'); set('slim', v); }        /* only the black header has two heights */
   else if (k === 'drawer' || k === 'ups') {
     if (k === 'ups') ups = v;
     const want = STATES[ups];                        /* read first: switching the design from another option would land on 2 upgrades */
@@ -9811,7 +9831,7 @@ function show(k, v){
   /* the design being reviewed is in view and open, even if it was closed by hand before */
   setTimeout(() => {
     window.scrollTo({ top:0 }); sync();
-    const shut = k === 'refer' ? null : document.querySelector('.up-ab2:not(.up-sp2):not(.is-open) [data-up-ab2]') || (k !== 'motion' && document.querySelector('.up-im3:not(.is-open) [data-im3]'));
+    const shut = k === 'refer' || k === 'slim' ? null : document.querySelector('.up-ab2:not(.up-sp2):not(.is-open) [data-up-ab2]') || (k !== 'motion' && document.querySelector('.up-im3:not(.is-open) [data-im3]'));
     if (shut) shut.click();
   }, 60);
 }
