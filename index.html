@@ -2955,6 +2955,43 @@ body.nt-lock .rc-toast{z-index:260}
 .is-tall .up-im3__cover{border-radius:20px 20px 0 0;transform:scaleY(-1)}
 .is-tall .up-im3__dim{background:linear-gradient(0deg,rgba(24,5,20,.55),rgba(24,5,20,.95))}
 /* phones: the pass stacks (photo, details, then the stub under a horizontal perforation) */
+/* interest received: the strip keeps its place, says so, and has nothing left to press */
+.up-im3__sent{display:none}
+.up-im3.is-sent :is(.up-im3__due,.up-im3__cta){display:none}
+.up-im3.is-sent .up-im3__strip{cursor:default}
+@media (min-width:641px){.up-im3.is-sent .up-im3__night::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 52%,rgba(46,15,41,.36) 78%)}}   /* a little deeper behind the message, so it reads clearly */
+.up-im3 div.up-im3__strip:focus{outline:none}
+.up-im3.is-sent .up-im3__sent{display:flex;align-items:center;gap:12px;flex:none;padding-right:8px;white-space:nowrap}
+.up-im3__sent i{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;color:#0E7A40;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.16)}
+.up-im3__sent svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24}
+.up-im3__sent b{display:block;font-size:14px;line-height:20px;font-weight:600;color:#fff}
+.up-im3__sent small{display:block;font-size:13px;line-height:18px;color:#FFEBDF}
+.up-im3.is-fresh.is-sent .up-im3__sent i{animation:im3Pop .5s cubic-bezier(.3,1.5,.5,1) .12s backwards}
+.up-im3.is-fresh.is-sent .up-im3__sent svg{animation:im3Tick .35s ease-out .34s backwards}
+@keyframes im3Pop{from{transform:scale(.4)}}
+@keyframes im3Tick{from{stroke-dashoffset:24}}
+/* its pop-up: a small ticket with one tear-off, OK */
+.nt-dlg.up-iy{width:420px;max-width:calc(100vw - 32px);padding:0;overflow:visible;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 24px 40px rgba(30,8,26,.4));opacity:0;transform:translateY(14px) scale(.96);transition:opacity .25s,transform .42s cubic-bezier(.2,.9,.25,1.05)}
+.nt-scrim.is-in .nt-dlg.up-iy{opacity:1;transform:none}
+.up-iy__card{--tear:88px;position:relative;display:flex;flex-direction:column;align-items:center;padding:34px 32px 22px;border-radius:24px;text-align:center;color:#1B1220;
+  background:radial-gradient(340px 190px at 50% 0,rgba(255,190,148,.62),rgba(250,170,140,.24) 52%,transparent 78%),#fff;
+  -webkit-mask:radial-gradient(circle 9px at 0 calc(100% - var(--tear)),transparent 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% calc(100% - var(--tear)),transparent 97%,#000) 100% 0/51% 100% no-repeat;
+  mask:radial-gradient(circle 9px at 0 calc(100% - var(--tear)),transparent 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% calc(100% - var(--tear)),transparent 97%,#000) 100% 0/51% 100% no-repeat}
+.up-iy__card::after{content:"";position:absolute;left:20px;right:20px;bottom:calc(var(--tear) - .75px);border-top:1.5px dashed #E7D3CC}
+.up-iy__mark{position:relative;display:grid;place-items:center;width:64px;height:64px;overflow:hidden;border-radius:50%;background:linear-gradient(145deg,#3B1231,#8C3E54)}
+.up-iy__mark svg{grid-area:1/1;width:32px;height:32px}
+.up-iy__mark .is-plane{fill:#FFE1C4;opacity:0;animation:im3Off .7s cubic-bezier(.6,0,.85,.5) .28s backwards}
+.up-iy__mark .is-tick{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:22;animation:im3Draw .4s cubic-bezier(.4,0,.2,1) .86s backwards}
+@keyframes im3Off{from{opacity:1;transform:none}80%{opacity:1}to{opacity:0;transform:translate(46px,-46px)}}
+@keyframes im3Draw{from{stroke-dashoffset:22}}
+.up-iy h2{margin-top:18px;font-size:22px;line-height:30px;font-weight:600;letter-spacing:-.02em}
+.up-iy p{margin-top:6px;font-size:14.5px;line-height:22px;text-wrap:balance;color:#6A5E66}
+.up-iy p b{font-weight:600;color:#1B1220}
+.up-iy__ok{width:100%;height:46px;margin-top:42px;border:0;border-radius:12px;font:inherit;font-size:15px;font-weight:600;color:#fff;background:linear-gradient(100deg,#3B1231,#6A2947);cursor:pointer;transition:transform .18s,filter .2s}
+.up-iy__ok:hover{filter:brightness(1.18)}
+.up-iy__ok:active{transform:scale(.98)}
+.up-iy__ok:focus-visible{outline:2px solid #8E2440;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.nt-dlg.up-iy,.up-iy__ok{transition:none}.up-iy__mark svg{animation:none!important}}
 @media (max-width:640px){
 .up-im3{--n:10px;zoom:1;width:auto;margin:12px 0 0;border-radius:24px}
 .up-im3__head{display:grid;grid-template-columns:1fr auto;gap:10px 6px;height:auto;padding:16px;border-radius:24px 24px 0 0}
@@ -3000,6 +3037,7 @@ body.nt-lock .rc-toast{z-index:260}
 .up-im3__night i{--x:93%!important;--y:9%!important}.up-im3__night i:nth-child(2){--x:87%!important;--y:51%!important}.up-im3__night i:nth-child(3){--x:5%!important;--y:55%!important}.up-im3__night i:nth-child(n+4){display:none}   /* clear of the text */
 .up-im3.is-shut .up-im3__txt{font-size:13px}
 .up-im3.is-shut .up-im3__txt b{display:block;font-size:15.5px;line-height:21px;letter-spacing:-.02em}
+.up-im3.is-sent .up-im3__sent{grid-column:1/-1;gap:21px;margin-top:14px;padding:12px 0 0 5px;border-top:1px solid rgba(255,235,222,.22);white-space:normal}
 .up-im3.is-shut .up-im3__due{grid-column:2/-1;justify-self:start;height:27px;margin:10px 0 0;padding:0 11px;font-size:12px}
 .up-im3.is-shut .up-im3__cta{grid-column:1/-1;justify-content:center;height:46px;margin-top:15px;padding:0 var(--cut) 0 0}
 .up-im3.is-shut .up-im3__cta svg{position:absolute;right:0;top:15px}
@@ -3067,6 +3105,7 @@ body:has(.up-im3) .up-ix__next{padding:0 16px 18px}
 body:has(.up-im3) .up-ix__web{padding:14px}
 }
 @media (max-width:374px){
+.up-im3.is-sent .up-im3__sent{gap:12px;padding-left:0}.up-im3__sent b{letter-spacing:-.02em}
 .up-im3--own .pd-ext{font-size:11px}.up-im3--own .pd-dial__note{font-size:10.5px}
 .up-im3__title h1{font-size:17px}
 .up-im3__lock{gap:8px}.up-im3__n{font-size:94px}.up-im3__in{font-size:20px}.up-im3__lock strong{font-size:42px}
@@ -4623,7 +4662,8 @@ body.is-certs{background:#fff}
 body.is-calendar .dock-fab{display:none}
 
 /* ---------- quick review: only the designs made in this round, one click each (bottom right, faded until it is needed) ---------- */
-.qr{position:fixed;right:20px;bottom:20px;z-index:51;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:13px;letter-spacing:-.01em;color:#12151F}
+.qr{position:fixed;right:20px;bottom:20px;z-index:51;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:13px;letter-spacing:-.01em;color:#12151F;pointer-events:none}   /* the box itself never takes a click, only the button and the open menu do */
+.qr>*{pointer-events:auto}
 .qr[hidden],body.is-calendar .qr{display:none}
 .qr button{font:inherit;letter-spacing:inherit;border:0;cursor:pointer}
 .qr svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -6084,6 +6124,7 @@ const im3Window = local => {
             : '<path fill="#fff" transform="translate(28.8 27.2) rotate(45) scale(1.6) translate(-11.5 -12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>'}</g></g></svg>`;
 };
 let im3Open = false, im3Land = false, im3T = 0, im3Raf = 0, im3Pace = 1;
+let im3Done = new URLSearchParams(location.search).get('interest') === 'received';   /* the learner has expressed interest: the ticket stays shut and its strip says so. Not remembered after a refresh */
 /* landing on the program page from another page counts as landing (runs before program.js re-renders on hashchange) */
 window.addEventListener('hashchange', e => { const was = '#' + (e.oldURL.split('#')[1] || ''); if (!/^#program/.test(was) && /^#program/.test(location.hash)) im3Land = true; });
 const isImm3 = () => on && /^i3(s[23])?$/.test(opt);
@@ -6091,11 +6132,12 @@ const isImm3 = () => on && /^i3(s[23])?$/.test(opt);
 function immHero(tabs, inner, folds){
   const local = opt === 'i3s2', web = opt === 'i3s3', own = head === 'original';
   if (!document.querySelector('.up-im3')) im3Land = true;
-  if (im3Land) im3Open = false;                    /* drawn closed; the observer below opens it after a beat */
+  if (im3Done) im3Land = false;
+  if (im3Land || im3Done) im3Open = false;         /* drawn closed; the observer below opens it after a beat */
   const still = im3Open;
   const clock = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.4"/></svg>';
   return `
-  <section class="up-im3 up-im3--${own ? 'own' : 'new'}${own && slim ? ' hd-slim' : ''}${still ? ' is-open' : im3Land ? '' : ' is-shut'}" aria-labelledby="pd-title" data-im3-new>
+  <section class="up-im3 up-im3--${own ? 'own' : 'new'}${own && slim ? ' hd-slim' : ''}${still ? ' is-open' : im3Land ? '' : ' is-shut'}${im3Done ? ' is-sent' : ''}" aria-labelledby="pd-title" data-im3-new>
     <div class="up-im3__card">${own ? `
     <div class="up-im3__top"><div class="pd-banner">
       ${inner}
@@ -6110,13 +6152,14 @@ function immHero(tabs, inner, folds){
       </div>
     </div>`}
     <div class="up-im3__tray">
-      <button type="button" class="up-im3__strip" data-im3 aria-expanded="${still}" aria-controls="upIm3Drawer">
+      ${im3Done ? '<div class="up-im3__strip">' : `<button type="button" class="up-im3__strip" data-im3 aria-expanded="${still}" aria-controls="upIm3Drawer">`}
         <span class="up-im3__night" aria-hidden="true">${[[21, 84, 0], [36, 20, -1.5], [47, 81, -3.4], [58.5, 22, -4.6], [28, 17, -2.4]].map(([x, y, d]) => `<i style="--x:${x}%;--y:${y}%;--d:${d}s"></i>`).join('')}</span>
         <span class="up-im3__ic" aria-hidden="true">${im3Window(local)}</span>
         <span class="up-im3__txt"><b>Spend 5 days on campus in Singapore.</b> An optional immersion, ${SG.dates}.</span>
         <span class="up-im3__due"><i aria-hidden="true"></i>Opt-in closes in ${SG.closes} days</span>
         <span class="up-im3__cta"><span data-im3-l>${still ? 'Hide' : 'View'} boarding pass</span>${ICON.down}</span>
-      </button>
+        <span class="up-im3__sent"><i aria-hidden="true">${ICON.check}</i><span><b>We have received your interest</b><small>Our team will contact you soon</small></span></span>
+      ${im3Done ? '</div>' : '</button>'}
       <div class="up-im3__drawer" id="upIm3Drawer" role="region" aria-label="Campus immersion boarding pass"${still ? '' : ' inert'}>
         <div class="up-im3__clip"><i class="up-im3__veilout" aria-hidden="true"></i><div class="up-im3__bay"><div class="up-im3__lift"><div class="up-im3__pass">
           <div class="up-im3__main">
@@ -6144,7 +6187,7 @@ function immHero(tabs, inner, folds){
             <p class="up-im3__k">Opt-in closes</p>
             <p class="up-im3__date">Sat 2 Jan</p>
             <p class="up-im3__left"><i aria-hidden="true"></i>${SG.closes} days left · ${SG.pct}% of learners go</p>
-            <button type="button" class="up-im3__go" ${web ? 'data-im3-web' : 'data-ux-interest="imm"'}>${web ? 'Enroll for Webinar' : 'Express Interest'}${ICON.go}</button>
+            <button type="button" class="up-im3__go" ${web ? 'data-im3-web' : 'data-im3-yes'}>${web ? 'Enroll for Webinar' : 'Express Interest'}${ICON.go}</button>
           </div>
           <button type="button" class="up-im3__x" data-im3-x aria-label="Hide boarding pass">${ICON.x}</button>
         </div></div></div></div>
@@ -6229,9 +6272,9 @@ function im3Trail(q, s, fade){
 }
 /* the strip changes too: a dusk sky with a button while the pass is closed, one quiet line while it is open. The old look fades out, the new one fades in, and the bar and the
    window ease from one size to the other throughout */
-const im3Dress = (w, open) => { w.classList.toggle('is-shut', !open); w.querySelector('[data-im3-l]').textContent = `${open ? 'Hide' : 'View'} boarding pass`; };
+const im3Dress = (w, open) => { w.classList.toggle('is-shut', !open); w.classList.toggle('is-sent', im3Done && !open); w.querySelector('[data-im3-l]').textContent = `${open ? 'Hide' : 'View'} boarding pass`; };
 function im3Bar(w, phone){
-  const el = w.querySelector('.up-im3__strip'), ic = w.querySelector('.up-im3__ic'), text = [...w.querySelectorAll('.up-im3__txt,.up-im3__due,.up-im3__cta')], old = w.im3Q?.bar;
+  const el = w.querySelector('.up-im3__strip'), ic = w.querySelector('.up-im3__ic'), text = [...w.querySelectorAll('.up-im3__txt,.up-im3__due,.up-im3__cta,.up-im3__sent')], old = w.im3Q?.bar;
   const look = () => ({ h:el.offsetHeight, size:ic.offsetWidth, x:ic.offsetLeft, y:phone ? ic.offsetTop + ic.offsetHeight / 2 : 0 });
   [el, ic, ...text].forEach(n => n.removeAttribute('style'));
   const done = w.classList.contains('is-shut') === !im3Open, from = look(); im3Dress(w, im3Open); const to = look(); if (!done) im3Dress(w, !im3Open);
@@ -6288,6 +6331,12 @@ function im3Rest(w){
   const q = w.im3Q; w.im3Q = null;
   if (q) { q.extra?.forEach(el => el.remove()); [...(q.also || []), q.lift, q.clip, q.veil, q.drawer, q.veilout, q.sky, q.jet, q.glint, q.trail, q.photo, q.roll, q.tag, q.stub, q.pass, q.x, q.bar.el, q.bar.ic, ...q.bar.text, ...q.lines.map(l => l.el)].forEach(el => el.removeAttribute('style')); q.n.classList.remove('is-rolling'); q.trail.width = 0; }
   im3Put(w);
+  if (im3Done && !im3Open) im3Settle(w);
+}
+/* interest received: nothing is left to open, so the strip stops being a button */
+function im3Settle(w){
+  const b = w.querySelector('button.up-im3__strip'); if (!b) return;
+  const d = document.createElement('div'); d.className = b.className; d.append(...b.childNodes); b.replaceWith(d); d.tabIndex = -1;
 }
 function im3Run(step, end, done){
   cancelAnimationFrame(im3Raf); im3Pace = 1; let last = 0, t = 0;
@@ -6432,16 +6481,46 @@ function im3Replay(){
 }
 function im3Toggle(force){
   const w = document.querySelector('.up-im3'); if (!w) return;
+  if (im3Done && (force ?? !im3Open)) return;
   im3Open = force ?? !im3Open; im3Land = false; clearTimeout(im3T);
   w.classList.toggle('is-open', im3Open);
-  w.querySelector('[data-im3]').setAttribute('aria-expanded', im3Open);
+  w.querySelector('[data-im3]')?.setAttribute('aria-expanded', im3Open);
   w.querySelector('.up-im3__drawer').inert = !im3Open;
   im3Move(w);
+}
+/* Express Interest: one short confirmation with a single OK. OK folds the pop-up into the strip while the ticket shuts, and the strip takes over the message */
+function im3Thanks(){
+  const UI = window.PrismNotes?.ui; if (!UI) return;
+  const dlg = UI.open(`<div class="up-iy__card">
+      <span class="up-iy__mark" aria-hidden="true"><svg class="is-plane" viewBox="0 0 24 24"><path transform="rotate(45 12 12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.500 1v-1.500L13 19v-5.500z"/></svg><svg class="is-tick" viewBox="0 0 24 24"><path d="M5.500 12.500l4.300 4.300L18.500 7.500"/></svg></span>
+      <h2 id="ntDlgH">We have received your interest</h2>
+      <p>Our team will contact you soon about your <b>Campus Immersion in ${SG.city}</b>, ${SG.dates}.</p>
+      <button type="button" class="up-iy__ok" data-ok>OK</button>
+    </div>`, 'up-iy');
+  const scrim = dlg.parentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches; let gone = false;
+  const ok = () => {
+    if (gone) return; gone = true; im3Done = true; mark();
+    const w = document.querySelector('.up-im3'); if (!w) { UI.close(); return; }
+    im3Settle(w); w.classList.add('is-fresh');                                                       /* before it moves, so nothing restarts halfway */
+    const strip = w.querySelector('.up-im3__strip'), close = () => { UI.close(); strip.focus({ preventScroll:true }); };   /* the keyboard and screen readers carry on from the confirmation */
+    const s = strip.getBoundingClientRect(), d = dlg.getBoundingClientRect(), seen = s.top > 0 && s.bottom < innerHeight;
+    const shut = () => { im3Toggle(false); if (!seen) strip.scrollIntoView({ block:'center', behavior:still ? 'auto' : 'smooth' }); };
+    if (still) { close(); shut(); return; }
+    const phone = innerWidth <= 640, x = (phone ? s.left + s.width / 2 : s.right - 150) - (d.left + d.width / 2), y = Math.max(24, Math.min(innerHeight - 24, s.top + 32)) - (d.top + d.height / 2);
+    scrim.animate([{ backgroundColor:'rgba(0,0,0,.6)' }, { backgroundColor:'rgba(0,0,0,0)' }], { duration:380, easing:'ease-out', fill:'forwards' });
+    dlg.animate([{ transform:'none', opacity:1 }, { opacity:1, offset:.45 }, { transform:`translate(${x}px,${y}px) scale(.42,.2)`, opacity:0 }], { duration:420, easing:'cubic-bezier(.55,0,.25,1)', fill:'forwards' }).onfinish = close;
+    setTimeout(shut, 170);
+  };
+  dlg.addEventListener('click', e => { if (e.target.closest('[data-ok]')) { e.stopPropagation(); ok(); } });
+  dlg.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); ok(); } });
+  scrim.addEventListener('mousedown', e => { if (e.target === scrim) { e.stopImmediatePropagation(); ok(); } }, true);
+  dlg.querySelector('[data-ok]').focus({ preventScroll:true });
 }
 const im3Shut = () => { im3Toggle(false); document.querySelector('[data-im3]')?.focus(); };
 document.addEventListener('click', e => {
   if (e.target.closest('[data-im3]')) { im3Toggle(); return; }
   if (e.target.closest('[data-im3-x]')) { im3Shut(); return; }
+  if (e.target.closest('[data-im3-yes]')) { im3Thanks(); return; }
   if (e.target.closest('[data-im3-web]')) toast('Webinar registration for the immersion webinar is a placeholder in this prototype.');
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && im3Open && e.target.closest?.('.up-im3__tray') && !document.querySelector('.nt-scrim')) im3Shut(); });
@@ -7576,7 +7655,7 @@ function mark(){
   if (!seg) return;
   [...seg.children].forEach(b => b.setAttribute('aria-pressed', String((b.dataset.v === 'upsell') === on)));
   oseg.querySelectorAll('button[data-v]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === opt)));
-  oseg.querySelector('[data-head]').value = head; oseg.querySelector('[data-motion]').value = motion; oseg.querySelector('[data-drawer]').value = drawer; slimPick.querySelector('select').value = slim ? 'compact' : 'original'; oseg.querySelector('[data-replay]').disabled = !isImm3();
+  oseg.querySelector('[data-head]').value = head; oseg.querySelector('[data-motion]').value = motion; oseg.querySelector('[data-drawer]').value = drawer; oseg.querySelector('[data-sent]').value = im3Done ? 'received' : 'before'; slimPick.querySelector('select').value = slim ? 'compact' : 'original'; oseg.querySelector('[data-replay]').disabled = !isImm3();
   oseg.hidden = false;
   const sec = oseg.closest('.dock__sec') || oseg; sec.hidden = !on;
 }
@@ -7587,7 +7666,7 @@ if (dock) {
   const grp = (h, items) => `<p class="uoseg__h">${h}</p>` + items.map(([v, t]) => `<button type="button" data-v="${v}">${t}</button>`).join('');
   /* I3 only: which program header it sits under. The original one is the design; our redesign is kept here for review */
   const HEAD_PICK = `<label class="uoseg__pick">I3 · Program header<select data-head><option value="original">Original black header</option><option value="redesign">Redesign: white, certificate seal</option></select></label>`
-    + `<label class="uoseg__pick">I3 · Opening animation<select data-motion><option value="flight">1 · Flight (current)</option><option value="window">2 · Through the window</option><option value="fold">3 · Unfolding ticket</option></select></label><button type="button" class="uoseg__play" data-replay>Play it again</button>`;
+    + `<label class="uoseg__pick">I3 · Opening animation<select data-motion><option value="flight">1 · Flight (current)</option><option value="window">2 · Through the window</option><option value="fold">3 · Unfolding ticket</option></select></label><label class="uoseg__pick">I3 · After Express Interest<select data-sent><option value="before">Not yet: the ticket</option><option value="received">Interest received</option></select></label><button type="button" class="uoseg__play" data-replay>Play it again</button>`;
   const DRAWER_PICK = `<label class="uoseg__pick">Z2 · Upgrade drawer<select data-drawer><option value="calm">1 · Calm, minimal (current)</option><option value="spotlight">2 · Diploma in the spotlight</option><option value="previous">3 · Previous drawer</option></select></label>`;
   /* a collapsible sub-group (Immersion has New options, open by default, and Old options); the group holding the current option also opens */
   const sub = (h, items, open = false, more = '') => `<details class="uoseg__sub"${open || items.some(([v]) => v === opt) ? ' open' : ''}><summary>${h}<span>${items.length}</span></summary><div class="uoseg__in">`
@@ -7609,7 +7688,7 @@ if (dock) {
   const go = () => { save(); mark(); if (!on && /addons/.test(location.hash)) location.hash = '#program'; document.dispatchEvent(new CustomEvent('prism:pd')); };
   seg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { on = b.dataset.v === 'upsell'; go(); } });
   oseg.addEventListener('click', e => { if (e.target.closest('[data-replay]')) { im3Replay(); return; } const b = e.target.closest('button'); if (b) { opt = b.dataset.v; sessionStorage.removeItem('prism.up.art'); sessionStorage.removeItem('prism.up.spec'); if (opt !== 'c' && /addons/.test(location.hash)) location.hash = '#program'; go(); } });
-  oseg.addEventListener('change', e => { const k = e.target; if (k.matches('[data-motion]')) { motion = k.value; if (isImm3()) { save(); im3Replay(); } else { opt = 'i3'; go(); } } if (k.matches('[data-drawer]')) { drawer = k.value; if (!/^z2/.test(opt) || opt === 'z2u') opt = 'z2s2'; go(); } if (k.matches('[data-head]')) { head = k.value; if (!isImm3()) opt = 'i3'; go(); } });
+  oseg.addEventListener('change', e => { const k = e.target; if (k.matches('[data-sent]')) { im3Done = k.value === 'received'; im3Land = !im3Done; if (!isImm3()) opt = 'i3'; go(); } if (k.matches('[data-motion]')) { motion = k.value; if (im3Done) { im3Done = false; im3Land = true; if (!isImm3()) opt = 'i3'; go(); } else if (isImm3()) { save(); im3Replay(); } else { opt = 'i3'; go(); } } if (k.matches('[data-drawer]')) { drawer = k.value; if (!/^z2/.test(opt) || opt === 'z2u') opt = 'z2s2'; go(); } if (k.matches('[data-head]')) { head = k.value; if (!isImm3()) opt = 'i3'; go(); } });
 }
 queueMicrotask(mark);
 
@@ -9791,6 +9870,7 @@ const MENU = [
   ['pass', 'Boarding pass', isI3, [
     ['motion', 'Opening', [['flight', 'Flight'], ['window', 'Window'], ['fold', 'Unfolding']]],
     ['state', 'Version', [['i3', 'Main'], ['i3s2', 'Same city'], ['i3s3', 'Webinar']]],
+    ['sent', 'Interest', [['before', 'Not yet'], ['received', 'Received']]],
     ['head', 'Header', [['original', 'Black'], ['redesign', 'White']]]]],
   ['refer', 'Refer a friend', null, [
     ['refer', 'Banner', [['2', 'New'], ['previous', 'Previous']]]]],
@@ -9806,7 +9886,7 @@ const btn = el.querySelector('.qr__btn');
 
 function sync(){
   if (isZ2()) ups = Object.keys(STATES).find(n => STATES[n] === UP.opt); if (isI3()) pass = UP.opt;
-  const now = { ups, state:pass, drawer:pick('drawer').value, motion:pick('motion').value, head:pick('head').value, slim:pick('slim').value, refer:pick('refer').value };
+  const now = { ups, state:pass, drawer:pick('drawer').value, motion:pick('motion').value, head:pick('head').value, slim:pick('slim').value, sent:pick('sent').value, refer:pick('refer').value };
   el.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', String(now[b.dataset.k] === b.dataset.v)));
   const here = location.hash === '#program';
   MENU.forEach(([id, , on]) => el.querySelector(`[data-sec="${id}"]`).classList.toggle('is-on', here && (id === 'head' ? on() : on ? UP.on && on() : !!document.querySelector('.rv2--strip:not([hidden])'))));
