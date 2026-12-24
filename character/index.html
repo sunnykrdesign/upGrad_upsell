@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leather jacket character</title>
+<meta name="claude:search" content="Interactive 3D viewer for a stylised vinyl-toy character with a brown quiff, shearling-collared leather jacket, striped shirt, dark jeans and lace-up boots. Drag to orbit, zoom in, and play idle, wave and walk animations on a pale grey studio backdrop.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2a1b13;--leather:#603722}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 42%,#e9e8e4 0,#d3d2cd 48%,#b9b8b2 100%);color:var(--ink);font:500 16px/1.4 Figtree,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%!important;height:100%!important;touch-action:none;cursor:grab;outline-offset:-4px}
+canvas:active{cursor:grabbing}
+h1{position:fixed;left:24px;top:20px;margin:0;font-size:20px;font-weight:700;pointer-events:none}
+nav{position:fixed;inset:auto 0 20px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 12px;pointer-events:none}
+div[role=group]{display:flex;background:#f7f6f3;border-radius:14px;padding:4px;pointer-events:auto;box-shadow:0 2px 10px #2a1b1326}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:10px;min-height:44px;padding:0 15px;cursor:pointer}
+button:hover{background:#e6e3dc}button[aria-pressed=true]{background:var(--leather);color:#fff}
+:focus-visible{outline:3px solid #c9803f;outline-offset:2px}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:24px}
+progress{width:220px;accent-color:var(--leather)}
+@media(max-width:420px){button{padding:0 11px;font-size:15px}h1{left:16px;top:16px}}
+</style></head><body>
+<h1>Leather jacket character</h1>
+<div id="load"><p id="msg" role="status">Loading the model</p><progress id="bar" max="1" value="0" aria-label="Loading"></progress></div>
+<nav>
+<div role="group" aria-label="Animation" id="anims"><button id="a-idle" data-a="Idle" aria-pressed="true">Idle</button><button id="a-wave" data-a="Wave" aria-pressed="false">Wave</button><button id="a-walk" data-a="Walk" aria-pressed="false">Walk</button></div>
+<div role="group" aria-label="Camera" id="views"><button id="v-front" data-v="0">Front</button><button id="v-side" data-v="90">Side</button><button id="v-back" data-v="180">Back</button><button id="spin" aria-pressed="false">Spin</button></div>
+</nav>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="module">
+const $ = i => document.getElementById(i);
+const fail = e => { console.error(e); $('msg').textContent = 'The 3D model could not load. Check that WebGL is on, then reload.'; $('bar').remove(); };
+try {
+  const THREE = await import('three');
+  const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+  const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+  const { MeshoptDecoder } = await import('three/addons/libs/meshopt_decoder.module.js');
+  const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
+  const el = renderer.domElement; el.tabIndex = 0; el.setAttribute('role', 'img');
+  el.setAttribute('aria-label', '3D character. Drag to rotate, scroll or pinch to zoom, arrow keys to turn.');
+  document.body.prepend(el);
+
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(24, 1, 1, 100);
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+  scene.environmentIntensity = .6;
+  const lamp = (c, i, x, y, z) => { const l = new THREE.DirectionalLight(c, i); l.position.set(x, y, z); l.target.position.set(0, 3, 0); scene.add(l, l.target); return l; };
+  const key = lamp('#fffaf3', 1.75, -4, 12, 8);
+  key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 5; key.shadow.blurSamples = 16; key.shadow.bias = -.0006; key.shadow.normalBias = .045;
+  Object.assign(key.shadow.camera, { left: -4.5, right: 4.5, top: 5, bottom: -5, near: 2, far: 28 });
+  lamp('#bcd6ff', 1.7, 7, 5, -4);      // cool rim, as in the reference
+  lamp('#fff3ea', .3, 5, 2, 8);
+
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: .14 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  const g = document.createElement('canvas'); g.width = g.height = 128; const x = g.getContext('2d');
+  const gr = x.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, '#2a1b13b0'); gr.addColorStop(.45, '#2a1b1355'); gr.addColorStop(1, '#2a1b1300');
+  x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
+  const contact = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.5), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(g), transparent: true, depthWrite: false }));
+  contact.rotation.x = -Math.PI / 2; contact.position.set(0, .006, .15); scene.add(contact);
+
+  const orbit = new OrbitControls(camera, el);
+  orbit.target.set(0, 3.2, 0); orbit.enableDamping = true; orbit.enablePan = false; orbit.minDistance = 5; orbit.maxPolarAngle = Math.PI * .53; orbit.autoRotateSpeed = 2.2;
+
+  const { scene: model, animations } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+    .loadAsync('character.web.glb', e => { $('bar').value = e.total ? e.loaded / e.total : Math.min(.95, e.loaded / 3e6); });
+  model.traverse(o => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; if (o.material.normalMap) o.material.normalMap.anisotropy = 8; });
+  scene.add(model);
+  const mixer = new THREE.AnimationMixer(model), act = {}; let now;
+  for (const c of animations) act[c.name] = mixer.clipAction(c);
+  const play = n => {
+    const a = act[n]; if (a !== now) { a.reset().play(); if (now) a.crossFadeFrom(now, .35); now = a; }
+    for (const b of $('anims').children) b.setAttribute('aria-pressed', b.dataset.a === n);
+  };
+  play('Idle'); if (still) mixer.timeScale = 0;
+  $('anims').onclick = e => { const n = e.target.dataset.a; if (n) { mixer.timeScale = 1; play(n); } };
+
+  let goal = null, dist = 20;
+  const fit = first => {
+    const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
+    const pad = w < 620 ? 190 : 100; camera.setViewOffset(w, h + pad, 0, pad * .62, w, h); camera.aspect = w / (h + pad); camera.updateProjectionMatrix();
+    const t = Math.tan(12 * Math.PI / 180), vis = (h - pad) / (h + pad), d = Math.max(3.65 / t / vis, 1.75 / t / camera.aspect);
+    orbit.maxDistance = d * 1.4;
+    if (first) camera.position.set(Math.sin(-.32) * d, 4.3, Math.cos(-.32) * d);
+    else camera.position.sub(orbit.target).multiplyScalar(d / dist).add(orbit.target);
+    dist = d;
+  };
+  fit(true); addEventListener('resize', () => fit(false));
+  const spin = on => { orbit.autoRotate = on; $('spin').setAttribute('aria-pressed', on); };
+  $('spin').onclick = () => { goal = null; spin(!orbit.autoRotate); };
+  $('views').addEventListener('click', e => { if (e.target.dataset.v) { spin(false); goal = e.target.dataset.v * Math.PI / 180; } });
+  orbit.addEventListener('start', () => { goal = null; spin(false); });
+  const turn = da => camera.position.sub(orbit.target).applyAxisAngle(camera.up, da).add(orbit.target);
+  el.addEventListener('keydown', e => { const d = { ArrowLeft: -.12, ArrowRight: .12 }[e.key]; if (d) { e.preventDefault(); goal = null; spin(false); turn(d); } });
+
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), .1); mixer.update(dt);
+    if (goal !== null) {
+      let d = goal - orbit.getAzimuthalAngle(); d = Math.atan2(Math.sin(d), Math.cos(d));
+      turn(still ? d : d * (1 - Math.exp(-7 * dt))); if (Math.abs(d) < .002) goal = null;
+    }
+    orbit.update(dt); renderer.render(scene, camera);
+  });
+  $('load').remove(); document.body.dataset.ready = 1;
+} catch (e) { fail(e); }
+</script></body></html>
