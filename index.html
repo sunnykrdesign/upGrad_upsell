@@ -3114,7 +3114,7 @@ body.nt-lock .rc-toast{z-index:260}
 .up-im3__txt{flex:1;font-size:14px;line-height:20px;color:#5E4A50}
 .up-im3__txt b{font-weight:600;color:var(--ink)}
 .up-im3__due{display:flex;align-items:center;gap:8px;height:20px;padding-right:22px;border-right:1px solid rgba(80,30,40,.18);font-size:13px;font-weight:500;white-space:nowrap;color:#A81624}
-.up-im3__due i,.up-im3__left i{width:6px;height:6px;flex:none;border-radius:50%;background:var(--red)}
+.up-im3__due i{width:6px;height:6px;flex:none;border-radius:50%;background:var(--red)}
 .up-im3__cta{display:flex;align-items:center;gap:8px;padding-left:8px;font-size:13.5px;font-weight:600;white-space:nowrap}
 .up-im3__cta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
 .up-im3.is-open:not(.is-shut) .up-im3__cta svg{transform:rotate(180deg)}
@@ -3175,7 +3175,6 @@ body.nt-lock .rc-toast{z-index:260}
 .up-im3__arc .is-from{fill:#F2BD95}
 .up-im3__arc .is-to{fill:#2A0C25;stroke:#E3CFD6;stroke-width:1.5}
 .up-im3__arc .is-mark path{fill:#fff}
-.up-im3__arc text{font-size:12.5px;font-weight:500;fill:var(--gold)}
 .up-im3__cap{padding-left:44px;border-left:1px solid rgba(255,226,206,.2);white-space:nowrap}
 .up-im3__cap h2{padding-top:1px;margin-bottom:-1px;font-size:18px;font-weight:600;line-height:26px;letter-spacing:-.02em}
 .up-im3__cap p{font-size:12.5px;line-height:18px;color:var(--fm)}
@@ -3185,7 +3184,8 @@ body.nt-lock .rc-toast{z-index:260}
 .up-im3__stub>*{opacity:var(--seen,1)}
 .up-im3__k{font-size:13px;line-height:18px;color:var(--mut)}
 .up-im3__date{margin:20px 0 0 -1px;font-size:36px;font-weight:600;line-height:42px;letter-spacing:-.04em;white-space:nowrap}
-.up-im3__left{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:12.5px;line-height:18px;letter-spacing:-.005em;white-space:nowrap;color:var(--mut)}
+.up-im3__date i{margin:0 .055em 0 .025em;font-style:normal}   /* the dash keeps clear of the figures */
+.up-im3__date small{font-size:.5em;font-weight:500;line-height:1;letter-spacing:-.02em;color:var(--mut)}
 .up-im3 .up-im3__go{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:52px;margin-top:auto;border-radius:12px;font:inherit;font-size:15px;font-weight:600;white-space:nowrap;color:#fff;cursor:pointer;
   background:linear-gradient(180deg,#DD2433,#C81B2A);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 12px 22px -10px rgba(190,30,45,.55);transition:filter .2s,transform .18s,box-shadow .2s}
 .up-im3__go svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
@@ -3433,7 +3433,6 @@ body.nt-lock .rc-toast{z-index:260}
   mask:radial-gradient(circle var(--n) at 0 0,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 0,#0000 97%,#000) right/51% 100% no-repeat}
 .up-im3__k,.up-im3__date{align-self:baseline}
 .up-im3__date{margin:0;font-size:26px;line-height:30px}
-.up-im3__left{grid-column:1/-1;margin-top:8px}
 .up-im3 .up-im3__go{grid-column:1/-1;height:50px;margin-top:18px}
 .up-im3 .up-im3__x{right:14px;top:14px;width:32px;height:32px;color:#fff;background:rgba(46,15,41,.7);box-shadow:inset 0 0 0 1px rgba(255,235,222,.34)}
 .up-im3 .up-im3__x::before{content:"";position:absolute;inset:-6px}   /* 44px touch target */
@@ -3483,6 +3482,7 @@ body:has(.up-im3) .up-ix__web{padding:14px}
 .up-im3__title h1{font-size:16px;line-height:22px}
 .up-im3__prog p{grid-area:4/1/5/3;justify-self:start;text-align:left;font-size:12px}.up-im3__prog p b{display:inline}
 .up-im3__due,.up-im3__cta{grid-column:1/-1}.up-im3 .up-im3__strip{row-gap:6px}
+.up-im3__k{white-space:nowrap}.up-im3__date{font-size:22px}
 .up-im3__n{font-size:78px}.up-im3__in{font-size:17px}.up-im3__lock strong{font-size:35px}
 .up-im3__cap{white-space:normal}
 .pd:has(.up-im3) .cc__title{font-size:14.5px}
@@ -3539,13 +3539,14 @@ body:has(.up-im3) .up-ix__web{padding:14px}
 .up-im3.is-slim .up-im3__rail{margin-top:14px;padding:17px 0 14px}
 .up-im3.is-slim .up-im3__cap{margin-top:12px}
 .up-im3.is-slim .up-im3__stub{padding:16px 20px 15px}
-.up-im3.is-slim .up-im3__left{margin-top:5px}
 .up-im3.is-slim .up-im3__go{height:47px;margin-top:13px}
 }
 /* ── option for review: the campus in the headline, and why it takes 5 days there (.is-campus) ──
    Same places and text sizes as on the current ticket, so its height does not change. --nm is the headline's usual size, --nw the room there is for it: up to the ticket's fold on wide screens, one line on phones */
 .up-im3.is-campus{--nm:60px;--nw:318px}
 .up-im3.is-campus.is-slim{--nm:54px}
+/* the headline stands alone here, so it gets the air of the line it used to have under it */
+.up-im3.is-campus .up-im3__lock{margin-top:32px}.up-im3.is-campus.is-slim .up-im3__lock{margin-top:23px}
 .up-im3.is-campus .up-im3__in{white-space:nowrap}
 .up-im3.is-campus .up-im3__lock strong{position:relative;top:calc((var(--nm) - 1em)*.35);font-size:min(var(--nm),calc(var(--nw)/var(--em)));white-space:nowrap}   /* top: a smaller name still stands on the same line as the 5 */
 .up-im3__inst,.up-im3__span{font-style:normal;white-space:nowrap}
@@ -3553,14 +3554,18 @@ body:has(.up-im3) .up-ix__web{padding:14px}
 .up-im3__cap--why b{display:flex;align-items:center;gap:8px;padding-top:1px;margin-bottom:-1px;font-size:18px;font-weight:600;line-height:26px;letter-spacing:-.02em;color:#fff}
 .up-im3__cap--why svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .up-im3__cap--why span{display:block}
-@media (min-width:641px) and (max-height:740px){.up-im3.is-campus.is-slim{--nm:52px}}
+@media (min-width:641px) and (max-height:740px){.up-im3.is-campus.is-slim{--nm:52px}
+.up-im3.is-campus .up-im3__lock{margin-top:22px}.up-im3.is-campus.is-slim .up-im3__lock{margin-top:20px}
+}
 @media (max-width:640px){
 .up-im3.is-campus{--nm:45px;--nw:calc(100vw - 148px)}.up-im3.is-campus.is-slim{--nm:41.5px}
+.up-im3.is-campus .up-im3__lock{margin-top:14px}.up-im3.is-campus .up-im3__rail{margin-top:30px}
+.up-im3.is-campus.is-slim .up-im3__lock{margin-top:11px}.up-im3.is-campus.is-slim .up-im3__rail{margin-top:24px}
 .up-im3__cap--why{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .up-im3.is-campus .up-im3__txt b{display:block;text-wrap:balance}
 }
 @media (max-width:350px){.up-im3__inst{display:none}}                                        /* under BLR there is only room for the city; the headline has the full name */
-/* the two reasons as points on the white side, under the closing date (.is-side) */
+/* the two reasons as points on the white side, under the dates */
 .up-im3__pts{display:grid;gap:8px;margin:11px 0 0;padding:0;list-style:none;font-size:12.5px;line-height:18px;letter-spacing:-.005em;white-space:nowrap;color:var(--mut)}
 .up-im3__pts li{display:flex;align-items:center;gap:8px}
 .up-im3__pts svg{flex:none;width:17px;height:17px;margin-left:-1px;fill:none;stroke:#A3324A;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -3572,7 +3577,7 @@ body:has(.up-im3) .up-ix__web{padding:14px}
 .up-im3.is-side:not(.is-info) .up-im3__rail{border-image:linear-gradient(90deg,rgba(255,226,206,.2) 46%,rgba(255,226,206,0) 82%) 1}
 .up-im3.is-side:not(.is-info) .up-im3__veil{-webkit-mask:linear-gradient(90deg,#000 50%,rgba(0,0,0,.6) 82%);mask:linear-gradient(90deg,#000 50%,rgba(0,0,0,.6) 82%)}
 }
-@media (max-width:640px){.up-im3__pts{grid-column:1/-1;margin-top:12px}}
+@media (max-width:640px){.up-im3__pts{grid-column:1/-1;margin-top:12px}.up-im3:not(.is-side) .up-im3__pts{margin-top:8px}.up-im3.is-slim:not(.is-side) .up-im3__pts{margin-top:5px}}
 
 /* ═════════ Program page · Notes tab (Figma 98:17259) ═════════ */
 .nt-head{display:flex;justify-content:space-between;align-items:center;margin-top:31px;padding-left:3px;min-height:44px}
@@ -6635,8 +6640,9 @@ let im3Height = new URLSearchParams(location.search).get('ticket') === 'slim' ? 
 /* the headline: 'city' ("5 days in Singapore") or 'campus' ("5 days on campus at Marina Bay", with what faculty and peers bring to the stay), an option for review ("Headline" in the review panel, or ?headline=campus).
    For a campus in India it names the institution wherever the ticket would only name the city. Not remembered after a refresh. em: the name's width, in ems, so a long one is set smaller and keeps to one line */
 let im3Say = new URLSearchParams(location.search).get('headline') === 'campus' ? 'campus' : 'city';
-/* where that headline's two reasons stand: 'right', as points on the white side under the closing date, or 'left', beside the route (the first version, kept for review: "Points" in the review panel, or ?points=left) */
+/* where that headline's two reasons stand: 'right', as points on the white side under the dates, or 'left', beside the route (the first version, kept for review: "Points" in the review panel, or ?points=left) */
 let im3Pts = { left:'left', bare:'bare' }[new URLSearchParams(location.search).get('points')] || 'right';   /* 'bare': points on the right, nothing beside the route (the version before) */
+const IM3_WHEN = ['9<i>–</i>13 Mar', '2027'];              /* the stay, on the white side: the days large, the year small */
 const im3Where = to => im3Say === 'campus' && to.id === 'blr' ? to.name : to.city;
 const IM3_WHY = [['Faculty', 'Learn face to face', '<path d="M2.5 9.2 12 5l9.5 4.2L12 13.4zM6.3 11v4.600c1.500 1.500 3.500 2.300 5.700 2.300s4.200-.8 5.700-2.300V11M21.500 9.200v5.300"/>'],
   ['Peers', 'Work side by side', '<circle cx="9" cy="8.500" r="3.300"/><path d="M2.800 19c.4-3.400 2.900-5.400 6.200-5.400s5.800 2 6.200 5.400M15.600 5.500a3.300 3.300 0 0 1 0 6M17.400 14c2.200.6 3.600 2.300 3.900 5"/>']];
@@ -6646,7 +6652,7 @@ const im3Home = () => opt === 'i3s2' && near !== 'previous', im3To = () => im3Ho
 /* the car, seen from the side, with its wheels on the road at y 0 */
 const IM3_CAR = 'M-10.700-2.700H-12.200a1.300 1.300 0 0 1-1.300-1.300V-6.900a2.400 2.400 0 0 1 1.950-2.360L-9.200-9.700L-6.300-13.300A3.400 3.400 0 0 1-3.650-14.600H1.900A4.200 4.200 0 0 1 4.900-13.300L8.300-9.700L11.300-9A2.900 2.900 0 0 1 13.500-6.200V-4A1.300 1.300 0 0 1 12.200-2.700H10.500A3.100 3.100 0 0 0 4.300-2.700H-4.500A3.100 3.100 0 0 0-10.700-2.700zM-6.900-9.800H-2V-12.800H-3.650A1.700 1.700 0 0 0-4.970-12.200zM-.4-12.800V-9.800H5.800L3.600-12.100A2.400 2.400 0 0 0 1.900-12.800zM-7.600-4.600a2.300 2.300 0 1 1 0 4.600 2.300 2.300 0 0 1 0-4.600zM7.400-4.600a2.300 2.300 0 1 1 0 4.600 2.300 2.300 0 0 1 0-4.600z';
 const IM_PLANE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
-const IM3_AT = .5;                                 /* where the learner is on the route: halfway, like the 50% in the header, so the plane and its label sit exactly between the two cities */
+const IM3_AT = .5;                                 /* where the plane (or the car) is on the route: halfway, like the 50% in the header */
 /* the progress meter: the seal of the certificate. 24 notches fill clockwise from the top; the ribbon's right tail turns green at 50%, the left one at 100% */
 const im3Seal = pct => {
   const at = (r, i) => { const a = (i + .5) * Math.PI / 12 - Math.PI / 2; return `${(50 + r * Math.cos(a)).toFixed(2)} ${(50 + r * Math.sin(a)).toFixed(2)}`; };
@@ -6713,28 +6719,26 @@ function immHero(tabs, inner, folds){
             <div class="up-im3__veil"></div>
             <canvas class="up-im3__trail" aria-hidden="true"></canvas>
             <span class="up-im3__tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20v-9M18 20v-9M10 20v-5h4v5M3 11l9-6 9 6z"/></svg>${to.place}</span>
-            <p class="up-im3__eb">${say && !info ? 'Campus Immersion · Opt-in' : 'Immersion · Opt-in · March 2027'}</p>
+            <p class="up-im3__eb">${say && !info ? 'Campus Immersion' : 'Immersion'} · Opt-in</p>
             <p class="up-im3__lock"${say ? ` style="--em:${to.em}"` : ''}><b class="up-im3__n"><span class="up-im3__roll">${[1, 2, 3, 4].map(d => `<i aria-hidden="true" data-d="${d}" style="top:${d - 5}em"></i>`).join('')}5</span></b> <span><span class="up-im3__in">days ${say ? 'on campus at' : 'in'} </span><strong>${say ? to.name : to.city}</strong></span></p>
-            <p class="up-im3__on">${info ? 'After Course 4' : `${say ? to.dates : 'on campus'} · after Course 4`}</p>
+            ${say ? '' : '<p class="up-im3__on">on campus</p>'}
             <div class="up-im3__rail">
               <div class="up-im3__route${home ? ' up-im3__route--home' : local ? ' up-im3__route--local' : ''}">
                 ${local && !home ? '' : `<p class="up-im3__code"><b>${to.from[0]}</b><span>${to.from[1]}</span></p>`}
-                <div class="up-im3__arc"><svg role="img" aria-label="${home ? `From home to the ${to.place}, by car. ` : to === IM3_BOM ? `From ${to.from[1]} to ${to.city}, by plane. ` : ''}You are on Course 4 of 6${local ? ` and already in ${to.city}` : ''}. The immersion opens after Course 4.">
+                <div class="up-im3__arc"><svg role="img" aria-label="${home ? `From home to the ${to.place}, by car` : local ? `The campus is in your city, ${to.city}` : `From ${to.from[1]} to ${to.city}, by plane`}">
                   <path class="is-ahead"/><path class="is-done"/><circle class="is-from" r="3.5"/><circle class="is-to" r="3.5"/>
                   <g class="is-mark">${home ? `<path class="is-car" fill-rule="evenodd" transform="scale(1.220)" d="${IM3_CAR}"/>` : local ? '<path class="is-pin" fill-rule="evenodd" d="M0-21a8 8 0 0 0-8 8c0 6 8 13 8 13s8-7 8-13a8 8 0 0 0-8-8zm0 5.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/>'
-                    : '<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90) scale(.86) translate(-11.5 -12)"/>'}</g>
-                  <text y="39.1" text-anchor="middle">You · Course 4</text></svg></div>
+                    : '<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90) scale(.86) translate(-11.5 -12)"/>'}</g></svg></div>
                 <p class="up-im3__code"><b>${to.code}</b><span>${where === to.city ? where : `<i class="up-im3__inst">${where.replace(to.city, '')}</i>${to.city}`}</span></p>
               </div>
               ${side && !info ? '' : say && !info ? `<div class="up-im3__cap up-im3__cap--why"><h2 class="sr-only">Why 5 days on campus</h2>${IM3_WHY.map(([t, l, d]) => `<p><b><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>${t}</b> <span>${l}</span></p>`).join('')}</div>`
-              : `<div class="up-im3__cap"><h2>Campus Immersion, ${to.city}</h2><p>${info && to.id === 'blr' ? `${to.name} campus` : to.campus} · ${to.dates}</p></div>`}
+              : `<div class="up-im3__cap"><h2>Campus Immersion, ${to.city}</h2><p>${info && to.id === 'blr' ? `${to.name} campus` : to.campus}</p></div>`}
             </div>
           </div>
           <div class="up-im3__stub">
-            <p class="up-im3__k">Opt-in closes</p>
-            <p class="up-im3__date">Sat 2 Jan</p>
-            ${side ? `<h2 class="sr-only">Why 5 days on campus</h2><ul class="up-im3__pts" role="list">${[[im3Ring(to.pct), `<b>${to.pct}%</b> of learners go`], ...IM3_WHY.map(([t, l, d]) => [d, `<b>${t}</b> · ${l}`])].map(([d, t]) => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg><span>${t}</span></li>`).join('')}</ul>`
-              : `<p class="up-im3__left"><i aria-hidden="true"></i>${to.closes} days left · ${to.pct}% of learners go</p>`}
+            <p class="up-im3__k">Immersion dates</p>
+            <p class="up-im3__date">${IM3_WHEN[0]} <small>${IM3_WHEN[1]}</small></p>
+            ${side ? '<h2 class="sr-only">Why 5 days on campus</h2>' : ''}<ul class="up-im3__pts" role="list">${[[im3Ring(to.pct), `<b>${to.pct}%</b> of learners go`], ...(side ? IM3_WHY.map(([t, l, d]) => [d, `<b>${t}</b> · ${l}`]) : [])].map(([d, t]) => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg><span>${t}</span></li>`).join('')}</ul>
             <button type="button" class="up-im3__go" ${web ? 'data-im3-web' : 'data-im3-yes'}>${web ? 'Enroll for Webinar' : 'Express Interest'}${ICON.go}</button>
           </div>
           <button type="button" class="up-im3__x" data-im3-x aria-label="Hide boarding pass">${ICON.x}</button>
@@ -6746,7 +6750,7 @@ function immHero(tabs, inner, folds){
     ${own ? `<div class="up-im3__foot">${folds}${tabs}</div>` : tabs}
   </section>`;
 }
-/* draw the route: solid up to t, dotted after it, and the learner's marker at Course 4 at size k (with a small gap in the line around the plane).
+/* draw the route: solid up to t, dotted after it, and the plane at size k (with a small gap in the line around the plane).
    It follows the arc's own width, which differs on phones */
 function im3Put(w, t = IM3_AT, k = 1){
   const box = w.querySelector('.up-im3__arc'), W = box.clientWidth; if (!W) return;
@@ -6758,9 +6762,8 @@ function im3Put(w, t = IM3_AT, k = 1){
   $('.is-ahead').setAttribute('d', `M${xy(at(e))}Q${xy([0, 1].map(i => mix(c[i], b[i], e)))} ${xy(b)}`);
   [['.is-from', a], ['.is-to', b]].forEach(([q, n]) => { $(q).setAttribute('cx', n[0]); $(q).setAttribute('cy', n[1]); });
   const turn = Math.atan2(mix(c[1] - a[1], b[1] - c[1], IM3_AT), mix(c[0] - a[0], b[0] - c[0], IM3_AT)) * 180 / Math.PI;
-  if (car) $('.is-mark').setAttribute('transform', `translate(${xy([at(Math.min(t, IM3_AT))[0], y - .9])}) scale(${Math.min(1, t / IM3_AT * 5).toFixed(3)})`);           /* it sets off from home with the line and stops at Course 4 */
+  if (car) $('.is-mark').setAttribute('transform', `translate(${xy([at(Math.min(t, IM3_AT))[0], y - .9])}) scale(${Math.min(1, t / IM3_AT * 5).toFixed(3)})`);           /* it sets off from home with the line and stops halfway */
   else $('.is-mark').setAttribute('transform', `translate(${xy([p[0], p[1] + (local ? 2 : 0)])}) rotate(${turn.toFixed(1)}) scale(${k.toFixed(3)})`);
-  $('text').setAttribute('x', p[0].toFixed(2)); $('text').setAttribute('opacity', Math.min(1, k).toFixed(3));
 }
 /* ── the opening flight ──
    One clock (t, in ms) drives everything, so each part can wait for the one before it: the veil follows the plane, each line of text starts as the veil passes it,
@@ -6782,7 +6785,7 @@ function im3Measure(w){
   /* a U that leans left: it slides in from the pass's left edge, runs along the free band under the headline (phones: over the photo), then climbs to the sky over the campus */
   const E = q.phone ? [(tag.x + tag.w + box(q.x).x) / 2, tag.y + tag.h / 2] : [tag.x + tag.w / 2, tag.y + tag.h / 2];
   const S = q.phone ? [main.x + 12, main.y + 48] : [main.x + 24, main.y + main.h * .2], dx = E[0] - S[0];
-  const low = ((q.phone ? main.y + (q.slim ? 103 : 146) : main.y + main.h * (q.slim ? .635 : .62)) - (S[1] + E[1]) / 8) / .75;             /* the control height that puts the lowest point there */
+  const low = ((q.phone ? main.y + (q.slim ? 103 : 146) : main.y + main.h * (w.classList.contains('is-campus') ? .65 : q.slim ? .635 : .62)) - (S[1] + E[1]) / 8) / .75;             /* the control height that puts the lowest point there */
   q.end = E;
   const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
   path.setAttribute('d', `M${S} C${[S[0] + .13 * dx, low]} ${[E[0] - .07 * dx, low]} ${E}`);
