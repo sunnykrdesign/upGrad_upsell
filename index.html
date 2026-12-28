@@ -2985,6 +2985,12 @@ body.nt-lock .rc-toast{z-index:260}
 .up-one--certs.up-one--why .up-one__more .up-one__pts li{padding:14px 0}
 .up-ab2.is-open .up-one__more h3{animation:oneIn .5s cubic-bezier(.2,.8,.2,1) .34s backwards}
 @media (prefers-reduced-motion:reduce){.up-ab2.is-open .up-one__more h3{animation:none}}
+/* everything to read starts on one edge: the heading stands over the two texts, the icons hang beside them like bullets, and the divider starts with the texts as well.
+   (The earlier opening, kept for review, stays as it was) */
+.up-one__in.is-mv .up-one__more{--tx:50px}   /* the icon (36) and the space after it (14) */
+.up-one__in.is-mv .up-one__more h3{padding-left:var(--tx)}
+.up-one__in.is-mv .up-one__more .up-one__pts li+li{border-image:linear-gradient(90deg,transparent var(--tx),#F3E1D7 0) 1}
+.up-one__in.is-mv .up-one__more .up-one__pts b{position:relative;top:1px}   /* the letters sit a little high in their line: this puts them level with the middle of the icon */
 
 /* the rolled certificate on the corner of the new one */
 .up-one--why .up-one__paper small{width:92px}
