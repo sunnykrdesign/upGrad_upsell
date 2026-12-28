@@ -3009,8 +3009,19 @@ body.nt-lock .rc-toast{z-index:260}
 @keyframes mvRise{from{opacity:0;transform:translateY(var(--y,12px))}}
 @keyframes mvSide{from{opacity:0;transform:translateX(var(--x,12px))}}
 
+/* the benefits, in both of them: two equal halves under one thin line. The block is exactly as tall as the one on the left, so its heading sits level with the question and its text ends with the button */
+.is-mv .up-one__more{display:flex;flex-direction:column;justify-content:space-between;width:306px;height:178px}
+.is-mv .up-one__more h3{margin:0;padding-bottom:20px;border-bottom:1px solid rgba(150,47,74,.14)}
+.is-mv .up-one--why .up-one__more .up-one__pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:-1px}   /* the last line on the same line as the monthly price */
+.is-mv .up-one--why .up-one__more .up-one__pts li{display:block;padding:0;border:0}
+.is-mv .up-one__more .up-one__ic{width:48px;height:48px;margin-bottom:18px}
+.is-mv .up-one__more .up-one__ic svg{width:25px;height:25px}
+.is-mv .up-one__more .up-one__pts b{font-size:15.5px;line-height:22px}
+.is-mv .up-one__more .up-one__pts b span{font:inherit;color:inherit;white-space:nowrap}
+
 /* gentle: first the question and the learner's own certificate, sharp and alone. Then the answer: the new one steps in front, and the old one goes out of focus and stays so */
 .up-one--gentle .up-one__paper.is-own{filter:blur(5px);opacity:.84;transform:translate(9px,1px) rotate(-8deg) scale(.95)}
+.up-one--gentle .up-one__papers{margin-right:14px}   /* as far from the benefits as from the headline */
 .up-one--gentle .is-own p{opacity:.6}.up-one--gentle .is-own img{opacity:.8}
 .up-ab2.is-open .up-one--gentle{animation:mvFade .45s ease-out .06s backwards}
 .up-ab2.is-open .up-one--gentle .up-one__k{animation:mvRise .6s var(--land) .2s backwards}
@@ -7901,14 +7912,14 @@ const ONE = {
   12:{ id:'ms', name:'MS in Data Science', short:'MS in Data Science', fee:'₹2,05,000', emi:'₹11,389',
     why:['Diploma', 'UK Master’s'],
     strip:'Add a UK Master’s to your diploma.', paper:['ljmu', 'Master of Science', 'Data Science'], own:['iiitb', 'Executive<br>Diploma', 'DS & AI'], perks:'Benefits of Master’s Degree',
-    pts:[['', 'One journey, two qualifications', 'A UK Master’s plus your IIITB Executive Diploma'], ['uni', 'Become an alum of a UK university', 'Earn alumni status from LJMU, Liverpool'],
-      ['globe', 'Take your degree beyond India', 'A Master’s valid in the US and Canada'], ['', 'Be known for your own research', 'Lead a dissertation with a faculty supervisor']],
+    pts:[['', 'One journey, two qualifications', 'A UK Master’s plus your IIITB Executive Diploma'], ['uni', 'Become an alum |of a UK university', 'Earn alumni status from LJMU, Liverpool'],
+      ['globe', 'Take your degree |beyond India', 'A Master’s valid in the US and Canada'], ['', 'Be known for your own research', 'Lead a dissertation with a faculty supervisor']],
     web:{ title:'Inside the MS in Data Science', about:'Faculty explain the Master’s, its dissertation and alumni status, and how your credits carry over. Bring your questions.' } },
   6:{ id:'dip', name:'Executive Diploma in DS & AI', short:'Executive Diploma', fee:'₹1,00,000', emi:'₹5,556',
     why:['Certificate', 'Diploma'],
     strip:'Add a Diploma to your certificate.', paper:['iiitb', 'Executive Diploma', 'Data Science & AI'], own:['iiitb', 'PG<br>Certificate', 'DS & AI'], perks:'Benefits of Executive Diploma',
-    pts:[['', 'One journey, two qualifications', 'An Executive Diploma plus your PG Certificate'], ['care', '360° career support', '1:1 coaching, mock interviews, resume builder'],
-      ['globe', 'Take your diploma beyond India', 'A WES-recognised Executive Diploma'], ['', 'Be known for your own project', 'A capstone project of your choice']],
+    pts:[['', 'One journey, two qualifications', 'An Executive Diploma plus your PG Certificate'], ['care', '360° career |support', '1:1 coaching, mock interviews, resume builder'],
+      ['globe', 'Take your diploma |beyond India', 'A WES-recognised Executive Diploma'], ['', 'Be known for your own project', 'A capstone project of your choice']],
     web:{ title:'Inside the Executive Diploma in DS & AI', about:'Faculty from IIIT Bangalore walk you through the Diploma, how your credits carry over, and the fees. Bring your questions.' } } };
 /* the program behind an "Express Interest": the card's own while it is on screen, otherwise the comparison's */
 const oneOf = id => isOne() ? Object.values(ONE).find(t => t.id === id) : undefined;
@@ -7937,7 +7948,7 @@ function oneInner(){
   const go = `<button type="button" class="up-uz-card__btn up-one__btn" data-ux-interest="${t.id}">Express Interest${ICON.go}</button>`;
   const shut = `<button type="button" class="up-ab2__x up-one__x" data-ab2-close aria-label="Close upgrade">${ICON.x}</button>`;
   const draw = i => solo ? ONE_ICO[i].replace(/<(path|circle|rect)/g, '<$1 pathLength="1"') : ONE_ICO[i];                       /* 'lively' draws the icons' lines */
-  const list = pts => `<ul class="up-one__pts">${pts.map(([i, b, s], k) => `<li style="--k:${k}">${why ? `<i class="up-one__ic" aria-hidden="true"><svg viewBox="0 0 24 24">${draw(i)}</svg></i>` : ''}<b>${b}</b>${why ? '' : `<span>${s}</span>`}</li>`).join('')}</ul>`;
+  const list = pts => `<ul class="up-one__pts">${pts.map(([i, b, s], k) => `<li style="--k:${k}">${why ? `<i class="up-one__ic" aria-hidden="true"><svg viewBox="0 0 24 24">${draw(i)}</svg></i>` : ''}<b>${mv ? b.split('|').map(x => `<span>${x}</span>`).join('') : b.replace('|', '')}</b>${why ? '' : `<span>${s}</span>`}</li>`).join('')}</ul>`;
   const paper = ([logo, name, what], k) => `<div class="up-one__paper is-${k}"><i></i>${ONE_LOGO[logo]}<p><b>${name}</b><span>${what}</span></p>${k === 'new' ? '<small>Your name</small>' : ''}</div>`;
   /* little text on purpose: the course is named on the certificate only, and just two points, as titles, under a heading that says what they are. The headline: how long and what for, each closing a line in colour, so those two are read first */
   const [from, to] = t.why;
