@@ -3793,6 +3793,36 @@ body.is-program .nt-toast{left:96px}   /* clear of the Banner & Nudge button */
 .rc--night .rc-card{filter:none;border-color:transparent;box-shadow:0 10px 26px -12px rgba(14,2,16,.7)}
 .rc--night .rc-card:hover{transform:none}
 .rc--night .rc-track{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}   /* the next card's shadow fades out instead of ending in a line */
+
+/* on the program page, below the courses: the same sky with a silk ribbon of light. Its glow is a picture that only breathes; the lines are drawn in the script (RIBBON) and rest off screen */
+.rc--pd{margin-top:36px}
+.rc>.rc-silk{overflow:hidden;border-radius:inherit}
+.rc-silk__glow{position:absolute;inset:0;background:url(data:image/webp;base64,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) 0 0/100% 100% no-repeat;opacity:.88;animation:rcsGlow 10s ease-in-out infinite}
+.rc-silk__lines{position:absolute;left:360px;top:0;width:740px;height:350px}
+.rc-silk .rc-night__star{width:16px;height:16px;margin:-6px 0 0 -6px;background:radial-gradient(circle,#FFF3E8 1.3px,rgba(255,232,212,.42) 2.1px,rgba(255,208,172,.2) 4px,transparent 7.5px);box-shadow:none;opacity:.4;animation-name:rcsStar}   /* a little calmer than on Home, because the ribbon moves too */
+@keyframes rcsGlow{0%,100%{opacity:.76}50%{opacity:1}}
+@keyframes rcsStar{0%,100%{opacity:.22}50%{opacity:.56}}
+.dock .dock__sec--reco .uoseg__pick{margin:10px 0 0;padding:0;border-top:0}
+@media (max-width:640px){   /* the program page has a phone layout while the boarding pass is on: one card at a time with the next one peeking in, counter and arrows below */
+.pd:has(.up-im3) .rc--pd{display:flex;flex-direction:column;margin-top:28px;padding:38px 16px 18px;border-radius:24px}
+.pd:has(.up-im3) .rc--pd.rc--night{background:radial-gradient(280px 190px at 94% -62px,rgba(253,214,176,.56),rgba(240,150,118,.34) 44%,transparent 84%),radial-gradient(300px 220px at 104% 104%,rgba(250,180,142,.36),transparent 74%),linear-gradient(152deg,#3B1935 0,#43203A 30%,#5B2A49 62%,#7A3957)}   /* the light stays in the corner, so the words keep their contrast */
+.pd:has(.up-im3) .rc-head{display:contents}
+.pd:has(.up-im3) .rc-lead{position:relative;z-index:1}
+.pd:has(.up-im3) .rc-lead h2{font-size:21px;line-height:28px}
+.pd:has(.up-im3) .rc-lead p{margin-top:4px;text-wrap:balance}
+.pd:has(.up-im3) .rc-track{order:1;gap:12px;margin:12px -16px 0;padding:6px 16px 20px;scroll-padding-inline:16px;-webkit-mask-image:none;mask-image:none}
+.pd:has(.up-im3) .rc-nav{position:relative;z-index:1;order:2}
+.pd:has(.up-im3) .rc-count{margin:0 auto 0 2px;text-align:left}
+.pd:has(.up-im3) .rc-card{flex-basis:calc(100% - 22px);min-width:0;height:auto}
+.pd:has(.up-im3) .rc-title{min-height:50px;font-size:16.5px;line-height:25px;-webkit-line-clamp:3}
+.pd:has(.up-im3) .rc-title br{display:none}
+.pd:has(.up-im3) .rc-facts{flex-wrap:wrap;gap:0 12px;height:auto;font-size:13px;line-height:24px}
+.pd:has(.up-im3) .rc-ctas{grid-template-columns:auto 1fr;gap:8px}
+.pd:has(.up-im3) .rc-btn{padding:0 9px;font-size:13px}
+.pd:has(.up-im3) .rc-silk__glow{background-position:right -137px top -14px;background-size:691px 278px;-webkit-mask-image:linear-gradient(#000 24px,rgba(0,0,0,.35) 96px);mask-image:linear-gradient(#000 24px,rgba(0,0,0,.35) 96px)}
+.pd:has(.up-im3) .rc-silk__lines{left:auto;right:-40px;top:-14px;width:400px;height:189px;-webkit-mask-image:linear-gradient(#000 30px,transparent 64px);mask-image:linear-gradient(#000 30px,transparent 64px)}   /* nothing behind the sentence */
+}
+@media (max-width:374px){.pd:has(.up-im3) .rc-ctas{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.rc-night *{animation:none!important;transition:none!important}}
 
 /* ───── Cross-sell card options (panel: Cross-sell card · ?rcs=1–4): 1 = a Dark spotlight, 2 = b Full-bleed photo, 3 = c Ticket, 4 = d Gradient frame + reason ───── */
@@ -5096,6 +5126,7 @@ body.is-calendar .dock-fab{display:none}
 .qr__sec.is-on .qr__opts button[aria-pressed=true] svg{display:block}
 @media (prefers-reduced-motion:reduce){.qr *{transition:none}}
 .qr__opts :is([data-k=drawer],[data-k=state]){padding-inline:5px}   /* the rows with the most choices */
+@media (max-height:640px) and (min-width:861px){.qr__sec{padding:7px 0 9px}.qr__h{margin-bottom:6px}.qr__row{margin-top:4px}.qr__opts button{height:27px}}   /* low laptop windows: everything still in view without scrolling */
 @media (max-width:860px){.qr__pop{display:block;width:380px;padding:6px 16px 14px}.qr__col+.qr__col{margin:0;padding:0;border-left:0;border-top:1px solid #ECEDF1}}   /* narrow windows: one column */
 @media (max-width:640px){   /* phones: the menu stays inside the screen. The ticket's page is drawn at 100% there, the other pages at 90% */
 .qr__pop{width:min(380px,100vw / .9 - 40px)}
@@ -8788,7 +8819,73 @@ if (q === '40' || q === '82') pct = +q;
 let sky = new URLSearchParams(location.search).get('recobg') === 'previous' ? 'previous' : 'night';
 /* a few soft stars, like on the closed boarding pass: [x %, y px, delay s], clear of the words and the cards */
 const STARS = [[8,17,0],[27,13,-3.4],[45,20,-1.5],[60,12,-4.6],[67,62,-2.4],[72.5,26,-.8],[77,84,-5.2],[82,36,-3],[33.6,250,-4],[66.4,390,-1.2],[14,497,-2.8],[40,500,-5],[69,496,-.4],[91,499,-3.7]];
-const night = () => `<div class="rc-night" aria-hidden="true">${STARS.map(([x, y, d]) => `<i class="rc-night__star" style="left:${x}%;top:${y}px;--d:${d}s"></i>`).join('')}</div>`;
+const stars = list => list.map(([x, y, d]) => `<i class="rc-night__star" style="left:${x}%;top:${y}px;--d:${d}s"></i>`).join('');
+const night = () => `<div class="rc-night" aria-hidden="true">${stars(STARS)}</div>`;
+
+/* ───── The section on the program page, below its courses ─────
+   The same heading, cards and arrows as on Home. The name and the progress are the ones in that page's own header, so the 80% rule of Home does not apply.
+   Its backdrop: 'silk' (the evening sky with a ribbon of light), 'night' (exactly as on Home) or 'off' (the page without the section). "On the course page" in the review panels, ?coursereco=night or off */
+const PAGE = { name:'Human Computer Interaction', pct:50 };
+let pageSky = new URLSearchParams(location.search).get('coursereco'); if (pageSky !== 'night' && pageSky !== 'off') pageSky = 'silk';
+const slot = () => `<div class="rc-slot">${section('pd')}</div>`;
+const silk = () => `<div class="rc-night rc-silk" aria-hidden="true"><i class="rc-silk__glow"></i><canvas class="rc-silk__lines"></canvas>${stars(STARS.filter(([x, y]) => x < 50 || y > 100))}</div>`;
+
+/* The silk ribbon: 13 hair-thin lines along one curve that turn slowly, with tiny grains of light in between. One loop takes 10 seconds and has no seam.
+   Drawn in the panel's own px (1280 wide) on a canvas that covers only the ribbon. Everything gets quieter behind the words and the counter */
+const RIBBON = (() => {
+  const X = 360, W = 740, H = 350, LOOP = 10000, LINES = 13, MID = (LINES - 1) / 2, TAU = Math.PI * 2;
+  const ease = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+  /* the curve, a smooth line through these points, kept as one height per px */
+  const K = [[-60,556],[190,486],[400,330],[600,150],[790,62],[960,14],[1160,-50]];
+  const curve = new Float32Array(W + 2);
+  for (let s = 0, at = 0, px = -1e3, py = 0; s < K.length - 1; s++) for (let j = 0; j < 120; j++) {
+    const f = j / 120, [a, b, c, d] = [K[s - 1] || K[s], K[s], K[s + 1], K[s + 2] || K[s + 1]];
+    const [x, y] = [0, 1].map(i => .5 * (2 * b[i] + (c[i] - a[i]) * f + (2 * a[i] - 5 * b[i] + 4 * c[i] - d[i]) * f * f + (3 * b[i] - a[i] - 3 * c[i] + d[i]) * f * f * f));
+    for (; at < curve.length && at + X <= x; at++) curve[at] = py + (y - py) * (at + X - px) / (x - px || 1);
+    px = x; py = y;
+  }
+  const y = (line, x, t) => {
+    const n = Math.min(W, Math.max(0, x - X)), k = n | 0, base = curve[k] + (curve[k + 1] - curve[k]) * (n - k);
+    return base + ease(330, 760, x) * (10 * Math.sin(x / 176 + TAU * t) + (line - MID) * (1.5 + 4.3 * Math.cos(x / 232 - TAU * t + .7)) + 2.4 * Math.sin(x / 104 + line * .42 + TAU * t));
+  };
+  const quiet = (x, y) => 1 - (1 - ease(90, 114, y)) * Math.max((1 - ease(640, 724, x)) * .92, ease(1046, 1094, x) * .85);
+  /* the grains: always the same ones */
+  let seed = 91; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) rnd();
+  const INK = ['rgb(255,247,238)', 'rgb(255,229,206)', 'rgb(255,210,184)'];
+  const GRAINS = Array.from({ length:330 }, () => ({ line:rnd() * (LINES - 1), x:410 + rnd() * 640, way:30 + rnd() * 70, at:rnd(), r:.44 + rnd() * rnd() * .78, a:.28 + .66 * Math.pow(rnd(), 1.4), ink:INK[rnd() * 3 | 0], beat:rnd(), halo:rnd() < .09 }));
+
+  return cv => {
+    const g = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)');
+    let S, seen, strokes, halo, last = 0, on = false;
+    const fit = () => {                              /* sharp on every screen, also after the window changed */
+      const now = `${devicePixelRatio} ${innerWidth}`; if (now === seen) return; seen = now;
+      const s = devicePixelRatio * (parseFloat(getComputedStyle(document.documentElement).zoom) || 1) * (cv.offsetWidth / W || 1); if (s === S) return;
+      S = s; cv.width = Math.round(W * S); cv.height = Math.round(H * S);
+      strokes = Array.from({ length:LINES }, (_, i) => { const a = .075 + .17 * Math.pow(Math.abs(i - MID) / MID, 1.6), l = g.createLinearGradient(410, 0, 1086, 0); [[0, '255,226,204', 0], [.36, '255,226,204', a * .6], [.62, '255,240,228', a], [1, '255,226,204', 0]].forEach(([p, c, o]) => l.addColorStop(p, `rgba(${c},${o.toFixed(3)})`)); return l; });
+      halo = g.createRadialGradient(0, 0, 0, 0, 0, 6); halo.addColorStop(0, 'rgba(255,224,196,1)'); halo.addColorStop(.35, 'rgba(255,208,172,.38)'); halo.addColorStop(1, 'rgba(255,196,156,0)');
+    };
+    const draw = t => {
+      fit(); const base = () => g.setTransform(S, 0, 0, S, -X * S, 0);
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); base();
+      g.globalAlpha = 1; g.lineWidth = .8;
+      strokes.forEach((ink, i) => { g.strokeStyle = ink; g.beginPath(); for (let x = 400; x <= 1090; x += 5) g.lineTo(x, y(i, x, t)); g.stroke(); });
+      for (const p of GRAINS) {
+        const f = (t + p.at) % 1, x = p.x + p.way * (f - .5), h = y(p.line, x, t);
+        const a = p.a * Math.pow(Math.sin(Math.PI * f), .8) * (.4 + .6 * (.5 + .5 * Math.sin(TAU * (2 * t + p.beat)))) * quiet(x, h);
+        if (a < .02) continue;
+        if (p.halo) { g.globalAlpha = a * .4; g.fillStyle = halo; g.translate(x, h); g.fillRect(-6, -6, 12, 12); base(); }
+        g.globalAlpha = a; g.fillStyle = p.ink; g.beginPath(); g.arc(x, h, p.r, 0, TAU); g.fill();
+      }
+    };
+    const frame = now => {                           /* about 30 pictures a second, only while the section is on screen */
+      if (!cv.isConnected || cv.closest('.is-idle')) { on = false; return; }
+      if (now - last > 30) { last = now; draw(now / LOOP % 1); }
+      on = !still.matches; if (on) requestAnimationFrame(frame);
+    };
+    draw(still.matches ? .1 : performance.now() / LOOP % 1);
+    return () => { if (!on && !still.matches) { on = true; requestAnimationFrame(frame); } };
+  };
+})();
 const asked = new Set();   // counsellor requests made in this visit
 
 function card(p, where){   // same footprint as the My Programs course cards (413 × 370)
@@ -8830,14 +8927,15 @@ document.addEventListener('click', e => {
   setTimeout(() => sec.querySelector('.rc-track a, .rc-track button')?.focus({ preventScroll:true }), reduce ? 0 : 600);
 });
 function section(where){
-  if (pct < THRESHOLD) return '';
+  const page = where === 'pd', back = page ? pageSky : sky, at = page ? PAGE : { name:CURRENT, pct };
+  if (page ? back === 'off' : pct < THRESHOLD) return '';
   return `
-  <section class="rc rc--${where}${sky === 'night' ? ' rc--night' : ''}"${RCS ? ` data-rcs="${RCS}"` : ''} aria-labelledby="rc-h-${where}" data-rc-where="${where}">
-    ${sky === 'night' ? night() : '<div class="rc-aura" aria-hidden="true"><i></i><i></i><i></i></div>'}
+  <section class="rc rc--${where}${back === 'previous' ? '' : ' rc--night'}"${RCS ? ` data-rcs="${RCS}"` : ''} aria-labelledby="rc-h-${where}" data-rc-where="${where}">
+    ${back === 'silk' ? silk() : back === 'night' ? night() : '<div class="rc-aura" aria-hidden="true"><i></i><i></i><i></i></div>'}
     <div class="rc-head">
       <div class="rc-lead">
         <h2 id="rc-h-${where}">Recommended for you</h2>
-        <p>You’re ${pct}% through <strong>${CURRENT}</strong>. Here’s where learners like you go next.</p>
+        <p>You’re ${at.pct}% through <strong>${at.name}</strong>. Here’s where learners like you go next.</p>
       </div>
       <div class="rc-nav">
         <span class="rc-count" aria-live="polite"><b>1–3</b> of ${PROGRAMS.length}</span>
@@ -8856,7 +8954,7 @@ function sync(sec){
   const step = cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
   const first = Math.round(track.scrollLeft / step), visible = Math.max(1, Math.round(track.clientWidth / step));
   const last = Math.min(cards.length, first + visible);
-  sec.querySelector('.rc-count b').textContent = `${first + 1}–${last}`;
+  sec.querySelector('.rc-count b').textContent = last > first + 1 ? `${first + 1}–${last}` : last;
   sec.querySelector('[data-rc="prev"]').disabled = first <= 0;
   sec.querySelector('[data-rc="next"]').disabled = last >= cards.length;
 }
@@ -8866,9 +8964,10 @@ function wire(sec){
   const track = sec.querySelector('.rc-track');
   track.addEventListener('scroll', () => sync(sec), { passive:true });
   sync(sec);
-  /* the background drift only runs while the section is on screen */
+  /* what moves in the background only moves while the section is on screen */
+  const lines = sec.querySelector('.rc-silk__lines'), run = lines && RIBBON(lines);
   if ('IntersectionObserver' in window)
-    new IntersectionObserver(([e]) => sec.classList.toggle('is-idle', !e.isIntersecting)).observe(sec);
+    new IntersectionObserver(seen => { const on = seen[seen.length - 1].isIntersecting; sec.classList.toggle('is-idle', !on); if (on) run?.(); }).observe(sec);
 }
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-rc]'); if (!el) return;
@@ -8905,6 +9004,7 @@ function syncHomeCard(){
 }
 function refresh(){
   document.querySelectorAll('.rc').forEach(s => s.remove());
+  const page = document.querySelector('.rc-slot'); if (page) { page.innerHTML = section('pd'); wire(page.querySelector('.rc')); }
   if (homeAnchor) {
     homeAnchor.insertAdjacentHTML('afterend', section('home'));
     wire(document.querySelector('.rc--home'));
@@ -8931,6 +9031,8 @@ if (dock) {
   [...pseg.children].forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.p === pct)));
   const bg = document.createElement('label'); bg.className = 'uoseg__pick'; bg.innerHTML = 'Background<select data-sky><option value="night">Night sky (current)</option><option value="previous">Previous light wash</option></select>';
   bg.firstElementChild.value = sky; bg.addEventListener('change', e => { sky = e.target.value; refresh(); }); pseg.after(bg);
+  const pg = document.createElement('label'); pg.className = 'uoseg__pick'; pg.innerHTML = 'Background on the course page<select data-pagesky><option value="silk">Silk ribbon (current)</option><option value="night">Night sky, as on Home</option><option value="off">Not shown</option></select>';
+  pg.firstElementChild.value = pageSky; pg.addEventListener('change', e => { pageSky = e.target.value; refresh(); }); bg.after(pg);
 }
 let cseg = null;
 const markCard = () => cseg && [...cseg.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === RCS)));
@@ -8950,7 +9052,7 @@ if (dock) {
 }
 
 refresh();
-return { section, strip, wire, get pct(){ return pct; } };
+return { section, slot, strip, wire, get pct(){ return pct; } };
 })();
 
 /* ═════════════════════ Home · My Programs widget variation ═════════════════════
@@ -9323,7 +9425,8 @@ function render(focusSel){
   else if (state.notes) root.innerHTML = crumb('Human Computer Interaction') + banner(6) + NT.page();
   else if (state.addons) root.innerHTML = crumb('Human Computer Interaction') + banner(9) + UP.tabPage();
   else root.innerHTML = crumb('Human Computer Interaction') + banner(0) + (c ? courseView(c, state)
-    : (UP?.on && UP.opt === 'a' ? UP.shelf() : '') + (UP?.on && UP.opt === 'j' ? UP.artPath() : '') + (UP?.on && UP.opt === 'n' ? UP.artBanner(true) : '') + (UP?.on && UP.opt === 'o' ? UP.artDiploma() : '') + (UP?.on && UP.opt === 'q' ? UP.artDiploma2() : '') + (UP?.on && UP.opt === 'r' ? UP.artDiploma3() : '') + (UP?.on && UP.opt === 'u' ? UP.artDiploma3(true) : '') + (UP?.on && UP.opt === 's' ? UP.artDiploma4() : '') + (UP?.tab ? UP.spotlight() : '') + (UP?.on && UP.opt === 'd' ? UP.spec() : '') + (UP?.on && /^[ef]$/.test(UP.opt) ? UP.side(coursesView(), UP.opt === 'e') : UP?.on && UP.opt === 'g' ? UP.immersion(coursesView()) : UP?.on && UP.opt === 'k' ? UP.artSide(coursesView()) : coursesView()));
+    : (UP?.on && UP.opt === 'a' ? UP.shelf() : '') + (UP?.on && UP.opt === 'j' ? UP.artPath() : '') + (UP?.on && UP.opt === 'n' ? UP.artBanner(true) : '') + (UP?.on && UP.opt === 'o' ? UP.artDiploma() : '') + (UP?.on && UP.opt === 'q' ? UP.artDiploma2() : '') + (UP?.on && UP.opt === 'r' ? UP.artDiploma3() : '') + (UP?.on && UP.opt === 'u' ? UP.artDiploma3(true) : '') + (UP?.on && UP.opt === 's' ? UP.artDiploma4() : '') + (UP?.tab ? UP.spotlight() : '') + (UP?.on && UP.opt === 'd' ? UP.spec() : '') + (UP?.on && /^[ef]$/.test(UP.opt) ? UP.side(coursesView(), UP.opt === 'e') : UP?.on && UP.opt === 'g' ? UP.immersion(coursesView()) : UP?.on && UP.opt === 'k' ? UP.artSide(coursesView()) : coursesView())) + (c ? '' : window.PrismReco?.slot() ?? '');   // the recommended programs, below the courses
+  window.PrismReco?.wire(root.querySelector('.rc'));
   placeTabBar();
   state.anim = null;
   if (focusSel) root.querySelector(focusSel)?.focus({ preventScroll:true });
@@ -10520,7 +10623,7 @@ section('dock__sec--pdopt', 'Upsell options', dock.querySelector('.uoseg:not(.cs
 section('dock__sec--nudge', 'Nudge', dock.querySelector('.nseg'));
 section('dock__sec--banner', 'Banner', dock.querySelector('.vseg'), dock.querySelector('.vseg+.uoseg__pick'));
 section('dock__sec--month', 'Month', document.getElementById('monthSeg'), document.getElementById('steps'));
-section('dock__sec--reco', 'Recommendations', dock.querySelector('.rseg'), dock.querySelector('.rseg+.uoseg__pick'));
+section('dock__sec--reco', 'Recommendations', dock.querySelector('.rseg'), dock.querySelector('[data-sky]')?.closest('label'), dock.querySelector('[data-pagesky]')?.closest('label'));
 section('dock__sec--rcard', 'Cross-sell card', dock.querySelector('.cseg'));
 window.PrismUpsell?.mark();   // hides Upsell placement now that it sits in its own section
 
@@ -10545,7 +10648,7 @@ const AGAIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12a7.
 const isOne = () => /^(reasons|certs)$/.test(pick('drawer').value);                          /* one card, or the comparison */
 let ups = '1', pass = 'i3', one = 'reasons', duo = 'holo';
 const inIndia = () => pass === 'i3s4' || (pass === 'i3s2' && pick('near').value === 'home');      /* the tickets to Bangalore */
-const reco = () => [...document.querySelectorAll('.rc')].find(s => s.offsetHeight);          /* on Home or on My Programs, whichever is open */
+const reco = () => [...document.querySelectorAll('.rc')].find(s => s.offsetHeight);          /* on Home, My Programs or the course page, whichever is open */
 const MENU = [[                                                                            /* two columns of the same height, so everything is visible without scrolling */
   ['one', 'Articulation card', () => isZ2() && isOne(), [
     ['one', 'Design', [['reasons', 'Four reasons'], ['certs', 'Two qualifications']]],
@@ -10573,7 +10676,8 @@ const MENU = [[                                                                 
     ['flow', 'Scenario', [['lead', 'Lead'], ['webinar', 'Lead + webinar'], ['previous', 'Previous']]],
     ['step', 'Step', [['before', 'Before'], ['pop', 'Pop-up'], ['received', 'After OK']]]]],
   ['reco', 'Recommended for you', () => !!reco(), [
-    ['sky', 'Backdrop', [['night', 'Night sky'], ['previous', 'Previous']]]]],
+    ['pagesky', 'Courses', [['silk', 'Silk ribbon'], ['night', 'Night sky'], ['off', 'Off']]],
+    ['sky', 'Home', [['night', 'Night sky'], ['previous', 'Previous']]]]],
 ]];
 const el = document.createElement('div'); el.className = 'qr'; el.hidden = dock.hidden;
 el.innerHTML = `<div class="qr__pop" id="qrPop" role="group" aria-label="Quick review">${MENU.map(col => `<div class="qr__col">${col.map(([id, name, , rows]) => `
@@ -10587,7 +10691,7 @@ const btn = el.querySelector('.qr__btn');
 function sync(){
   if (isOne()) one = pick('drawer').value; else duo = pick('drawer').value;
   if (isZ2() && !isOne()) ups = Object.keys(STATES).find(n => STATES[n] === UP.opt); if (isI3()) pass = UP.opt;
-  const now = { one, copy:pick('drawer').value === 'reasons' ? '' : pick('copy').value, badge:pick('drawer').value === 'reasons' || pick('copy').value !== 'why' ? '' : pick('badge').value, learner:pick('learner').value, price:pick('price').value, ups, state:pass, drawer:duo, motion:pick('motion').value, size:pick('size').value, say:pick('say').value === 'city' ? 'city' : inIndia() ? 'blr' : 'sg', pts:pick('say').value === 'city' ? '' : pick('pts').value, head:pick('head').value, near:UP.opt === 'i3s2' ? pick('near').value : '', slim:pick('slim').value, flow:pick('flow').value, step:document.querySelector('.up-iy,.up-ix-dlg') ? 'pop' : pick('sent').value, refer:pick('refer').value, sky:pick('sky').value };
+  const now = { one, copy:pick('drawer').value === 'reasons' ? '' : pick('copy').value, badge:pick('drawer').value === 'reasons' || pick('copy').value !== 'why' ? '' : pick('badge').value, learner:pick('learner').value, price:pick('price').value, ups, state:pass, drawer:duo, motion:pick('motion').value, size:pick('size').value, say:pick('say').value === 'city' ? 'city' : inIndia() ? 'blr' : 'sg', pts:pick('say').value === 'city' ? '' : pick('pts').value, head:pick('head').value, near:UP.opt === 'i3s2' ? pick('near').value : '', slim:pick('slim').value, flow:pick('flow').value, step:document.querySelector('.up-iy,.up-ix-dlg') ? 'pop' : pick('sent').value, refer:pick('refer').value, sky:pick('sky').value, pagesky:pick('pagesky').value };
   el.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', String(now[b.dataset.k] === b.dataset.v)));
   const here = location.hash === '#program';
   MENU.flat().forEach(([id, , on]) => el.querySelector(`[data-sec="${id}"]`).classList.toggle('is-on', id === 'reco' ? on() : here && (id === 'head' ? on() : on ? UP.on && on() : !!document.querySelector('.rv2--strip:not([hidden])'))));
@@ -10611,10 +10715,11 @@ function after(k, v){
 }
 function show(k, v){
   clearInterval(wait);
-  if (k === 'sky') {                                 /* this one lives on Home and My Programs, not on the program page */
-    if (window.PrismReco.pct < 80) dock.querySelector('.rseg [data-p="82"]').click();
-    set('sky', v); if (!/^#(home|programs)?$/.test(location.hash) || !reco()) location.hash = '#home';
-    setTimeout(() => { reco()?.scrollIntoView({ block:'center' }); sync(); }, 60);
+  if (k === 'sky' || k === 'pagesky') {              /* the first one lives on Home and My Programs, the second on the course page, below the courses */
+    if (k === 'sky' && window.PrismReco.pct < 80) dock.querySelector('.rseg [data-p="82"]').click();
+    set(k, v);
+    if (k === 'pagesky' ? location.hash !== '#program' : !/^#(home|programs)?$/.test(location.hash) || !reco()) location.hash = k === 'sky' ? '#home' : '#program';
+    setTimeout(() => { (reco() || document.querySelector('.pd-courses'))?.scrollIntoView({ block:'center' }); sync(); }, 60);
     return;
   }
   if (k !== 'refer' && k !== 'slim' && !UP.on) dock.querySelector('.useg [data-v="upsell"]').click();
